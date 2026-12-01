@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { LandingLink } from "./LandingLink";
 import { usePathname } from "next/navigation";
 import { trackEvent, legalEventForHref } from "@/lib/analytics";
 import { site } from "@/content/site";
@@ -26,9 +26,9 @@ function FooterLink({ href, label, newTab }: { href: string; label: string; newT
   }
   if (href.startsWith("/")) {
     return (
-      <Link href={href} onClick={handleClick}>
+      <LandingLink href={href} onClick={handleClick}>
         {label}
-      </Link>
+      </LandingLink>
     );
   }
   return (

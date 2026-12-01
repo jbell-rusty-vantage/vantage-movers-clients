@@ -222,6 +222,7 @@ export function QuoteForm({ compact, sourceCompany, sourceCompanySite, phone }: 
   const refNo = searchParams.get("ref_no")?.trim() || undefined;
   const { setPromoSuppressed } = usePromo();
   const formStarted = useRef(false);
+  const submitting = useRef(false);
   const phoneNumber = phone ?? site.phone;
 
   const {
@@ -277,6 +278,8 @@ export function QuoteForm({ compact, sourceCompany, sourceCompanySite, phone }: 
   }
 
   async function submitQuote() {
+    if (submitting.current) return;
+    submitting.current = true;
     setPromoSuppressed(true);
     setLoading(true);
     setSubmitError("");
@@ -307,6 +310,7 @@ export function QuoteForm({ compact, sourceCompany, sourceCompanySite, phone }: 
       setSubmitError("Something went wrong. Please try again or give us a call.");
       setPromoSuppressed(false);
     } finally {
+      submitting.current = false;
       setLoading(false);
     }
   }

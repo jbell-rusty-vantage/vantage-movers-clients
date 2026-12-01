@@ -1,8 +1,24 @@
 import { LandingPage } from "@/components/LandingPage";
 import { PARTNERS } from "@/content/partners";
 import { getTestimonials } from "@vantage/api-client";
+import Script from "next/script";
 
 export default async function Top10Landing() {
   const testimonials = await getTestimonials();
-  return <LandingPage source={PARTNERS.top10} testimonials={testimonials} />;
+  return (
+    <>
+      <LandingPage source={PARTNERS.top10} testimonials={testimonials} />
+      <Script id="top10-invoca" strategy="afterInteractive">
+        {`
+          if (location.hostname === 'vantagemoves.com' && /^\\/top10\\/?$/.test(location.pathname)) {
+            window.InvocaTagId = '1666/0059077809';
+            var tag = document.createElement('script');
+            tag.async = true;
+            tag.src = 'https://solutions.invocacdn.com/js/invoca-latest.min.js';
+            document.head.appendChild(tag);
+          }
+        `}
+      </Script>
+    </>
+  );
 }
