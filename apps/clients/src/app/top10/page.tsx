@@ -4,6 +4,10 @@ import { getTestimonials } from "@vantage/api-client";
 import Script from "next/script";
 import { Top10Hero } from "@/components/sections/Top10Hero";
 
+export const metadata = process.env.VERCEL_ENV === "preview"
+  ? { robots: { index: false, follow: false } }
+  : {};
+
 export default async function Top10Landing() {
   const testimonials = await getTestimonials();
   return (

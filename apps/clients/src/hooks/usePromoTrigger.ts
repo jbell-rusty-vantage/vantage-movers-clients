@@ -36,6 +36,7 @@ export function usePromoTrigger({
   }, [shouldSuppress]);
 
   const close = useCallback(() => {
+    fired.current = true;
     setOpen(false);
     if (oncePerSession) {
       try {
