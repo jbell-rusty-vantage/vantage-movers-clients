@@ -15,7 +15,7 @@ export function Header() {
   const phoneNumber = partner.phone;
 
   return (
-    <header className={cn("header", stuck && "is-stuck")}>
+    <header className={cn("header", partner.slug === "top10" && "header--top10", stuck && "is-stuck")}>
       <div className="wrap header__in">
         <div className="header__left">
           <Logo />

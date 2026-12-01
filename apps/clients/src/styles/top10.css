@@ -184,13 +184,29 @@
   .arrival__offer { display: grid; grid-template-columns: 1fr auto; gap: .2rem .8rem; }
   .arrival__offer button { grid-column: 2; grid-row: 1 / 3; }
 }
-@media (max-width: 560px) {
-  body:has(.arrival) .header__in { padding-inline: .75rem; gap: .5rem; }
-  body:has(.arrival) .header__left { gap: .5rem; }
-  body:has(.arrival) .header__partner { padding-left: .5rem; }
-  body:has(.arrival) .header .logo__img { width: clamp(4.9rem, 23vw, 7.5rem); height: auto; }
-  body:has(.arrival) .header__partner-img { width: clamp(3.5rem, 17vw, 5rem); height: auto; }
-  body:has(.arrival) .header .phone { flex: none; gap: .3rem; }
-  body:has(.arrival) .header .phone__icon { width: 1.65rem; height: 1.65rem; }
-  body:has(.arrival) .header .phone__num { white-space: nowrap; font-size: .8rem; }
+.header--top10 .header__in,
+.header--top10.is-stuck .header__in {
+  padding: .125rem clamp(.875rem, 3vw, 1.75rem);
+  gap: .75rem;
 }
+.header--top10 .header__left {
+  --brand-gap: clamp(.5rem, 1.2vw, .875rem);
+  gap: var(--brand-gap);
+}
+.header--top10 .logo, .header--top10 .phone { min-height: 2.75rem; }
+.header--top10 .logo__img {
+  width: clamp(4.5rem, 14vw, 6.5rem);
+  height: auto;
+}
+.header--top10 .header__partner {
+  padding-left: var(--brand-gap);
+  border-left: 1px solid #dce3e8;
+}
+.header--top10 .header__partner-img {
+  width: clamp(3rem, 9vw, 4.25rem);
+  height: auto;
+}
+.header--top10 .phone { flex: none; gap: .45rem; }
+.header--top10 .phone__icon { width: 1.65rem; height: 1.65rem; }
+.header--top10 .phone__icon svg { width: .875rem; height: .875rem; }
+.header--top10 .phone__num { white-space: nowrap; font-size: clamp(.8125rem, 1.6vw, 1rem); }
