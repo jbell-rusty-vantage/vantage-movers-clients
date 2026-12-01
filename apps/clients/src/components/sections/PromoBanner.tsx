@@ -1,10 +1,11 @@
 import { promoBanner, URGENCY_TEXT } from "@/content/sections";
 import { Banner } from "./Banner";
 import { Button } from "@/components/ui/Button";
+import type { SceneName } from "@/types";
 
-export function PromoBanner() {
+export function PromoBanner({ scene = promoBanner.scene }: { scene?: SceneName } = {}) {
   return (
-    <Banner content={promoBanner}>
+    <Banner content={{ ...promoBanner, scene }}>
       <Button variant="gold" size="lg" href="#quote">
         GET QUOTE
       </Button>

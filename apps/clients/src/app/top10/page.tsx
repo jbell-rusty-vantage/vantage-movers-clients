@@ -12,7 +12,15 @@ export default async function Top10Landing() {
   const testimonials = await getTestimonials();
   return (
     <>
-      <LandingPage source={PARTNERS.top10} testimonials={testimonials} heroSection={<Top10Hero />} />
+      <LandingPage
+        source={PARTNERS.top10}
+        testimonials={testimonials}
+        heroSection={<Top10Hero />}
+        images={{
+          expertiseBanner: "/top10/move-planning-call.webp",
+          longDistanceMoves: "/top10/new-city-arrival.webp",
+        }}
+      />
       <Script id="top10-invoca" strategy="afterInteractive">
         {`
           if (location.hostname === 'vantagemoves.com' && /^\\/top10\\/?$/.test(location.pathname)) {
