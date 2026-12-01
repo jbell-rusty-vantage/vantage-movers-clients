@@ -44,3 +44,13 @@ Final Main Site preview run [41123075482](https://github.com/jbell-rusty-vantage
 GitHub runs: [Main Site production](https://github.com/jbell-rusty-vantage/vantage-movers-clients/actions/runs/41121595409), [Clients baseline production](https://github.com/jbell-rusty-vantage/vantage-movers-clients/actions/runs/41121595245), [main-site preview rerun](https://github.com/jbell-rusty-vantage/vantage-movers-clients/actions/runs/41121714593), [Clients attribution-fix production](https://github.com/jbell-rusty-vantage/vantage-movers-clients/actions/runs/41123059784).
 
 The code/deployment evidence above does not qualify analytics dashboard delivery, UI interaction on every device/locale, Spanish legal copy, or promotion approval. Those remain explicit cloud-agent acceptance work.
+
+## Top 10 landing-page owner review · December 1, 2026
+
+| Review item | Evidence |
+| --- | --- |
+| Candidate | `agent/top10-owner-preview` at `d41b15b2087d494812e172f9c4e973aecf030b45`, based on main `85138d6`. Awaiting owner review. |
+| Preview | [Stable review alias](https://vantage-top10-preview.vercel.app/top10) · [pinned deployment](https://vantage-movers-clients-ogo4eo3nz-vantage-4d3db9ef.vercel.app/top10) · [successful build and deployment](https://github.com/jbell-rusty-vantage/vantage-movers-clients/actions/runs/46761126323). The alias is manually pinned. External reviewers use the separately issued 30-day share link. |
+| Design | Home-arrival photograph from the main-site optimization branch, adjacent quote form, mobile jump to the form and a photo-backed phone offer with a visible “View offer” control. |
+| Browser verification | Fresh Chrome sessions at 1440 and 390 CSS pixels loaded the owner link. Both reached quote details, displayed the configured $750 offer and linked to (888) 397-1005. Verified exit intent, explicit opening, Escape, return to quote, no horizontal overflow and noindex metadata. |
+| Intake | Verified the Preview API resolved to `testvantagemovers_sitepreview` through `/db` at `https://vantage-sites-preview-api.vercel.app` (deployment `dpl_ES2aEb4pNMWcdH6WBy8nRUetBCYj`). The deployed form returned HTTP 200 with `leadCaptured: true` for synthetic reference `PREVIEW-TOP10-20261201-D41B15B`. Separate stored-record readback and analytics dashboard counts were not verified. |
