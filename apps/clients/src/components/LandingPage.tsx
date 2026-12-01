@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { PartnerConfig } from "@/content/partners";
 import { SITE_IMAGES, type SiteImageKey } from "@/content/images";
 import type { Testimonial } from "@vantage/api-client";
@@ -13,6 +14,7 @@ import { FinalCTA } from "@/components/sections/FinalCTA";
 export interface LandingPageProps {
   /** Lead source resolved from the URL segment (partner or canonical site). */
   source: PartnerConfig;
+  heroSection?: ReactNode;
   /** Live testimonials from vantage-main-server (empty -> static fallback). */
   testimonials: Testimonial[];
   /** Source-specific phone number for visible call CTAs. */
@@ -39,6 +41,7 @@ export function LandingPage({
   testimonials,
   phone,
   images,
+  heroSection,
   heroOverlayOpacity,
   heroImageBrightness,
   heroImagePosition,
@@ -49,7 +52,7 @@ export function LandingPage({
 
   return (
     <main>
-      <Hero
+      {heroSection ?? <Hero
         source={source}
         phone={phoneNumber}
         backgroundImage={resolved.hero}
@@ -57,7 +60,7 @@ export function LandingPage({
         imageBrightness={heroImageBrightness}
         imagePosition={heroImagePosition}
         imagePositionLg={heroImagePositionLg}
-      />
+      />}
       <TrustStrip />
       <Services
         images={{

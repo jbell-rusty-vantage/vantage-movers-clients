@@ -201,6 +201,7 @@ function ZipCompletionField({
 
 export interface QuoteFormProps {
   compact?: boolean;
+  heading?: string;
   /** Lead source company sent to the API (from the landing-page URL segment). */
   sourceCompany?: string;
   /** Origin site recorded with the lead. */
@@ -209,7 +210,7 @@ export interface QuoteFormProps {
   phone?: string;
 }
 
-export function QuoteForm({ compact, sourceCompany, sourceCompanySite, phone }: QuoteFormProps) {
+export function QuoteForm({ compact, heading = "Request Moving Quote", sourceCompany, sourceCompanySite, phone }: QuoteFormProps) {
   const [step, setStep] = useState(0);
   const [result, setResult] = useState<QuoteResult | null>(null);
   const [loading, setLoading] = useState(false);
@@ -353,7 +354,7 @@ export function QuoteForm({ compact, sourceCompany, sourceCompanySite, phone }: 
       noValidate
     >
       <div className="qf__head">
-        <h3>Request Moving Quote</h3>
+        <h3>{heading}</h3>
       </div>
 
       <StepIndicator step={step} />

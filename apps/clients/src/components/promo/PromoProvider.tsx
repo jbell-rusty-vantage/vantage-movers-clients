@@ -15,6 +15,7 @@ import { promo } from "@/content/promo";
 import { resolvePartner } from "@/content/partners";
 import { usePromoTrigger } from "@/hooks/usePromoTrigger";
 import { PromoModal } from "./PromoModal";
+import { Top10OfferDialog } from "./Top10OfferDialog";
 
 interface PromoContextValue {
   openPromo: () => void;
@@ -32,7 +33,10 @@ export function usePromo() {
 
 export function PromoProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const phoneNumber = resolvePartner(pathname).phone;
+  const partner = resolvePartner(pathname);
+  const phoneNumber = partner.phone;
+  const isTop10 = partner.slug === "top10";
+  const [manualOffer, setManualOffer] = useState(false);
   const previousPathname = useRef(pathname);
   const promoSuppressedRef = useRef(false);
   const [promoSuppressed, setPromoSuppressed] = useState(false);
@@ -47,8 +51,8 @@ export function PromoProvider({ children }: { children: ReactNode }) {
     shouldSuppress: shouldSuppressPromo,
   });
   const contextValue = useMemo(
-    () => ({ openPromo: openNow, setPromoSuppressed: updatePromoSuppressed }),
-    [openNow, updatePromoSuppressed],
+    () => ({ openPromo: isTop10 ? () => setManualOffer(true) : openNow, setPromoSuppressed: updatePromoSuppressed }),
+    [isTop10, openNow, updatePromoSuppressed],
   );
 
   useEffect(() => {
@@ -58,6 +62,7 @@ export function PromoProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (previousPathname.current !== pathname) {
       previousPathname.current = pathname;
+      setManualOffer(false);
       if (open) close();
     }
   }, [close, open, pathname]);
@@ -65,7 +70,10 @@ export function PromoProvider({ children }: { children: ReactNode }) {
   return (
     <PromoContext.Provider value={contextValue}>
       {children}
-      {promo.enabled && (
+      {promo.enabled && isTop10 && (open || manualOffer) && (
+        <Top10OfferDialog phone={phoneNumber} onClose={() => { setManualOffer(false); close(); }} />
+      )}
+      {promo.enabled && !isTop10 && (
         <PromoModal
           open={open}
           onClose={close}
