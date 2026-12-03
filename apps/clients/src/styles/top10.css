@@ -1,5 +1,12 @@
 /* Top 10 partner landing page */
-.top10-pricing { padding-block: clamp(1.25rem, 2.8vw, 2.5rem); }
+.top10-pricing { padding-block: clamp(1.25rem, 2.8vw, 2.5rem); scroll-margin-top: 5rem; }
+.top10-pricing .mtf-route .line,
+.top10-pricing .mtf-route .d2 { top: .8rem; }
+@media (max-width: 76rem) {
+  .top10-pricing .mtf-route .line { right: 1%; border-top-right-radius: 1.25rem; }
+  .top10-pricing .mtf-route .d2 { right: 1%; }
+  .top10-pricing .mtf-route .d1 { left: 1%; }
+}
 .top10-pricing .banner__in { max-width: 64rem; }
 .top10-pricing h2 {
   margin-top: .35rem;
