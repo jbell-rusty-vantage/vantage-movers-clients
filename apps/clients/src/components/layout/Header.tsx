@@ -32,7 +32,7 @@ export function Header() {
             </span>
           ) : null}
         </div>
-        <Phone num={phoneNumber} label="Call for a free quote" analyticsLocation="header" />
+        <Phone num={phoneNumber} analyticsLocation="header" />
       </div>
     </header>
   );

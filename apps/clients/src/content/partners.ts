@@ -47,6 +47,7 @@ export const MAIN_SITE: PartnerConfig = {
   name: "Vantage Home Movers",
   sourceCompany: "main_site",
   sourceCompanySite: "vantagequotes.com",
+  phone: "(888) 397-1005",
 };
 
 export const PARTNERS: Record<string, PartnerConfig> = {

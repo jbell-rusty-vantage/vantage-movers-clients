@@ -561,7 +561,8 @@
   width: clamp(3rem, 9vw, 4.25rem);
   height: auto;
 }
-.header--landing .phone { flex: none; gap: .45rem; }
-.header--landing .phone__icon { width: 1.65rem; height: 1.65rem; }
-.header--landing .phone__icon svg { width: .875rem; height: .875rem; }
-.header--landing .phone__num { white-space: nowrap; font-size: clamp(.95rem, 2.2vw, 1.55rem); }
+.header--landing .phone { flex: none; gap: .45rem; font-size: clamp(.95rem, 2.2vw, 1.55rem); }
+.header--landing .phone__icon,
+.header--landing .phone__icon svg { width: 1em; height: 1em; }
+.header--landing .phone__icon { background: transparent; }
+.header--landing .phone__num { white-space: nowrap; font-size: inherit; }
