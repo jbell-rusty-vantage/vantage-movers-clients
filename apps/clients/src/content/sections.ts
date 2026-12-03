@@ -49,13 +49,11 @@ export const expertiseBanner: BannerContent = {
   image: SITE_IMAGES.expertiseBanner,
 };
 
-/** 12. Final CTA banner. */
-export const finalCta: BannerContent = {
-  scene: "finalcta",
-  eyebrow: "",
-  title: ["Request a Free Moving Quote."],
-  body: "Tell us your pickup zip code to get your FREE estimate",
-  overlay: 0.7,
+export const finalCta = {
+  intro: "Ready to Make Your Move?",
+  title: "GET A FREE PERSONALIZED MOVING ESTIMATE TODAY",
+  prompt: "Speak to a moving coordinator",
+  button: "GET MY FREE ESTIMATE",
 };
 
 /** 11. Support two-column section (reversed). */

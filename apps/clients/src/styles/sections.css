@@ -172,7 +172,6 @@
 }
 
 .hero__bg,
-.finalcta__bg,
 .banner__bg {
   border-radius: 0;
   height: 100%;
@@ -183,8 +182,7 @@
 }
 
 .hero__bg.fill,
-.banner__bg.fill,
-.finalcta__bg.fill {
+.banner__bg.fill {
   position: absolute;
 }
 
@@ -776,10 +774,10 @@
 }
 
 .finalcta {
+  background: var(--navy);
   color: #fff;
-  overflow: hidden;
-  padding: 100px 0;
-  position: relative;
+  padding-block: clamp(3rem, 6vw, 5.5rem);
+  scroll-margin-top: 5rem;
   text-align: center;
 }
 
@@ -787,47 +785,36 @@
   align-items: center;
   display: flex;
   flex-direction: column;
-  gap: 22px;
-  margin-top: -28px;
-  position: relative;
-  z-index: 5;
+}
+
+.finalcta__intro {
+  color: #ffda85;
+  font-size: clamp(1.12rem, 2vw, 1.5rem);
+  font-weight: 700;
 }
 
 .finalcta h2 {
   color: #fff;
-  font-size: clamp(34px, 5vw, 60px);
+  font-size: clamp(2.12rem, 5.7vw, 5rem);
+  line-height: 1.02;
+  max-width: 22ch;
+  margin-block: .65rem clamp(1.5rem, 3vw, 2.25rem);
+  text-wrap: balance;
 }
 
-.finalcta__body {
-  color: rgba(255, 255, 255, 0.92);
-  font-size: clamp(16px, 2vw, 20px);
-  line-height: 1.5;
-  margin: 0;
-  max-width: 560px;
-  text-align: center;
+.finalcta__prompt {
+  font-size: clamp(1rem, 1.5vw, 1.18rem);
 }
 
-.finalcta__call {
-  color: rgba(255, 255, 255, 0.92);
-  font-size: 18px;
-  font-weight: 600;
-  margin: 0;
-}
-
-.finalcta__call a {
+.finalcta__number {
   color: #fff;
+  font-size: clamp(1.75rem, 3.5vw, 3rem);
   font-weight: 800;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  line-height: 1.25;
+  padding-block: .2rem;
+  margin-bottom: 1.15rem;
 }
-
-.finalcta .phone {
-  margin-top: 4px;
-}
-
-.finalcta .phone__num {
-  font-size: 26px;
-}
+.finalcta__number:hover { text-decoration: underline; }
 
 .footer {
   background: var(--navy);
@@ -1168,8 +1155,7 @@
     padding: 86px 0;
   }
 
-  .banner h2,
-  .finalcta h2 {
+  .banner h2 {
     font-size: clamp(30px, 10vw, 42px);
   }
 
@@ -1197,19 +1183,6 @@
   .twocol__img {
     border-width: 4px;
     min-height: 190px;
-  }
-
-  .finalcta {
-    padding: 72px 0;
-  }
-
-  .finalcta__in {
-    gap: 18px;
-    margin-top: -20px;
-  }
-
-  .finalcta__call {
-    font-size: 16px;
   }
 
   .truststrip__in {
@@ -1383,18 +1356,6 @@
 
   .twocol__img {
     min-height: 160px;
-  }
-
-  .finalcta {
-    padding: 58px 0;
-  }
-
-  .finalcta__body {
-    font-size: 15px;
-  }
-
-  .finalcta__call {
-    font-size: 14.5px;
   }
 
   .finalcta .btn {
