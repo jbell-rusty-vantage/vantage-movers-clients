@@ -50,4 +50,30 @@ describe("partner source attribution", () => {
     expect(response.ok).toBe(false);
     expect(await response.json()).toEqual({ leadCaptured: false });
   });
+
+  it.each([
+    { reference: undefined, smsConsent: false },
+    { reference: "   ", smsConsent: true },
+    { reference: "😀".repeat(65), smsConsent: false },
+    { reference: "ABC\u0001DEF", smsConsent: true },
+    { reference: null, smsConsent: true },
+  ])("captures once with an unusable optional reference and consent $smsConsent", async ({ reference, smsConsent }) => {
+    const { POST } = await import("./route");
+    const response = await POST(new Request("https://vantagemoves.com/api/quote", {
+      method: "POST",
+      body: JSON.stringify({
+        pickup: "10001", dest: "94105", date: "2099-01-15", size: "Studio",
+        name: "Synthetic Test", phone: "2025550100", email: "test@example.com",
+        sms_consent: smsConsent, source_company: "top10_leads", ref_no: reference,
+      }),
+    }));
+    expect(response.status).toBe(200);
+    expect((await response.json()).leadCaptured).toBe(true);
+    expect(createFormLead).toHaveBeenCalledOnce();
+    expect(createFormLead).toHaveBeenCalledWith(expect.objectContaining({
+      source_company: "top10_leads", source_company_site: "vantagemoves.com/top10",
+      post_to_granot: true, sms_consent: smsConsent,
+    }), "api/v1/form-leads");
+    expect(createFormLead.mock.calls[0][0]).not.toHaveProperty("ref_no");
+  });
 });

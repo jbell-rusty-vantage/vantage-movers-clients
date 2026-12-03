@@ -7,7 +7,6 @@ import {
   useEffect,
   useMemo,
   useRef,
-  useState,
   type ReactNode,
 } from "react";
 import { usePathname } from "next/navigation";
@@ -36,33 +35,26 @@ export function PromoProvider({ children }: { children: ReactNode }) {
   const partner = resolvePartner(pathname);
   const phoneNumber = partner.phone;
   const isLanding = isLandingPath(pathname);
-  const [manualOffer, setManualOffer] = useState(false);
+  const idleSeconds = isLanding && partner.slug === "top10" ? 10 : promo.inactivitySec;
   const previousPathname = useRef(pathname);
   const promoSuppressedRef = useRef(false);
-  const [promoSuppressed, setPromoSuppressed] = useState(false);
   const shouldSuppressPromo = useCallback(() => promoSuppressedRef.current, []);
   const updatePromoSuppressed = useCallback((suppressed: boolean) => {
     promoSuppressedRef.current = suppressed;
-    setPromoSuppressed(suppressed);
   }, []);
   const [open, openNow, close] = usePromoTrigger({
-    inactivitySec: promo.enabled ? promo.inactivitySec : 0,
+    inactivitySec: promo.enabled ? idleSeconds : 0,
     exitIntent: promo.enabled && promo.exitIntent,
     shouldSuppress: shouldSuppressPromo,
   });
   const contextValue = useMemo(
-    () => ({ openPromo: isLanding ? () => setManualOffer(true) : openNow, setPromoSuppressed: updatePromoSuppressed }),
-    [isLanding, openNow, updatePromoSuppressed],
+    () => ({ openPromo: openNow, setPromoSuppressed: updatePromoSuppressed }),
+    [openNow, updatePromoSuppressed],
   );
-
-  useEffect(() => {
-    if (promoSuppressed && open) close();
-  }, [close, open, promoSuppressed]);
 
   useEffect(() => {
     if (previousPathname.current !== pathname) {
       previousPathname.current = pathname;
-      setManualOffer(false);
       if (open) close();
     }
   }, [close, open, pathname]);
@@ -70,8 +62,8 @@ export function PromoProvider({ children }: { children: ReactNode }) {
   return (
     <PromoContext.Provider value={contextValue}>
       {children}
-      {promo.enabled && isLanding && (open || manualOffer) && (
-        <OfferDialog phone={phoneNumber} onClose={() => { setManualOffer(false); close(); }} />
+      {promo.enabled && isLanding && open && (
+        <OfferDialog phone={phoneNumber} onClose={close} />
       )}
       {promo.enabled && !isLanding && (
         <PromoModal

@@ -10,7 +10,7 @@ export interface PromoTriggerOptions {
   inactivitySec?: number;
   /** Fire when the cursor leaves the top of the viewport (desktop). */
   exitIntent?: boolean;
-  /** Don't auto-fire again once dismissed this session. */
+  /** Don't auto-fire again once displayed this session. */
   oncePerSession?: boolean;
   /** Prevent opening while the customer is in a higher-priority flow. */
   shouldSuppress?: () => boolean;
@@ -30,14 +30,7 @@ export function usePromoTrigger({
   const fired = useRef(false);
 
   const openNow = useCallback(() => {
-    if (shouldSuppress?.()) return;
     fired.current = true;
-    setOpen(true);
-  }, [shouldSuppress]);
-
-  const close = useCallback(() => {
-    fired.current = true;
-    setOpen(false);
     if (oncePerSession) {
       try {
         sessionStorage.setItem(PROMO_SEEN_KEY, "1");
@@ -45,7 +38,9 @@ export function usePromoTrigger({
         /* ignore */
       }
     }
+    setOpen(true);
   }, [oncePerSession]);
+  const close = useCallback(() => setOpen(false), []);
 
   useEffect(() => {
     if (oncePerSession) {
@@ -58,26 +53,24 @@ export function usePromoTrigger({
 
     let timer: ReturnType<typeof setTimeout> | null = null;
 
-    const isTyping = () => {
-      const el = document.activeElement as HTMLElement | null;
-      return !!el?.closest?.(".qf, input, textarea, select");
-    };
-
-    const isSuppressed = () => shouldSuppress?.() ?? false;
-
     const schedule = () => {
       if (timer) clearTimeout(timer);
-      if (!fired.current && inactivitySec > 0) timer = setTimeout(fire, inactivitySec * 1000);
+      if (!document.hidden && !fired.current && inactivitySec > 0) {
+        timer = setTimeout(fire, inactivitySec * 1000);
+      }
     };
 
     function fire() {
-      if (fired.current) return;
-      if (isTyping() || isSuppressed()) {
+      if (fired.current || document.hidden) return;
+      if (
+        shouldSuppress?.() ||
+        document.activeElement?.closest(".qf, input, textarea, select") ||
+        document.querySelector('.qf [aria-expanded="true"]')
+      ) {
         schedule();
         return;
       }
-      fired.current = true;
-      setOpen(true);
+      openNow();
     }
 
     const onActivity = () => {
@@ -99,12 +92,15 @@ export function usePromoTrigger({
       "mousemove",
       "mousedown",
       "keydown",
+      "input",
+      "focusin",
       "scroll",
       "touchstart",
       "wheel",
     ];
     acts.forEach((a) => window.addEventListener(a, onActivity, { passive: true }));
-    if (exitIntent) {
+    document.addEventListener("visibilitychange", schedule);
+    if (exitIntent && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
       document.addEventListener("mouseout", onExit);
       document.documentElement.addEventListener("mouseleave", onExit);
     }
@@ -113,10 +109,11 @@ export function usePromoTrigger({
     return () => {
       if (timer) clearTimeout(timer);
       acts.forEach((a) => window.removeEventListener(a, onActivity));
+      document.removeEventListener("visibilitychange", schedule);
       document.removeEventListener("mouseout", onExit);
       document.documentElement.removeEventListener("mouseleave", onExit);
     };
-  }, [inactivitySec, exitIntent, oncePerSession, shouldSuppress]);
+  }, [inactivitySec, exitIntent, oncePerSession, openNow, shouldSuppress]);
 
   return [open, openNow, close];
 }

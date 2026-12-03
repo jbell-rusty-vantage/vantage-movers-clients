@@ -4,6 +4,7 @@ import { quoteFormSchema } from "@/schemas/quote-form.schema";
 import { estimate } from "@/lib/estimate";
 import { createFormLead, type CreateFormLeadInput } from "@vantage/api-client";
 import { PARTNERS } from "@/content/partners";
+import { normalizeTop10Reference } from "@/lib/partner-reference";
 
 /** Source companies the API recognizes; anything else falls back to main_site. */
 const SOURCE_COMPANIES = [
@@ -17,7 +18,7 @@ const SOURCE_COMPANIES = [
 const requestSchema = quoteFormSchema.extend({
   source_company: z.string().trim().optional(),
   source_company_site: z.string().trim().optional(),
-  ref_no: z.string().trim().optional(),
+  ref_no: z.string().optional().catch(undefined),
   sms_consent: z.boolean().optional(),
 });
 
@@ -48,6 +49,7 @@ export async function POST(req: Request) {
     parsed.data;
   const sourceCompany = normalizeSourceCompany(source_company);
   const fromTop10Landing = sourceCompany === PARTNERS.top10.sourceCompany;
+  const reference = fromTop10Landing ? normalizeTop10Reference(ref_no) : ref_no?.trim();
 
   const leadPayload: CreateFormLeadInput = {
     source_company: sourceCompany,
@@ -59,7 +61,7 @@ export async function POST(req: Request) {
     destination_zip: quote.dest,
     move_size: quote.size,
     move_date: quote.date,
-    ...(ref_no && { ref_no }),
+    ...(reference && { ref_no: reference }),
     ...(fromTop10Landing && { post_to_granot: true }),
     sms_consent: sms_consent ?? quote.smsConsent,
   };

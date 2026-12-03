@@ -435,7 +435,6 @@
 .arrival__quote :is(input, select) { font-size: 1rem; }
 .arrival__quote .qf__help { font-size: .94rem; }
 .arrival__quote .qf__phone { margin-top: .15rem; min-height: 2.75rem; font-size: clamp(1.45rem, 2.3vw, 1.85rem); }
-.arrival__quote .qf__legal { font-size: .78rem; }
 .arrival__offer {
   background: #103349;
   color: white;

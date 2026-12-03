@@ -98,7 +98,7 @@ export function Footer() {
       <div className="footer__legal">
         <div className="wrap">
           <p className="footer__dot">
-            {site.license.dot} &nbsp; {site.license.mc}
+            {site.license.label} · {site.license.dot} · {site.license.mc}
           </p>
           <p className="footer__disc">{site.brokerDisclaimer}</p>
           <p className="footer__copy">

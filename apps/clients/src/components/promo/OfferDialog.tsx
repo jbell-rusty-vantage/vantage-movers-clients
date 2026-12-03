@@ -11,9 +11,15 @@ export function OfferDialog({ onClose, phone = site.phone }: { onClose: () => vo
   const dialog = useRef<HTMLDialogElement>(null);
   useLockBodyScroll(true);
   useEffect(() => {
+    const previousFocus = document.activeElement;
     const element = dialog.current;
     element?.showModal();
-    return () => element?.close();
+    return () => {
+      element?.close();
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) {
+        previousFocus.focus({ preventScroll: true });
+      }
+    };
   }, []);
 
   function resumeQuote() {

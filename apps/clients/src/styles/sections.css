@@ -407,6 +407,23 @@
   font-size: .95rem;
 }
 
+.testi__bbb {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  max-width: 100%;
+  min-height: 2.75rem;
+  margin-top: 1rem;
+  color: var(--trust-blue);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.testi__bbb img { flex: none; width: 4rem; height: auto; }
+
 .testi__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

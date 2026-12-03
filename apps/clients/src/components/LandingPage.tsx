@@ -67,7 +67,7 @@ export function LandingPage({
       />
       <TrustStrip />
       <OfferButton />
-      <Testimonials items={testimonials} />
+      <Testimonials items={testimonials} showBbbReviews={source.slug === "top10"} />
       <WhatSetsUsApart phone={phoneNumber} />
       <PromoBanner />
       <MovingSavings />

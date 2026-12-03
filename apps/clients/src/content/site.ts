@@ -15,6 +15,7 @@ export const site: SiteConfig = {
     line2: "Boynton Beach, FL 33426",
   },
   license: {
+    label: "Licensed Moving Broker",
     dot: "DOT: 4078939",
     mc: "MC: 1551322",
   },

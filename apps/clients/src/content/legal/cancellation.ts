@@ -1,22 +1,34 @@
 import type { LegalDoc } from "@/types";
-import { site, telHref } from "@/content/site";
+import { site } from "@/content/site";
 
 const email = site.email;
 const mailto = `mailto:${email}`;
-const tel = telHref();
+const phone = "(954) 839-6936";
+const tel = "tel:+19548396936";
 
 export const cancellationPolicy: LegalDoc = {
   slug: "cancellation",
   title: "Cancellation Policy",
   description:
     "Vantage Movers Cancellation Policy — broker fee disclosure, refund terms, and how to submit a cancellation request.",
-  lastUpdated: "June 5, 2026",
-  heroNote: "Please read carefully before requesting a cancellation or refund.",
-  lead: "This Cancellation Policy explains the nature of the fee collected by Vantage Movers, how carrier payments work, and the terms that apply to cancellations and refunds. By signing your bill of lading and engaging our services, you acknowledge and agree to the terms below.",
+  lastUpdated: "December 3, 2026",
+  heroNote: "Cancellation requests must be made in writing.",
+  lead: "If you need to cancel your move, contact Vantage Movers in writing. You can also call us with questions about your broker fee or carrier payments.",
   sections: [
     {
-      id: "brokerfee",
+      id: "howto",
       index: "01",
+      title: "How to Cancel",
+      blocks: [
+        {
+          type: "p",
+          html: `Email your cancellation request to <a href="${mailto}">${email}</a>. For more information, call <a href="${tel}">${phone}</a>.`,
+        },
+      ],
+    },
+    {
+      id: "brokerfee",
+      index: "02",
       title: "Broker Fee Disclosure",
       blocks: [
         {
@@ -27,7 +39,7 @@ export const cancellationPolicy: LegalDoc = {
     },
     {
       id: "carrier",
-      index: "02",
+      index: "03",
       title: "Carrier Charges & Payments",
       blocks: [
         {
@@ -42,7 +54,7 @@ export const cancellationPolicy: LegalDoc = {
     },
     {
       id: "separate",
-      index: "03",
+      index: "04",
       title: "Separate Transactions",
       blocks: [
         {
@@ -53,65 +65,30 @@ export const cancellationPolicy: LegalDoc = {
     },
     {
       id: "nonrefundable",
-      index: "04",
-      title: "Non-Refundable Broker Fee",
+      index: "05",
+      title: "Broker Deposits and Refunds",
       blocks: [
         {
           type: "p",
-          html: "Since our fee for service begins immediately, you understand and agree to our broker fee being <strong>non-refundable with no exceptions 72 hours after signing your bill of lading</strong>.",
-        },
-        {
-          type: "callout",
-          html: "<strong>Important:</strong> Deposits are not refundable outside of the three-day window, if you are within five (5) days of your first scheduled pickup day, or after the mover has begun the physical moving services.",
+          html: "Review your written agreement with Vantage Movers for the deposit and refund terms that apply to your booking. If you have questions about a payment, contact us using the details below.",
         },
       ],
     },
     {
       id: "federal",
-      index: "05",
-      title: "Federal Regulation",
-      blocks: [
-        {
-          type: "p",
-          html: "In accordance with the U.S. Code <strong>49 CFR § 375.505(h)</strong>, an estimate/order may not be canceled, and deposits are not refundable outside of the three-day window, or if you are within five (5) days of your first scheduled pickup day, or after the mover has begun the physical moving services, including but not limited to: packing, loading, storage, transportation to and from the pick-up or delivery address, etc.",
-        },
-      ],
-    },
-    {
-      id: "noncancelable",
       index: "06",
-      title: "When Cancellation Is Not Permitted",
+      title: "Your Right to Cancel the Bill of Lading",
       blocks: [
         {
           type: "p",
-          html: "Services may not be canceled after the customer's property has been loaded on the truck. This includes, but is not limited to, any of the following physical moving services once they have begun:",
-        },
-        {
-          type: "ul",
-          items: [
-            "Packing of your household goods",
-            "Loading of your property onto the truck",
-            "Storage of your household goods",
-            "Transportation to and from the pick-up or delivery address",
-          ],
-        },
-      ],
-    },
-    {
-      id: "howto",
-      index: "07",
-      title: "How to Cancel",
-      blocks: [
-        {
-          type: "p",
-          html: `All cancellation requests must be sent in writing to <a href="${mailto}">${email}</a>. For more information, please call us at <a href="${tel}">${site.phone}</a>.`,
+          html: 'Your interstate mover must give you three days after you sign the bill of lading to cancel it without penalty. See <a href="https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-375/subpart-E/section-375.505#p-375.505(h)">49 CFR § 375.505(h)</a>.',
         },
       ],
     },
   ],
   contact: {
     heading: "Need help with a cancellation?",
-    bodyHtml: `Email <a href="${mailto}">${email}</a><br />Call <a href="${tel}">${site.phone}</a> · ${site.hours}`,
+    bodyHtml: `Email <a href="${mailto}">${email}</a><br />Call <a href="${tel}">${phone}</a> · ${site.hours}`,
     actions: [
       { label: "Email Support", href: mailto, variant: "gold", icon: "arrowRight" },
       { label: "Privacy Policy", href: "/privacy", variant: "ghost" },

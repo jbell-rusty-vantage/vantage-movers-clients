@@ -11,6 +11,8 @@ import {
 import { zodResolver } from "@hookform/resolvers/zod";
 import { cn } from "@vantage/utils";
 import { telHref } from "@/lib/format";
+import { resolvePartnerReference } from "@/lib/partner-reference";
+import { PARTNERS } from "@/content/partners";
 import { quoteFormAnalytics, trackEvent, trackZipNotRecognized } from "@/lib/analytics";
 import { site } from "@/content/site";
 import {
@@ -218,13 +220,19 @@ export function QuoteForm({ compact, heading = "Request Moving Quote", sourceCom
   const [pickupZip, setPickupZip] = useState("");
   const [destZip, setDestZip] = useState("");
 
-  // Lead-source ref number passed by partner companies (?ref_no=...).
   const searchParams = useSearchParams();
-  const refNo = searchParams.get("ref_no")?.trim() || undefined;
   const { setPromoSuppressed } = usePromo();
   const formStarted = useRef(false);
   const submitting = useRef(false);
   const phoneNumber = phone ?? site.phone;
+
+  useEffect(() => {
+    if (sourceCompany === PARTNERS.top10.sourceCompany) {
+      resolvePartnerReference(sourceCompany, searchParams.get("ref_no"));
+    }
+  }, [searchParams, sourceCompany]);
+
+  useEffect(() => () => setPromoSuppressed(false), [setPromoSuppressed]);
 
   const {
     register,
@@ -293,7 +301,7 @@ export function QuoteForm({ compact, heading = "Request Moving Quote", sourceCom
           ...getValues(),
           source_company: sourceCompany,
           source_company_site: sourceCompanySite,
-          ref_no: refNo,
+          ref_no: resolvePartnerReference(sourceCompany, new URLSearchParams(window.location.search).get("ref_no")),
           sms_consent: getValues("smsConsent"),
         }),
       });
@@ -523,6 +531,12 @@ export function QuoteForm({ compact, heading = "Request Moving Quote", sourceCom
               {submitError}
             </p>
           )}
+          {step === 1 && (
+            <p id="quote-disclosure" className="qf__legal">
+              By submitting this form, you acknowledge that Vantage Movers may contact you with updates,
+              offers, and information relevant to your moving process.
+            </p>
+          )}
           <div className="qf__foot">
             {step > 0 && (
               <button
@@ -534,7 +548,14 @@ export function QuoteForm({ compact, heading = "Request Moving Quote", sourceCom
                 Previous
               </button>
             )}
-            <Button type="submit" variant="gold" block disabled={loading} arrow={!loading}>
+            <Button
+              type="submit"
+              variant="gold"
+              block
+              disabled={loading}
+              arrow={!loading}
+              aria-describedby={step === 1 ? "quote-disclosure" : undefined}
+            >
               {loading ? "Calculating…" : step === 1 ? "GET QUOTE" : "GET MY FREE QUOTE"}
             </Button>
           </div>
@@ -549,11 +570,6 @@ export function QuoteForm({ compact, heading = "Request Moving Quote", sourceCom
       >
         <Icon name="phone" width={16} height={16} fill="currentColor" stroke="none" /> {phoneNumber}
       </a>
-
-      <p className="qf__legal">
-        By submitting this form, you acknowledge that Vantage Movers may contact you with updates,
-        offers, and information relevant to your moving process.
-      </p>
     </form>
   );
 }

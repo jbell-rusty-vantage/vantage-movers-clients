@@ -322,10 +322,9 @@
 
 .qf__legal {
   color: var(--steel);
-  font-size: 10.5px;
+  font-size: .9375rem;
   line-height: 1.5;
   margin-top: 14px;
-  text-align: center;
 }
 
 .qf__legal a {

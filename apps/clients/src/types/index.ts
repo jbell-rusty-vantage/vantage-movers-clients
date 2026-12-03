@@ -49,6 +49,7 @@ export interface SiteConfig {
     line2: string;
   };
   license: {
+    label: string;
     dot: string;
     mc: string;
   };

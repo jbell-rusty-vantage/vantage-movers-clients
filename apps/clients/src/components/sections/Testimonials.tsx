@@ -1,4 +1,5 @@
-import { reviews, reviewsIntro } from "@/content/reviews";
+import Image from "next/image";
+import { bbbReviews, reviews, reviewsIntro } from "@/content/reviews";
 import type { Testimonial } from "@vantage/api-client";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Icon } from "@/components/ui/Icon";
@@ -49,7 +50,10 @@ function toCardData(items: Testimonial[]): CardData[] {
   }));
 }
 
-export function Testimonials({ items = [] }: { items?: Testimonial[] }) {
+export function Testimonials({
+  items = [],
+  showBbbReviews = false,
+}: { items?: Testimonial[]; showBbbReviews?: boolean }) {
   const candidates = [
     ...toCardData(items),
     ...reviews.map((r) => ({ name: r.name, text: r.text, sublabel: r.location, rating: 5 })),
@@ -67,10 +71,16 @@ export function Testimonials({ items = [] }: { items?: Testimonial[] }) {
   return (
     <section className="section testi" id="reviews" aria-labelledby="reviews-title">
       <div className="wrap">
-        <div className="section__head reveal">
+        <div className="section__head">
           <Eyebrow center>{reviewsIntro.eyebrow}</Eyebrow>
           <h2 id="reviews-title">{reviewsIntro.title}</h2>
           <p>{reviewsIntro.body}</p>
+          {showBbbReviews && (
+            <a className="testi__bbb" href={bbbReviews.href}>
+              <Image src="/top10/BBB.svg" alt="" width={64} height={40} />
+              <span>{bbbReviews.label}</span>
+            </a>
+          )}
         </div>
         <div className="testi__grid">
           {cards.map((card) => (
