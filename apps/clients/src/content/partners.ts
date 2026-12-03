@@ -76,7 +76,7 @@ export const PARTNERS: Record<string, PartnerConfig> = {
     name: "Top 10",
     sourceCompany: "top10_leads",
     sourceCompanySite: "vantagemoves.com/top10",
-    phone: "(888) 724-0625",
+    phone: "(888) 397-1005",
     logo: "/partnerlogos/top10.svg",
     logoWidth: 130,
     logoHeight: 36,

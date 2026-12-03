@@ -42,7 +42,7 @@ test("idle restarts after activity and visibility changes, then shows only once 
   await expect(dialog).toHaveCount(0);
   await page.clock.fastForward(1);
   await expect(dialog).toBeVisible();
-  await expect(dialog.getByRole("link", { name: "Call (888) 724-0625" })).toHaveAttribute("href", "tel:8887240625");
+  await expect(dialog.getByRole("link", { name: "Call (888) 397-1005" })).toHaveAttribute("href", "tel:8883971005");
 
   // A reload while the offer is still open must not show a second automatic offer.
   await page.reload({ waitUntil: "networkidle" });
