@@ -774,8 +774,8 @@
 }
 
 .finalcta {
-  background: var(--navy);
-  color: #fff;
+  background-color: #fff;
+  color: #062b55;
   padding-block: clamp(3rem, 6vw, 5.5rem);
   scroll-margin-top: 5rem;
   text-align: center;
@@ -788,13 +788,13 @@
 }
 
 .finalcta__intro {
-  color: #ffda85;
+  color: #145da0;
   font-size: clamp(1.12rem, 2vw, 1.5rem);
   font-weight: 700;
 }
 
 .finalcta h2 {
-  color: #fff;
+  color: inherit;
   font-size: clamp(2.12rem, 5.7vw, 5rem);
   line-height: 1.02;
   max-width: 22ch;
@@ -807,7 +807,7 @@
 }
 
 .finalcta__number {
-  color: #fff;
+  color: inherit;
   font-size: clamp(1.75rem, 3.5vw, 3rem);
   font-weight: 800;
   line-height: 1.25;
