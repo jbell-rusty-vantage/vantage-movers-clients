@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { cn } from "@vantage/utils";
-import { resolvePartner } from "@/content/partners";
+import { isLandingPath, resolvePartner } from "@/content/partners";
 import { useStickyHeader } from "@/hooks/useStickyHeader";
 import { Phone } from "@/components/ui/Phone";
 import { Logo } from "./Logo";
@@ -15,7 +15,7 @@ export function Header() {
   const phoneNumber = partner.phone;
 
   return (
-    <header className={cn("header", partner.slug === "top10" && "header--top10", stuck && "is-stuck")}>
+    <header className={cn("header", isLandingPath(pathname) && "header--landing", stuck && "is-stuck")}>
       <div className="wrap header__in">
         <div className="header__left">
           <Logo />

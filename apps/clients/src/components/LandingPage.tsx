@@ -1,10 +1,9 @@
-import type { ReactNode } from "react";
 import type { PartnerConfig } from "@/content/partners";
 import { SITE_IMAGES, type SiteImageKey } from "@/content/images";
 import type { Testimonial } from "@vantage/api-client";
-import { Hero } from "@/components/sections/Hero";
+import { Hero, type HeroLayout } from "@/components/sections/Hero";
 import { TrustStrip } from "@/components/sections/TrustStrip";
-import { Top10OfferButton } from "@/components/promo/Top10OfferButton";
+import { OfferButton } from "@/components/promo/OfferButton";
 import { Services } from "@/components/sections/Services";
 import { PromoBanner } from "@/components/sections/PromoBanner";
 import { Testimonials } from "@/components/sections/Testimonials";
@@ -13,20 +12,21 @@ import { FinalCTA } from "@/components/sections/FinalCTA";
 export interface LandingPageProps {
   /** Lead source resolved from the URL segment (partner or canonical site). */
   source: PartnerConfig;
-  heroSection?: ReactNode;
+  /** Overlay spans the entire hero. Split places the photo next to the quote card. */
+  heroLayout?: HeroLayout;
   /** Live testimonials from vantage-main-server (empty -> static fallback). */
   testimonials: Testimonial[];
   /** Source-specific phone number for visible call CTAs. */
   phone?: string;
   /** Override section photos by registry key or public path/filename. */
   images?: Partial<Record<SiteImageKey, string>>;
-  /** Dark gradient over hero photo (0–1). Lower = brighter. Defaults to `hero.overlayOpacity`. */
+  /** Dark gradient over hero photo (0–1). Lower = brighter. */
   heroOverlayOpacity?: number;
-  /** Hero photo brightness (1 = normal). Defaults to `hero.imageBrightness`. */
+  /** Hero photo brightness (1 = normal). */
   heroImageBrightness?: number;
-  /** Hero photo object-position. Defaults to `hero.imagePosition`. */
+  /** Hero photo object-position. */
   heroImagePosition?: string;
-  /** Hero object-position at ≥1550px. Defaults to `hero.imagePositionLg`. */
+  /** Hero object-position at ≥1550px. */
   heroImagePositionLg?: string;
 }
 
@@ -40,7 +40,7 @@ export function LandingPage({
   testimonials,
   phone,
   images,
-  heroSection,
+  heroLayout,
   heroOverlayOpacity,
   heroImageBrightness,
   heroImagePosition,
@@ -51,7 +51,8 @@ export function LandingPage({
 
   return (
     <main>
-      {heroSection ?? <Hero
+      <Hero
+        layout={heroLayout}
         source={source}
         phone={phoneNumber}
         backgroundImage={resolved.hero}
@@ -59,11 +60,11 @@ export function LandingPage({
         imageBrightness={heroImageBrightness}
         imagePosition={heroImagePosition}
         imagePositionLg={heroImagePositionLg}
-      />}
-      <TrustStrip top10={source.slug === "top10"} />
-      {source.slug === "top10" && <Top10OfferButton />}
+      />
+      <TrustStrip />
+      <OfferButton />
       <Testimonials items={testimonials} />
-      <PromoBanner top10={source.slug === "top10"} />
+      <PromoBanner />
       <Services
         images={{
           longDistanceMoves: resolved.longDistanceMoves,

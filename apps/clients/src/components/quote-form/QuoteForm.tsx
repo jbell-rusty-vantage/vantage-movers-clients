@@ -200,7 +200,6 @@ function ZipCompletionField({
 }
 
 export interface QuoteFormProps {
-  top10?: boolean;
   compact?: boolean;
   heading?: string;
   /** Lead source company sent to the API (from the landing-page URL segment). */
@@ -211,7 +210,7 @@ export interface QuoteFormProps {
   phone?: string;
 }
 
-export function QuoteForm({ compact, top10, heading = "Request Moving Quote", sourceCompany, sourceCompanySite, phone }: QuoteFormProps) {
+export function QuoteForm({ compact, heading = "Request Moving Quote", sourceCompany, sourceCompanySite, phone }: QuoteFormProps) {
   const [step, setStep] = useState(0);
   const [result, setResult] = useState<QuoteResult | null>(null);
   const [loading, setLoading] = useState(false);
@@ -535,26 +534,14 @@ export function QuoteForm({ compact, top10, heading = "Request Moving Quote", so
                 Previous
               </button>
             )}
-            <Button type="submit" variant={top10 ? "gold" : "primary"} block disabled={loading} arrow={!loading}>
-              {loading ? "Calculating…" : step === 1 ? "GET QUOTE" : top10 ? "GET MY FREE QUOTE" : "Next"}
+            <Button type="submit" variant="gold" block disabled={loading} arrow={!loading}>
+              {loading ? "Calculating…" : step === 1 ? "GET QUOTE" : "GET MY FREE QUOTE"}
             </Button>
           </div>
         </>
       )}
 
-      <p className="qf__help">
-        {top10 ? "Or speak directly to a moving coordinator:" : (
-          <>
-            Need help?{" "}
-            <a
-              href={telHref(phoneNumber)}
-              onClick={() => trackEvent("phone_clicked", { link_location: "quote_form_help" })}
-            >
-              Call Now
-            </a>
-          </>
-        )}
-      </p>
+      <p className="qf__help">Or speak directly to a moving coordinator:</p>
       <a
         href={telHref(phoneNumber)}
         className="qf__phone"

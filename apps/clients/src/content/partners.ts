@@ -98,6 +98,11 @@ export const PARTNERS: Record<string, PartnerConfig> = {
 /** All partner slugs that have a dedicated landing route. */
 export const PARTNER_SLUGS = Object.keys(PARTNERS);
 
+export function isLandingPath(pathname: string) {
+  const slug = pathname.replace(/^\/+|\/+$/g, "");
+  return slug === "" || PARTNER_SLUGS.includes(slug);
+}
+
 /**
  * Resolve a partner config from a pathname (e.g. "/tbm/") or a bare slug
  * (e.g. "tbm"). Unknown / root paths resolve to the canonical Vantage site.

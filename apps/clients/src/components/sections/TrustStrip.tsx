@@ -22,13 +22,11 @@ export function TrustLogos() {
   );
 }
 
-export const top10TrustLabel = "As featured and trusted on";
-
-export function TrustStrip({ top10 = false }: { top10?: boolean }) {
+export function TrustStrip() {
   return (
-    <div className={top10 ? "truststrip truststrip--top10" : "truststrip"}>
+    <div className="truststrip">
       <div className="wrap truststrip__in reveal">
-        <span className="truststrip__label">{top10 ? top10TrustLabel : trustStrip.label}</span>
+        <span className="truststrip__label">{trustStrip.label}</span>
         <div className="truststrip__viewport">
           {/* Track rendered 3x for a seamless loop. */}
           <div className="truststrip__track">

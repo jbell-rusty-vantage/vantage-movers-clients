@@ -3,7 +3,7 @@
 import { promo } from "@/content/promo";
 import { usePromo } from "./PromoProvider";
 
-export function Top10OfferButton() {
+export function OfferButton() {
   const { openPromo } = usePromo();
   if (!promo.enabled) return null;
   return (

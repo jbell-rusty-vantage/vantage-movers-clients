@@ -7,7 +7,7 @@ import { Icon } from "@/components/ui/Icon";
 import { useLockBodyScroll } from "@/hooks/useLockBodyScroll";
 import { trackEvent } from "@/lib/analytics";
 
-export function Top10OfferDialog({ onClose, phone = site.phone }: { onClose: () => void; phone?: string }) {
+export function OfferDialog({ onClose, phone = site.phone }: { onClose: () => void; phone?: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   useLockBodyScroll(true);
   useEffect(() => {

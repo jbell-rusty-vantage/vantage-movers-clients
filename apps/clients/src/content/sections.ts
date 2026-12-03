@@ -15,7 +15,7 @@ export interface TrustLogo {
 }
 
 export const trustStrip: { label: string; logos: TrustLogo[] } = {
-  label: "As trusted & reviewed on",
+  label: "As featured and trusted on",
   logos: [
     { src: "/partnerlogos/tbm_leads.svg", alt: "TBM", width: 190, height: 50 },
     { src: "/partnerlogos/tbm_prime_leads.svg", alt: "TBM Prime", width: 134, height: 40 },
@@ -29,14 +29,6 @@ export const trustStrip: { label: string; logos: TrustLogo[] } = {
       imgClass: "getmovers",
     },
   ],
-};
-
-/** 6. Promo banner — pricing CTA. */
-export const promoBanner: BannerContent = {
-  scene: "promo",
-  eyebrow: "",
-  title: ["Long Distance Moves", "Starting at $1,499"],
-  body: "Find out how much we can help you save",
 };
 
 /** 8. Expertise banner (tall) — planning section. */

@@ -12,10 +12,10 @@ import {
 } from "react";
 import { usePathname } from "next/navigation";
 import { promo } from "@/content/promo";
-import { resolvePartner } from "@/content/partners";
+import { isLandingPath, resolvePartner } from "@/content/partners";
 import { usePromoTrigger } from "@/hooks/usePromoTrigger";
 import { PromoModal } from "./PromoModal";
-import { Top10OfferDialog } from "./Top10OfferDialog";
+import { OfferDialog } from "./OfferDialog";
 
 interface PromoContextValue {
   openPromo: () => void;
@@ -35,7 +35,7 @@ export function PromoProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const partner = resolvePartner(pathname);
   const phoneNumber = partner.phone;
-  const isTop10 = partner.slug === "top10";
+  const isLanding = isLandingPath(pathname);
   const [manualOffer, setManualOffer] = useState(false);
   const previousPathname = useRef(pathname);
   const promoSuppressedRef = useRef(false);
@@ -51,8 +51,8 @@ export function PromoProvider({ children }: { children: ReactNode }) {
     shouldSuppress: shouldSuppressPromo,
   });
   const contextValue = useMemo(
-    () => ({ openPromo: isTop10 ? () => setManualOffer(true) : openNow, setPromoSuppressed: updatePromoSuppressed }),
-    [isTop10, openNow, updatePromoSuppressed],
+    () => ({ openPromo: isLanding ? () => setManualOffer(true) : openNow, setPromoSuppressed: updatePromoSuppressed }),
+    [isLanding, openNow, updatePromoSuppressed],
   );
 
   useEffect(() => {
@@ -70,10 +70,10 @@ export function PromoProvider({ children }: { children: ReactNode }) {
   return (
     <PromoContext.Provider value={contextValue}>
       {children}
-      {promo.enabled && isTop10 && (open || manualOffer) && (
-        <Top10OfferDialog phone={phoneNumber} onClose={() => { setManualOffer(false); close(); }} />
+      {promo.enabled && isLanding && (open || manualOffer) && (
+        <OfferDialog phone={phoneNumber} onClose={() => { setManualOffer(false); close(); }} />
       )}
-      {promo.enabled && !isTop10 && (
+      {promo.enabled && !isLanding && (
         <PromoModal
           open={open}
           onClose={close}

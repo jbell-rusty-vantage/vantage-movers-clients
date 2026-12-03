@@ -13,7 +13,7 @@ export type HeroImageKey = keyof typeof HERO_IMAGES;
 
 export const SITE_IMAGES = {
   hero: HERO_IMAGES.enhanced,
-  longDistanceMoves: "/long_distance_traffic.webp",
+  longDistanceMoves: "/top10/new-city-arrival.webp",
   packingStorage: "/couple_with_boxes.jpg",
   officeMoves: "/moving_boxes_in_office.webp",
   militaryMoves: "/military_moves.webp",
