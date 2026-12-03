@@ -72,7 +72,7 @@ export function LandingPage({
           militaryMoves: resolved.militaryMoves,
         }}
       />
-      <PromoBanner scene={source.slug === "top10" ? "finalcta" : undefined} />
+      <PromoBanner top10={source.slug === "top10"} />
       <Testimonials items={testimonials} />
       <ExpertiseBanner image={resolved.expertiseBanner} phone={phoneNumber} />
       <Support image={resolved.coordinationSupport} phone={phoneNumber} />

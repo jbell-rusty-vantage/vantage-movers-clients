@@ -1,4 +1,18 @@
 /* Top 10 partner landing page */
+.top10-pricing { padding-block: clamp(1.25rem, 2.8vw, 2.5rem); }
+.top10-pricing .banner__in { max-width: 64rem; }
+.top10-pricing h2 {
+  margin-top: .35rem;
+  font-size: clamp(1.7rem, 3.25vw, 2.85rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.top10-pricing h2 strong { color: #ffda85; font-weight: 800; }
+.top10-pricing .banner__body { margin-top: .5rem; }
+.top10-pricing .banner__cta { align-items: center; margin-top: 1rem; gap: .6rem 1rem; }
+.top10-pricing .banner__cta .btn { width: auto; }
+.top10-pricing__note { margin-top: .65rem; color: #dce7f0; font-size: .8rem; line-height: 1.4; }
+
 .arrival {
   background: #f6f5ef;
   padding-block: clamp(1rem, 2.6vw, 2.5rem);
