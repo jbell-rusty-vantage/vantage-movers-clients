@@ -64,6 +64,8 @@ export function LandingPage({
       />}
       <TrustStrip top10={source.slug === "top10"} />
       {source.slug === "top10" && <Top10OfferButton />}
+      <Testimonials items={testimonials} />
+      <PromoBanner top10={source.slug === "top10"} />
       <Services
         images={{
           longDistanceMoves: resolved.longDistanceMoves,
@@ -72,8 +74,6 @@ export function LandingPage({
           militaryMoves: resolved.militaryMoves,
         }}
       />
-      <PromoBanner top10={source.slug === "top10"} />
-      <Testimonials items={testimonials} />
       <ExpertiseBanner image={resolved.expertiseBanner} phone={phoneNumber} />
       <Support image={resolved.coordinationSupport} phone={phoneNumber} />
       <FinalCTA phone={phoneNumber} />

@@ -1,8 +1,5 @@
-"use client";
-
 import { services, servicesIntro } from "@/content/services";
 import { resolveSiteImage, type SiteImageKey } from "@/content/images";
-import { trackEvent } from "@/lib/analytics";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Icon } from "@/components/ui/Icon";
 import { ImageFill } from "@/components/ui/ImageFill";
@@ -29,15 +26,13 @@ export interface ServicesProps {
 
 export function Services({ images }: ServicesProps = {}) {
   return (
-    <section className="section services" id="services">
+    <section className="section services" id="services" aria-labelledby="services-title">
       <div className="wrap">
-        {servicesIntro.title ? (
-          <div className="section__head reveal">
-            {servicesIntro.eyebrow && <Eyebrow center>{servicesIntro.eyebrow}</Eyebrow>}
-            <h2>{servicesIntro.title}</h2>
-            {servicesIntro.body && <p>{servicesIntro.body}</p>}
-          </div>
-        ) : null}
+        <div className="section__head reveal">
+          <Eyebrow center>{servicesIntro.eyebrow}</Eyebrow>
+          <h2 id="services-title">{servicesIntro.title}</h2>
+          <p>{servicesIntro.body}</p>
+        </div>
         <div className="services__grid">
           {services.map((s, i) => (
             <article className="svc reveal" data-d={(i % 3) + 1} key={s.title}>
@@ -54,18 +49,6 @@ export function Services({ images }: ServicesProps = {}) {
                 </span>
                 <h3>{s.title}</h3>
                 <p>{s.body}</p>
-                <a
-                  className="svc__link"
-                  href="#quote"
-                  onClick={() =>
-                    trackEvent("cta_clicked", {
-                      cta_location: "service_card",
-                      move_type: s.title,
-                    })
-                  }
-                >
-                  Get a quote <Icon name="arrowRight" width={15} height={15} />
-                </a>
               </div>
             </article>
           ))}

@@ -495,6 +495,7 @@
 
 .services {
   background: var(--cool-white);
+  scroll-margin-top: 5rem;
 }
 
 .services__grid {
@@ -562,22 +563,6 @@
   color: var(--steel);
   flex: 1;
   font-size: 14.5px;
-}
-
-.svc__link {
-  align-items: center;
-  color: var(--trust-blue);
-  display: inline-flex;
-  font-family: var(--font-head);
-  font-size: 14px;
-  font-weight: 700;
-  gap: 7px;
-  margin-top: 18px;
-}
-
-.svc__link:hover {
-  color: var(--navy);
-  gap: 11px;
 }
 
 .banner {
