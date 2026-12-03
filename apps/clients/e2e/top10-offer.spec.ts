@@ -56,26 +56,67 @@ test("idle restarts after activity and visibility changes, then shows only once 
   await expect(opener).toBeFocused();
 });
 
+async function leaveTop(page: Page) {
+  await page.mouse.move(180, 120);
+  await page.mouse.move(180, 2);
+  await page.mouse.move(180, -4);
+}
+
+test("arrival, unarmed top-edge events and side exits keep the offer closed", async ({ page }) => {
+  await visit(page, "/top10");
+  const dialog = page.getByRole("dialog");
+  await leaveTop(page);
+  await expect(dialog).toHaveCount(0);
+  await page.clock.fastForward(2_000);
+  // The pointer has already left. Browser chrome can send another boundary event.
+  await page.evaluate(() => document.documentElement.dispatchEvent(
+    new MouseEvent("mouseleave", { clientX: 180, clientY: 0 }),
+  ));
+  await expect(dialog).toHaveCount(0);
+  await page.mouse.move(120, 60);
+  await page.mouse.move(-4, 3);
+  await expect(dialog).toHaveCount(0);
+  await leaveTop(page);
+  await expect(dialog).toBeVisible();
+});
+
+test("time spent in an unfocused window does not count toward inactivity", async ({ page }) => {
+  await visit(page, "/top10");
+  await page.clock.fastForward(8_000);
+  await page.evaluate(() => {
+    Object.defineProperty(document, "hasFocus", { configurable: true, value: () => false });
+    window.dispatchEvent(new Event("blur"));
+  });
+  await page.clock.fastForward(60_000);
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toHaveCount(0);
+  await page.evaluate(() => {
+    Reflect.deleteProperty(document, "hasFocus");
+    window.dispatchEvent(new Event("focus"));
+  });
+  await page.clock.fastForward(9_999);
+  await expect(dialog).toHaveCount(0);
+  await page.clock.fastForward(1);
+  await expect(dialog).toBeVisible();
+});
+
 test("desktop exit respects focused fields and returning to the quote retains the ZIP", async ({ page }) => {
   await visit(page, "/top10");
   const pickup = page.getByLabel("Pickup Zip", { exact: true });
   await pickup.fill("33426");
   await page.clock.fastForward(12_000);
-  const exitTop = () => page.evaluate(() => {
-    document.documentElement.dispatchEvent(new MouseEvent("mouseout", { bubbles: true, clientY: 0 }));
-  });
-  await exitTop();
+  await leaveTop(page);
   const dialog = page.getByRole("dialog", { name: "$750 off" });
   await expect(dialog).toHaveCount(0);
   const opener = page.getByRole("button", { name: "View offer" });
   await opener.focus();
-  await exitTop();
+  await leaveTop(page);
   await expect(dialog).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(opener).toBeFocused();
   await page.reload({ waitUntil: "networkidle" });
   await page.clock.runFor(1_000);
-  await exitTop();
+  await leaveTop(page);
   await expect(dialog).toHaveCount(0);
   await pickup.fill("33426");
   await opener.focus();

@@ -73,14 +73,15 @@ export function Testimonials({
       <div className="wrap">
         <div className="section__head">
           <Eyebrow center>{reviewsIntro.eyebrow}</Eyebrow>
-          <h2 id="reviews-title">{reviewsIntro.title}</h2>
+          <div className="testi__title">
+            <h2 id="reviews-title">{reviewsIntro.title}</h2>
+            {showBbbReviews && (
+              <a className="testi__bbb" href={bbbReviews.href} aria-label={bbbReviews.label}>
+                <Image src="/top10/BBB.svg" alt="" width={64} height={40} />
+              </a>
+            )}
+          </div>
           <p>{reviewsIntro.body}</p>
-          {showBbbReviews && (
-            <a className="testi__bbb" href={bbbReviews.href}>
-              <Image src="/top10/BBB.svg" alt="" width={64} height={40} />
-              <span>{bbbReviews.label}</span>
-            </a>
-          )}
         </div>
         <div className="testi__grid">
           {cards.map((card) => (
