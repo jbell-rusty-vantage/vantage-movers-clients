@@ -5,8 +5,12 @@ import { Hero, type HeroLayout } from "@/components/sections/Hero";
 import { TrustStrip } from "@/components/sections/TrustStrip";
 import { OfferButton } from "@/components/promo/OfferButton";
 import { Services } from "@/components/sections/Services";
+import { MovingSteps } from "@/components/sections/MovingSteps";
+import { MovingFaq } from "@/components/sections/MovingFaq";
 import { PromoBanner } from "@/components/sections/PromoBanner";
 import { Testimonials } from "@/components/sections/Testimonials";
+import { WhatSetsUsApart } from "@/components/sections/WhatSetsUsApart";
+import { MovingSavings } from "@/components/sections/MovingSavings";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 
 export interface LandingPageProps {
@@ -64,7 +68,9 @@ export function LandingPage({
       <TrustStrip />
       <OfferButton />
       <Testimonials items={testimonials} />
+      <WhatSetsUsApart phone={phoneNumber} />
       <PromoBanner />
+      <MovingSavings />
       <Services
         images={{
           longDistanceMoves: resolved.longDistanceMoves,
@@ -73,6 +79,8 @@ export function LandingPage({
           militaryMoves: resolved.militaryMoves,
         }}
       />
+      <MovingSteps phone={phoneNumber} />
+      <MovingFaq />
       <FinalCTA phone={phoneNumber} />
     </main>
   );

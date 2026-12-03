@@ -41,6 +41,61 @@ export const expertiseBanner: BannerContent = {
   image: SITE_IMAGES.expertiseBanner,
 };
 
+export const whatSetsUsApart = {
+  eyebrow: "What sets us apart",
+  title: "Raising the Standard in Moving",
+  body: "At Vantage Movers, we combine personalized service, competitive pricing, and dedicated support to deliver a better moving experience.",
+  button: "GET MY FREE QUOTE",
+};
+
+export const movingSavings = {
+  eyebrow: "Exclusive moving savings",
+  title: "More Reasons to Move With Vantage.",
+  offers: [
+    {
+      icon: "medal",
+      title: "Military Discounts",
+      body: "Special savings for eligible active-duty service members and veterans.",
+    },
+    {
+      icon: "heart",
+      title: "Senior Discounts",
+      body: "Additional savings for eligible senior citizens planning their next move.",
+    },
+    {
+      icon: "calendar",
+      title: "Seasonal Offers",
+      body: "Ask about current promotions and flexible moving date savings.",
+    },
+  ],
+  button: "Check My Available Discounts",
+  note: "Subject to eligibility and availability.",
+} as const;
+
+export const movingSteps = {
+  eyebrow: "A simpler way to move",
+  title: "Three Steps. One Simple Move.",
+  intro: "From your first quote to your new home, we help simplify every step of your relocation.",
+  steps: [
+    {
+      icon: "clipboard",
+      title: "Request Your Quote",
+      body: "Tell us about your move and receive a personalized estimate.",
+    },
+    {
+      icon: "calendar",
+      title: "Plan Your Move",
+      body: "Customize your services and schedule with a relocation specialist.",
+    },
+    {
+      icon: "truck",
+      title: "Make Your Move",
+      body: "We coordinate your relocation with a licensed and insured carrier.",
+    },
+  ],
+  button: "GET MY FREE QUOTE",
+} as const;
+
 export const finalCta = {
   intro: "Ready to Make Your Move?",
   title: "GET A FREE PERSONALIZED MOVING ESTIMATE TODAY",
