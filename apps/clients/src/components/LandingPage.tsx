@@ -8,8 +8,6 @@ import { Top10OfferButton } from "@/components/promo/Top10OfferButton";
 import { Services } from "@/components/sections/Services";
 import { PromoBanner } from "@/components/sections/PromoBanner";
 import { Testimonials } from "@/components/sections/Testimonials";
-import { ExpertiseBanner } from "@/components/sections/ExpertiseBanner";
-import { Support } from "@/components/sections/Support";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 
 export interface LandingPageProps {
@@ -74,8 +72,6 @@ export function LandingPage({
           militaryMoves: resolved.militaryMoves,
         }}
       />
-      <ExpertiseBanner image={resolved.expertiseBanner} phone={phoneNumber} />
-      <Support image={resolved.coordinationSupport} phone={phoneNumber} />
       <FinalCTA phone={phoneNumber} />
     </main>
   );

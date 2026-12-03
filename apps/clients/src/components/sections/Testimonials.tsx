@@ -20,9 +20,9 @@ function truncate(text: string): string {
   return `${text.slice(0, MAX_TEXT).trimEnd()}…`;
 }
 
-function TestimonialCard({ data, idx }: { data: CardData; idx: string }) {
+function TestimonialCard({ data }: { data: CardData }) {
   return (
-    <figure className="tcard" key={idx}>
+    <figure className="tcard">
       <span className="tcard__quote">
         <Icon name="quote" fill="currentColor" stroke="none" />
       </span>
@@ -50,32 +50,31 @@ function toCardData(items: Testimonial[]): CardData[] {
 }
 
 export function Testimonials({ items = [] }: { items?: Testimonial[] }) {
-  // Live testimonials from vantage-main-server, with a graceful static fallback.
-  const cards: CardData[] =
-    items.length > 0
-      ? toCardData(items)
-      : reviews.map((r) => ({ name: r.name, text: r.text, sublabel: r.location, rating: 5 }));
+  const candidates = [
+    ...toCardData(items),
+    ...reviews.map((r) => ({ name: r.name, text: r.text, sublabel: r.location, rating: 5 })),
+  ];
+  const cards: CardData[] = [];
+  const seen = new Set<string>();
+  for (const card of candidates) {
+    const text = card.text.trim();
+    if (!text || seen.has(text)) continue;
+    cards.push(card);
+    seen.add(text);
+    if (cards.length === 6) break;
+  }
 
   return (
-    <section className="section testi" id="reviews">
+    <section className="section testi" id="reviews" aria-labelledby="reviews-title">
       <div className="wrap">
         <div className="section__head reveal">
           <Eyebrow center>{reviewsIntro.eyebrow}</Eyebrow>
-          <h2>{reviewsIntro.title}</h2>
+          <h2 id="reviews-title">{reviewsIntro.title}</h2>
           <p>{reviewsIntro.body}</p>
         </div>
-      </div>
-      <div
-        className="testi__marquee reveal"
-        aria-label="Customer testimonials, auto-scrolling. Hover to pause."
-      >
-        {/* Track rendered 2x for a seamless loop. */}
-        <div className="testi__track">
-          {cards.map((c, i) => (
-            <TestimonialCard key={`a-${i}`} data={c} idx={`a-${i}`} />
-          ))}
-          {cards.map((c, i) => (
-            <TestimonialCard key={`b-${i}`} data={c} idx={`b-${i}`} />
+        <div className="testi__grid">
+          {cards.map((card) => (
+            <TestimonialCard key={card.text} data={card} />
           ))}
         </div>
       </div>

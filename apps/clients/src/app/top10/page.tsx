@@ -17,7 +17,6 @@ export default async function Top10Landing() {
         testimonials={testimonials}
         heroSection={<Top10Hero />}
         images={{
-          expertiseBanner: "/top10/move-planning-call.webp",
           longDistanceMoves: "/top10/new-city-arrival.webp",
         }}
       />

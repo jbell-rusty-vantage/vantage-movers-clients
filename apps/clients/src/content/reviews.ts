@@ -1,9 +1,9 @@
 import type { Review } from "@/types";
 
 export const reviewsIntro = {
-  eyebrow: "Real reviews",
-  title: "What Customers Say",
-  body: "Customer feedback from long distance moves coordinated through Vantage.",
+  eyebrow: "REAL CUSTOMERS. REAL EXPERIENCES.",
+  title: "Trusted to Move What Matters.",
+  body: "See why customers choose Vantage Movers for their long-distance relocation.",
 };
 
 export const reviews: Review[] = [
