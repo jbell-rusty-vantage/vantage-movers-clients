@@ -1,12 +1,12 @@
 import Image from "next/image";
 import { trustStrip } from "@/content/sections";
 
-function LogoRow({ keyPrefix }: { keyPrefix: string }) {
+export function TrustLogos() {
   return (
     <>
       {trustStrip.logos.map((l) => (
         <span
-          key={`${keyPrefix}-${l.src}`}
+          key={l.src}
           className={`trustlogo${l.imgClass ? ` trustlogo--${l.imgClass}` : ""}`}
         >
           <Image
@@ -22,17 +22,19 @@ function LogoRow({ keyPrefix }: { keyPrefix: string }) {
   );
 }
 
-export function TrustStrip() {
+export const top10TrustLabel = "As featured and trusted on";
+
+export function TrustStrip({ top10 = false }: { top10?: boolean }) {
   return (
-    <div className="truststrip">
+    <div className={top10 ? "truststrip truststrip--top10" : "truststrip"}>
       <div className="wrap truststrip__in reveal">
-        <span className="truststrip__label">{trustStrip.label}</span>
+        <span className="truststrip__label">{top10 ? top10TrustLabel : trustStrip.label}</span>
         <div className="truststrip__viewport">
           {/* Track rendered 3x for a seamless loop. */}
           <div className="truststrip__track">
-            <LogoRow keyPrefix="a" />
-            <LogoRow keyPrefix="b" />
-            <LogoRow keyPrefix="c" />
+            <TrustLogos />
+            <TrustLogos />
+            <TrustLogos />
           </div>
         </div>
       </div>

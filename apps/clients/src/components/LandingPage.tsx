@@ -4,6 +4,7 @@ import { SITE_IMAGES, type SiteImageKey } from "@/content/images";
 import type { Testimonial } from "@vantage/api-client";
 import { Hero } from "@/components/sections/Hero";
 import { TrustStrip } from "@/components/sections/TrustStrip";
+import { Top10OfferButton } from "@/components/promo/Top10OfferButton";
 import { Services } from "@/components/sections/Services";
 import { PromoBanner } from "@/components/sections/PromoBanner";
 import { Testimonials } from "@/components/sections/Testimonials";
@@ -61,7 +62,8 @@ export function LandingPage({
         imagePosition={heroImagePosition}
         imagePositionLg={heroImagePositionLg}
       />}
-      <TrustStrip />
+      <TrustStrip top10={source.slug === "top10"} />
+      {source.slug === "top10" && <Top10OfferButton />}
       <Services
         images={{
           longDistanceMoves: resolved.longDistanceMoves,

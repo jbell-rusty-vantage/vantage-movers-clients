@@ -200,6 +200,7 @@ function ZipCompletionField({
 }
 
 export interface QuoteFormProps {
+  top10?: boolean;
   compact?: boolean;
   heading?: string;
   /** Lead source company sent to the API (from the landing-page URL segment). */
@@ -210,7 +211,7 @@ export interface QuoteFormProps {
   phone?: string;
 }
 
-export function QuoteForm({ compact, heading = "Request Moving Quote", sourceCompany, sourceCompanySite, phone }: QuoteFormProps) {
+export function QuoteForm({ compact, top10, heading = "Request Moving Quote", sourceCompany, sourceCompanySite, phone }: QuoteFormProps) {
   const [step, setStep] = useState(0);
   const [result, setResult] = useState<QuoteResult | null>(null);
   const [loading, setLoading] = useState(false);
@@ -534,21 +535,25 @@ export function QuoteForm({ compact, heading = "Request Moving Quote", sourceCom
                 Previous
               </button>
             )}
-            <Button type="submit" block disabled={loading} arrow={!loading}>
-              {loading ? "Calculating…" : step === 1 ? "GET QUOTE" : "Next"}
+            <Button type="submit" variant={top10 ? "gold" : "primary"} block disabled={loading} arrow={!loading}>
+              {loading ? "Calculating…" : step === 1 ? "GET QUOTE" : top10 ? "GET MY FREE QUOTE" : "Next"}
             </Button>
           </div>
         </>
       )}
 
       <p className="qf__help">
-        Need help?{" "}
-        <a
-          href={telHref(phoneNumber)}
-          onClick={() => trackEvent("phone_clicked", { link_location: "quote_form_help" })}
-        >
-          Call Now
-        </a>
+        {top10 ? "Or speak directly to a moving coordinator:" : (
+          <>
+            Need help?{" "}
+            <a
+              href={telHref(phoneNumber)}
+              onClick={() => trackEvent("phone_clicked", { link_location: "quote_form_help" })}
+            >
+              Call Now
+            </a>
+          </>
+        )}
       </p>
       <a
         href={telHref(phoneNumber)}
