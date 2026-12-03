@@ -1,6 +1,6 @@
 # Partner landing page handoff
 
-Updated December 3, 2026. Continue on `agent/top10-owner-preview` in `vantage-movers-clients`. The owner is reviewing the Top 10 route as the example for all five partner-app landing pages. Production promotion is pending owner review.
+This handoff records the design and the preview state **before production promotion**. See the [production release record](top10-production-release.md) for the deployed version, verification, and outstanding external checks.
 
 [Owner preview](https://vantage-top10-preview.vercel.app/top10) · [Local hot reload](http://127.0.0.1:3000/top10) · [Owner’s Miro board](https://miro.com/app/board/uXjVHJNbCY8=/)
 
@@ -60,3 +60,7 @@ The old truck-background planning section and “Vantage Support is Always a Cal
 - Each form advanced from pickup and destination ZIPs to the details step with simulated ZIP lookups. All eight existing quote API tests and the clients TypeScript check passed. A new live lead submission and downstream analytics delivery were outside this visual verification.
 - For local hot reload, run `pnpm dev:clients` from the repo root with the isolated preview environment. The partner app uses port 3000. See [preview operations](cloud-site-variations.md) for environment and deployment details.
 - Push changes to the preview branch. After the Clients Preview workflow succeeds, point the stable owner alias at its immutable deployment and verify the alias. Once the owner approves promotion, merge the reviewed source into `main` and let the production workflow build it with production settings.
+
+## After UI approval — Top 10 implementation specification
+
+Use the [Top 10 implementation specification](top10-implementation-spec.md) for attribution, Invoca, Granot, the offer, footer, policy, reviews and release checks. It supersedes the earlier proposal. A partner response is unnecessary, and an absent reference must allow the full form and Granot delivery workflow to proceed.
