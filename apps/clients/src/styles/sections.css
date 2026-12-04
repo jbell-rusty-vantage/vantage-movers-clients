@@ -605,11 +605,11 @@
   gap: .5rem;
   min-height: 2.75rem;
   color: var(--navy);
-  font-size: clamp(1.125rem, 1.5vw, 1.25rem);
+  font-size: clamp(1.625rem, 2.5vw, 2.125rem);
   font-weight: 800;
   line-height: 1.25;
 }
-.finalcta__number svg { color: var(--trust-blue); }
+.finalcta__number svg { width: .85em; height: .85em; color: var(--trust-blue); }
 .finalcta__number:hover { color: var(--trust-blue); text-decoration: none; }
 
 .finalcta__actions {
