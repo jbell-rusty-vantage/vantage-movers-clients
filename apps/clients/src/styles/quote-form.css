@@ -17,10 +17,13 @@
 }
 
 .qf__head {
+  display: grid;
+  justify-items: center;
+  text-align: center;
   margin-bottom: 22px;
 }
 
-.qf__head h3 {
+.qf__head h2 {
   color: var(--navy);
   font-size: 25px;
 }
@@ -103,12 +106,6 @@
   display: flex;
   flex-direction: column;
   gap: 15px;
-}
-
-.qf__row {
-  display: grid;
-  gap: 13px;
-  grid-template-columns: 1fr 1fr;
 }
 
 .qf__field {
@@ -462,10 +459,6 @@
     padding: 22px 20px 20px;
   }
 
-  .qf__row {
-    grid-template-columns: 1fr;
-  }
-
 }
 
 @media (max-width: 360px) {
@@ -480,11 +473,6 @@
 
   .qf__head {
     margin-bottom: 18px;
-  }
-
-  .qf__head h3 {
-    font-size: 21px;
-    text-align: center;
   }
 
   .qf__steps {

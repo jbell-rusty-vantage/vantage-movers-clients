@@ -222,7 +222,8 @@ export function QuoteForm({ compact, heading = "Receive your free moving quote",
       noValidate
     >
       <div className="qf__head">
-        <h3>{heading}</h3>
+        <h2>INSTANT QUOTE</h2>
+        <p>{heading}</p>
       </div>
 
       <StepIndicator step={step} />
@@ -254,53 +255,51 @@ export function QuoteForm({ compact, heading = "Receive your free moving quote",
 
         {step === 1 && (
           <div className="qf__pane">
-            <div className="qf__row">
-              <Field id="date" label="Move Date" error={errors.date?.message}>
-                <MoveDatePicker
-                  id="date"
-                  variant="clients"
-                  value={moveDate}
-                  hasError={!!errors.date}
-                  placeholder="Select move date"
-                  onOpen={() =>
-                    trackEvent("calendar_or_date_picker_opened", {
+            <Field id="date" label="Move Date" error={errors.date?.message}>
+              <MoveDatePicker
+                id="date"
+                variant="clients"
+                value={moveDate}
+                hasError={!!errors.date}
+                placeholder="Select move date"
+                onOpen={() =>
+                  trackEvent("calendar_or_date_picker_opened", {
+                    ...quoteFormAnalytics,
+                    ...STEP_ANALYTICS[1],
+                  })
+                }
+                onChange={(nextDate) =>
+                  setValue("date", nextDate, {
+                    shouldDirty: true,
+                    shouldTouch: true,
+                    shouldValidate: true,
+                  })
+                }
+                onBlur={() => void trigger("date")}
+              />
+            </Field>
+            <Field id="size" label="Move Size" error={errors.size?.message}>
+              <Select
+                id="size"
+                {...register("size", {
+                  onChange: (event) =>
+                    trackEvent("lead_quality_signal_selected", {
                       ...quoteFormAnalytics,
                       ...STEP_ANALYTICS[1],
-                    })
-                  }
-                  onChange={(nextDate) =>
-                    setValue("date", nextDate, {
-                      shouldDirty: true,
-                      shouldTouch: true,
-                      shouldValidate: true,
-                    })
-                  }
-                  onBlur={() => void trigger("date")}
-                />
-              </Field>
-              <Field id="size" label="Move Size" error={errors.size?.message}>
-                <Select
-                  id="size"
-                  {...register("size", {
-                    onChange: (event) =>
-                      trackEvent("lead_quality_signal_selected", {
-                        ...quoteFormAnalytics,
-                        ...STEP_ANALYTICS[1],
-                        move_size: event.target.value,
-                      }),
-                  })}
-                >
-                  <option value="" disabled>
-                    Select…
+                      move_size: event.target.value,
+                    }),
+                })}
+              >
+                <option value="" disabled>
+                  Select…
+                </option>
+                {MOVE_SIZES.map((s) => (
+                  <option key={s} value={s}>
+                    {s}
                   </option>
-                  {MOVE_SIZES.map((s) => (
-                    <option key={s} value={s}>
-                      {s}
-                    </option>
-                  ))}
-                </Select>
-              </Field>
-            </div>
+                ))}
+              </Select>
+            </Field>
           </div>
         )}
 
@@ -323,9 +322,9 @@ export function QuoteForm({ compact, heading = "Receive your free moving quote",
               <Input id="email" type="email" autoComplete="email" placeholder="jane@email.com" {...register("email")} />
             </Field>
             <p id="quote-disclosure" className="qf__legal">
-              By submitting this form, you acknowledge that Vantage Movers may contact you with updates,
-              offers, and information relevant to your moving process. You also agree to our{" "}
-              <a href="/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a>.
+              By submitting, you agree to our{" "}
+              <a href="/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a> and allow
+              Vantage Movers to contact you with moving updates, offers, and related information.
             </p>
             {submitError && <p className="qf__err" role="alert">{submitError}</p>}
           </div>

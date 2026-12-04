@@ -11,6 +11,14 @@ for (const width of [320, 390, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/tbm#quote", { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready.then(() => undefined));
+    await expect(page.locator("#quote").getByRole("heading", { name: "INSTANT QUOTE", exact: true })).toBeVisible();
+    const subtitle = page.locator(".qf__head p");
+    await expect(subtitle).toHaveText("Receive your free moving quote");
+    expect(await subtitle.evaluate(el => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      return range.getClientRects().length;
+    })).toBe(1);
     const forward = page.locator("#quote button[type=submit]");
     const back = page.getByRole("button", { name: "Previous step" });
     const geometry = () => forward.evaluate(button => {
@@ -37,6 +45,10 @@ for (const width of [320, 390, 1280]) {
     await page.getByLabel("Destination ZIP code").fill("02108");
     await forward.click();
     await expect(page.locator('[aria-current="step"]')).toContainText("Details");
+    const date = (await page.getByRole("button", { name: "Select move date" }).boundingBox())!;
+    const size = (await page.locator("#size").boundingBox())!;
+    expect(size.x).toBeCloseTo(date.x, 0);
+    expect(size.y).toBeGreaterThan(date.y + date.height);
     const details = await geometry();
     expect(details.gap).toBe(12);
     expect(details.rowOffset).toBe(0);
@@ -49,6 +61,10 @@ for (const width of [320, 390, 1280]) {
     if (width > 800) {
       const trust = (await page.locator(".arrival__trust").boundingBox())!;
       const quote = (await page.locator("#quote").boundingBox())!;
+      const intro = (await page.locator(".arrival__intro").boundingBox())!;
+      const gap = trust.y - intro.y - intro.height;
+      expect(gap).toBeGreaterThan(0);
+      expect(gap).toBeLessThanOrEqual(60);
       expect(Math.abs(trust.y + trust.height - quote.y - quote.height)).toBeLessThan(1);
     }
     await back.click();
