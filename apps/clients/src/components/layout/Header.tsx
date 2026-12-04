@@ -32,7 +32,11 @@ export function Header() {
             </span>
           ) : null}
         </div>
-        <Phone num={phoneNumber} analyticsLocation="header" />
+        <Phone
+          num={phoneNumber}
+          variant={partner.slug === "top10" ? "call-now" : undefined}
+          analyticsLocation="header"
+        />
       </div>
     </header>
   );

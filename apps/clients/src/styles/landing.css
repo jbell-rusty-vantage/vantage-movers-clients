@@ -624,3 +624,106 @@
 .header--landing .phone__icon svg { width: 1em; height: 1em; }
 .header--landing .phone__icon { background: transparent; color: var(--gold); }
 .header--landing .phone__num { white-space: nowrap; font-size: inherit; }
+
+.phone.phone--call-team {
+  gap: clamp(.375rem, 1vw, .7rem);
+  min-height: 2.75rem;
+  border-radius: var(--radius-sm);
+  font-size: clamp(.875rem, 2vw, 1.375rem);
+  line-height: 1;
+}
+.phone--call-team .phone__icon {
+  width: clamp(1.875rem, 5vw, 2.5rem);
+  height: auto;
+  aspect-ratio: 1;
+  background: var(--navy);
+  color: var(--gold);
+}
+.phone--call-team .phone__icon svg { width: 52%; height: auto; }
+.phone--call-team .phone__label {
+  display: block;
+  margin: 0 0 .2rem;
+  color: var(--steel);
+  font-size: clamp(.62rem, 1vw, .72rem);
+  letter-spacing: .025em;
+  text-transform: uppercase;
+}
+.phone--call-team .phone__num { display: block; letter-spacing: -.025em; }
+.phone--call-team:hover .phone__num { text-decoration: underline var(--gold); text-underline-offset: .14em; }
+
+.phone.phone--call-now {
+  --call-highlight: color-mix(in srgb, var(--gold) 65%, var(--pale-gold));
+  --call-blue: color-mix(in srgb, var(--navy) 65%, var(--trust-blue));
+  position: relative;
+  isolation: isolate;
+  gap: .34em;
+  min-height: max(44px, 2.9em);
+  padding: .27em .58em .27em .48em;
+  border: max(1.5px, .08em) solid transparent;
+  border-radius: var(--radius-sm);
+  background:
+    linear-gradient(175deg, var(--call-blue), var(--navy) 65%) padding-box,
+    linear-gradient(165deg, var(--call-highlight), var(--gold) 65%) border-box;
+  box-shadow: var(--shadow-sm);
+  color: var(--cta-text);
+  font-size: clamp(.9rem, 2.2vw, 1.45rem);
+  line-height: 1;
+}
+/* The blue reflection ends on a diagonal from the upper right to the lower middle. */
+.phone--call-now::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: calc(var(--radius-sm) - 1.5px);
+  background: radial-gradient(ellipse at 88% 0%, var(--trust-blue), transparent 56%);
+  clip-path: polygon(0 0, 85% 0, 52% 100%, 0 100%);
+}
+.phone--call-now .phone__icon {
+  width: 1.78em;
+  height: 1.78em;
+  background: linear-gradient(150deg, var(--call-highlight), var(--gold) 65%);
+  color: var(--navy);
+  box-shadow: inset 0 1px 0 var(--pale-gold);
+}
+.phone--call-now .phone__icon svg { width: 61%; height: 61%; }
+.phone--call-now .phone__text {
+  padding-left: .44em;
+  background: linear-gradient(transparent, var(--gold) 20% 80%, transparent) left center / 1px 92% no-repeat;
+}
+.phone--call-now .phone__label {
+  display: block;
+  margin: 0 0 .24em .15em;
+  color: inherit;
+  font-size: max(.47em, 8px);
+  font-weight: 650;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+}
+.phone--call-now .phone__num {
+  display: block;
+  color: inherit;
+  font-family: "Arial Black", var(--font-head);
+  font-weight: 900;
+  letter-spacing: -.04em;
+}
+.phone--call-now::after {
+  content: "";
+  width: .36em;
+  height: .36em;
+  border: solid currentColor;
+  border-width: .105em .105em 0 0;
+  border-radius: .07em;
+  transform: rotate(45deg);
+}
+.phone--call-now:hover { box-shadow: var(--shadow-md); }
+.phone--call-now:focus-visible,
+.phone--call-team:focus-visible {
+  outline: 3px solid var(--trust-blue);
+  outline-offset: 2px;
+}
+@media (max-width: 360px) {
+  .header--landing:has(.phone--call-now) .header__in { padding-inline: .25rem; gap: .375rem; }
+  .header--landing:has(.phone--call-now) .header__left { --brand-gap: .25rem; }
+  .header--landing .phone--call-now { font-size: .825rem; }
+}
