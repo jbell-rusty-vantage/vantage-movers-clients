@@ -512,19 +512,35 @@
   border: 1px solid #ffffff65;
 }
 .arrival-dialog__photo {
-  background: linear-gradient(90deg, #102a37ed, #122c38a8 57%, #0a233333), url("/top10/packing-detail.webp") center 45% / cover;
-  padding: 2.4rem 1.8rem 2rem;
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  background: #102a37;
+  padding: 2.4rem clamp(1rem, 4vw, 1.8rem) 2rem;
   color: white;
+}
+.arrival-dialog__photo::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 1.75rem 0 0 48%;
+  mask-image: linear-gradient(transparent, black 1.25rem);
+  background: linear-gradient(90deg, #102a37, transparent 35%),
+    url("/top10/vantage-savings-box.webp") 78% center / cover;
 }
 .arrival-dialog__photo h2 {
   color: white;
-  font-size: clamp(3.4rem, 11vw, 5rem);
+  font-size: clamp(2.5rem, 15cqi, 3.75rem);
   line-height: 1;
   letter-spacing: -.05em;
   margin: .75rem 0 .2rem;
 }
 .arrival-dialog__photo em { color: #ffda85; }
-.arrival-dialog__photo span { font-size: 1.125rem; }
+.arrival-dialog__photo span { font-size: clamp(.875rem, 4.5cqi, 1.125rem); }
+@media (max-width: 23rem) {
+  .arrival-dialog__photo > p { font-size: .6875rem; }
+  .arrival-dialog__photo > p::before { display: none; }
+}
 .arrival-dialog__body { padding: 1.6rem 1.8rem 1.1rem; }
 .arrival-dialog__body h3 { font-size: 1.45rem; }
 .arrival-dialog__body p { line-height: 1.55; margin: .55rem 0 1.3rem; color: var(--steel); }
