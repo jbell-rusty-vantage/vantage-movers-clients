@@ -99,26 +99,10 @@
   background: var(--navy);
 }
 
-.qf__body {
-  min-height: 188px;
-}
-
 .qf__pane {
-  animation: qfIn 0.35s ease;
   display: flex;
   flex-direction: column;
   gap: 15px;
-}
-
-@keyframes qfIn {
-  from {
-    opacity: 0;
-    transform: translateX(10px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
 }
 
 .qf__row {
@@ -194,12 +178,37 @@
   overflow-wrap: anywhere;
 }
 
-.qf__zip-status--ok {
-  color: var(--navy);
+.qf__zip-status:empty {
+  display: none;
 }
 
-.qf__zip-status--warning {
-  color: #b45309;
+.qf__zip-options {
+  position: absolute;
+  inset: calc(100% + 2px) 0 auto;
+  z-index: 5;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: white;
+  border: 1px solid var(--steel-200);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+}
+
+.qf__zip-options li {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  min-height: 44px;
+  padding: 6px 10px;
+  cursor: pointer;
+  color: var(--navy);
+  font-size: .9375rem;
+}
+
+.qf__zip-options li:hover,
+.qf__zip-options li[aria-selected="true"] {
+  background: var(--steel-100);
 }
 
 .qf__field.has-error input,
@@ -215,59 +224,26 @@
   overflow-wrap: anywhere;
 }
 
-.qf__sms-consent {
-  align-items: flex-start;
-  cursor: pointer;
-  display: flex;
-  gap: 10px;
-  margin-top: 4px;
-}
-
-.qf__sms-consent input[type="checkbox"] {
-  accent-color: var(--trust-blue);
-  flex: none;
-  height: 18px;
-  margin-top: 2px;
-  padding: 0;
-  width: 18px;
-}
-
-.qf__sms-consent-label {
-  color: var(--steel);
-  font-size: 11px;
-  line-height: 1.55;
-  text-align: left;
-}
-
-.qf__sms-consent-label a {
-  color: var(--trust-blue);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.qf__sms-consent-label a:hover {
-  color: var(--navy);
-}
-
 .qf__foot {
-  align-items: center;
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
   gap: 10px;
-  margin-top: 20px;
+  margin-top: 12px;
+}
+
+.qf__foot .btn {
+  padding-inline: .75rem;
+  transform: none;
 }
 
 .qf__back {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
   background: transparent;
   border: 1.5px solid var(--steel-200);
   border-radius: var(--radius-sm);
-  color: var(--steel);
-  font-family: var(--font-head);
-  font-size: 14px;
-  font-weight: 700;
-  padding: 16px 22px;
-  transition: all 0.15s;
+  color: var(--navy);
 }
 
 .qf__back:hover {
@@ -294,7 +270,9 @@
 }
 
 .qf__phone svg {
-  color: var(--trust-blue);
+  color: var(--gold);
+  width: 1em;
+  height: 1em;
 }
 
 .qf__phone:hover {
@@ -324,7 +302,6 @@
   color: var(--steel);
   font-size: .9375rem;
   line-height: 1.5;
-  margin-top: 14px;
 }
 
 .qf__legal a {
@@ -467,7 +444,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .qf__pane,
   .qf-skel {
     animation: none;
   }
@@ -486,9 +462,6 @@
     grid-template-columns: 1fr;
   }
 
-  .qf__foot .btn {
-    flex: 1 1 180px;
-  }
 }
 
 @media (max-width: 360px) {
@@ -553,30 +526,6 @@
 
   .qf__input-ico input {
     padding-left: 36px;
-  }
-
-  .qf__sms-consent {
-    gap: 8px;
-  }
-
-  .qf__sms-consent-label {
-    font-size: 10.5px;
-  }
-
-  .qf__foot {
-    align-items: stretch;
-    flex-direction: column-reverse;
-    gap: 9px;
-  }
-
-  .qf__foot .btn,
-  .qf__back {
-    flex: none;
-    width: 100%;
-  }
-
-  .qf__back {
-    padding: 13px 14px;
   }
 
   .qf__phone {

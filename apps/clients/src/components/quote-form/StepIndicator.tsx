@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import { cn } from "@vantage/utils";
 import { Icon } from "@/components/ui/Icon";
 
-const STEP_LABELS = ["Location", "Info", "Estimate"];
+const STEP_LABELS = ["Location", "Details", "Quote"];
 
 export function StepIndicator({ step }: { step: number }) {
   return (
@@ -10,6 +10,7 @@ export function StepIndicator({ step }: { step: number }) {
       {STEP_LABELS.map((label, i) => (
         <Fragment key={label}>
           <div
+            aria-current={i === step ? "step" : undefined}
             className={cn("qf__step", i === step && "is-active", i < step && "is-done")}
           >
             <span className="qf__step-num">

@@ -9,7 +9,7 @@ export const termsConditions: LegalDoc = {
   slug: "terms",
   title: "Terms & Conditions",
   description: `${site.name} Terms & Conditions for use of the website and moving quote services.`,
-  lastUpdated: "June 2026",
+  lastUpdated: "December 4, 2026",
   heroNote: "General website terms for quote requests and broker services.",
   lead: `These Terms & Conditions govern your use of the ${site.name} website and quote request services. By using our website or submitting a quote request, you agree to these terms.`,
   sections: [
@@ -53,7 +53,7 @@ export const termsConditions: LegalDoc = {
       blocks: [
         {
           type: "p",
-          html: `By submitting a quote request, you ask ${site.name} to contact you about your request by phone, email, or other contact details you provide. SMS opt-in is optional and is not required to submit a quote request. If you choose to receive SMS messages, those messages are governed by our <a href="/sms-terms">SMS Terms & Conditions</a>.`,
+          html: `By submitting a quote request, you ask ${site.name} to contact you about your request by phone, email, or other contact details you provide. Submitting the quote form includes consent to receive text messages about your move. These messages are governed by our <a href="/sms-terms">SMS Terms & Conditions</a>.`,
         },
       ],
     },

@@ -35,6 +35,7 @@ export function PromoProvider({ children }: { children: ReactNode }) {
   const partner = resolvePartner(pathname);
   const phoneNumber = partner.phone;
   const isLanding = isLandingPath(pathname);
+  const promoEnabled = promo.enabled && !pathname.endsWith("/thank-you");
   const idleSeconds = isLanding && partner.slug === "top10" ? 10 : promo.inactivitySec;
   const previousPathname = useRef(pathname);
   const promoSuppressedRef = useRef(false);
@@ -43,8 +44,8 @@ export function PromoProvider({ children }: { children: ReactNode }) {
     promoSuppressedRef.current = suppressed;
   }, []);
   const [open, openNow, close] = usePromoTrigger({
-    inactivitySec: promo.enabled ? idleSeconds : 0,
-    exitIntent: promo.enabled && promo.exitIntent,
+    inactivitySec: promoEnabled ? idleSeconds : 0,
+    exitIntent: promoEnabled && promo.exitIntent,
     shouldSuppress: shouldSuppressPromo,
   });
   const contextValue = useMemo(
@@ -62,10 +63,10 @@ export function PromoProvider({ children }: { children: ReactNode }) {
   return (
     <PromoContext.Provider value={contextValue}>
       {children}
-      {promo.enabled && isLanding && open && (
+      {promoEnabled && isLanding && open && (
         <OfferDialog phone={phoneNumber} onClose={close} />
       )}
-      {promo.enabled && !isLanding && (
+      {promoEnabled && !isLanding && (
         <PromoModal
           open={open}
           onClose={close}

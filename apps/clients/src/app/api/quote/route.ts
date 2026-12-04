@@ -20,6 +20,7 @@ const requestSchema = quoteFormSchema.extend({
   source_company_site: z.string().trim().optional(),
   ref_no: z.string().optional().catch(undefined),
   sms_consent: z.boolean().optional(),
+  smsConsent: z.boolean().optional().default(false), // Older forms sent camelCase.
 });
 
 function normalizeSourceCompany(value?: string): string {

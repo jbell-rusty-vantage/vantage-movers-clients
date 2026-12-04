@@ -9,7 +9,7 @@ test.use({
 test.beforeEach(async ({ page }) => {
   await page.clock.install();
   await page.clock.pauseAt(new Date(Date.now() + 2_000));
-  await page.route("**/api/places/autocomplete?**", route => route.fulfill({ json: { suggestions: [] } }));
+  await page.route("**/api/zip-suggestions?**", route => route.fulfill({ json: { suggestions: [] } }));
 });
 
 async function visit(page: Page, path: string) {
@@ -102,7 +102,7 @@ test("time spent in an unfocused window does not count toward inactivity", async
 
 test("desktop exit respects focused fields and returning to the quote retains the ZIP", async ({ page }) => {
   await visit(page, "/top10");
-  const pickup = page.getByLabel("Pickup Zip", { exact: true });
+  const pickup = page.getByLabel("Pickup ZIP code", { exact: true });
   await pickup.fill("33426");
   await page.clock.fastForward(12_000);
   await leaveTop(page);
@@ -140,6 +140,7 @@ test("the calendar, pending submission and completed quote suppress automatic of
   let releaseResponse!: () => void;
   const pending = new Promise<void>(resolve => { releaseResponse = resolve; });
   await page.route("**/api/quote", async route => {
+    expect(route.request().postDataJSON().sms_consent).toBe(true);
     await pending;
     await route.fulfill({ json: { miles: 100, leadCaptured: true } });
   });
@@ -155,6 +156,7 @@ test("the calendar, pending submission and completed quote suppress automatic of
   await expect(offer).toHaveCount(0);
   await day.press("Enter");
   await page.locator("#size").selectOption({ index: 1 });
+  await page.getByRole("button", { name: "Continue", exact: true }).press("Enter");
   await page.locator("#name").fill("Test Customer");
   await page.locator("#phone").fill("2025550123");
   await page.locator("#email").fill("offer-test@example.com");
@@ -164,9 +166,12 @@ test("the calendar, pending submission and completed quote suppress automatic of
   await page.clock.fastForward(11_000);
   await expect(offer).toHaveCount(0);
   releaseResponse();
-  await expect(page.locator(".qf__result")).toBeVisible();
-  await page.clock.fastForward(11_000);
-  await expect(offer).toHaveCount(0);
+  await page.clock.resume();
+  await expect(page).toHaveURL(/\/top10\/thank-you$/);
+  await expect(page.getByRole("heading", { name: "Have questions before we call?" })).toBeVisible();
+  await expect(page.locator(".confirmation-call a")).toHaveAttribute("href", "tel:8883971005");
+  await page.clock.fastForward(40_000);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
 test.describe("touch", () => {

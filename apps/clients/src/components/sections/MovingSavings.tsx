@@ -1,4 +1,5 @@
 import { CalendarDays, HeartHandshake, Medal } from "lucide-react";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Button } from "@/components/ui/Button";
 import { movingSavings } from "@/content/sections";
 
@@ -8,7 +9,7 @@ export function MovingSavings() {
   return (
     <section id="moving-savings" className="moving-savings" aria-labelledby="moving-savings-title">
       <div className="wrap">
-        <p className="moving-savings__eyebrow">{movingSavings.eyebrow}</p>
+        <Eyebrow center>{movingSavings.eyebrow}</Eyebrow>
         <h2 id="moving-savings-title">{movingSavings.title}</h2>
         <ul className="moving-savings__offers" role="list">
           {movingSavings.offers.map(({ icon, title, body }) => {

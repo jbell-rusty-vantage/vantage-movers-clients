@@ -9,7 +9,7 @@ export function MovingFaq() {
           <p>{movingFaq.intro}</p>
         </header>
         {movingFaq.items.map(({ question, answer }) => (
-          <details key={question} open>
+          <details key={question}>
             <summary>
               {question}
               <span className="moving-faq__indicator" aria-hidden="true" />

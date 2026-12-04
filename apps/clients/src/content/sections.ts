@@ -98,7 +98,7 @@ export const movingSteps = {
 
 export const finalCta = {
   intro: "Ready to Make Your Move?",
-  title: "GET A FREE PERSONALIZED MOVING ESTIMATE TODAY",
+  title: "Get a Free Personalized Moving Estimate Today",
   prompt: "Speak to a moving coordinator",
   button: "GET MY FREE ESTIMATE",
 };

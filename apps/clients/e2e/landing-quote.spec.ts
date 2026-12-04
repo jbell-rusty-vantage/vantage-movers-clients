@@ -1,0 +1,130 @@
+import { expect, test } from "playwright/test";
+
+test.use({
+  baseURL: "http://127.0.0.1:3000",
+  channel: process.env.PLAYWRIGHT_CHANNEL,
+  contextOptions: { reducedMotion: "reduce" },
+});
+
+for (const width of [320, 390, 1280]) {
+  test(`navigation follows the visible fields on each quote step at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/tbm#quote", { waitUntil: "networkidle" });
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
+    const forward = page.locator("#quote button[type=submit]");
+    const back = page.getByRole("button", { name: "Previous step" });
+    const geometry = () => forward.evaluate(button => {
+      const form = button.closest("form")!;
+      const pane = form.querySelector(".qf__pane")!.getBoundingClientRect();
+      const back = form.querySelector(".qf__back")!.getBoundingClientRect();
+      const rect = button.getBoundingClientRect();
+      return {
+        gap: Math.round(rect.top - pane.bottom),
+        rowOffset: Math.round(rect.top - back.top),
+        left: Math.round(rect.left),
+        width: Math.round(rect.width),
+      };
+    });
+    const initial = await geometry();
+    expect(initial.gap).toBe(12);
+    expect(initial.rowOffset).toBe(0);
+    const zipGap = await forward.evaluate(button =>
+      button.getBoundingClientRect().top - document.querySelector("#dest-zip")!.getBoundingClientRect().bottom,
+    );
+    expect(zipGap).toBeLessThanOrEqual(16);
+    await page.getByLabel("Pickup ZIP code").fill("33401");
+    await page.getByLabel("Destination ZIP code").fill("02108");
+    await forward.click();
+    await expect(page.locator('[aria-current="step"]')).toContainText("Details");
+    expect(await geometry()).toEqual(initial);
+    await page.getByRole("button", { name: "Select move date" }).click();
+    await page.locator(".vdp__day-btn:enabled").first().click();
+    await page.locator("#size").selectOption("Studio");
+    await forward.click();
+    await expect(forward).toHaveText("Get Free Quote");
+    expect(await geometry()).toEqual(initial);
+    await back.click();
+    await expect(page.locator("#size")).toHaveValue("Studio");
+    expect(await geometry()).toEqual(initial);
+    await back.click();
+    await expect(page.getByLabel("Pickup ZIP code")).toHaveValue("33401");
+    expect(await geometry()).toEqual(initial);
+  });
+}
+
+test("pickup and destination share one lookup and accept keyboard and pointer selection", async ({ page }) => {
+  const lookups: string[] = [];
+  page.on("request", request => {
+    if (request.url().includes("/api/zip-suggestions?")) lookups.push(request.url());
+  });
+  await page.goto("/top10", { waitUntil: "networkidle" });
+  const pickup = page.getByRole("combobox", { name: "Pickup ZIP code" });
+  const destination = page.getByRole("combobox", { name: "Destination ZIP code" });
+  await pickup.fill("334");
+  const options = page.getByRole("option");
+  await expect(options).toHaveCount(5);
+  await expect(options.first()).toHaveText("33401 West Palm Beach, FL");
+  await pickup.fill("3342");
+  await expect(options.first()).toContainText("3342");
+  await pickup.press("ArrowDown");
+  await pickup.press("Enter");
+  await expect(pickup).toHaveValue(/^3342\d$/);
+  await destination.fill("334");
+  await options.first().click();
+  await expect(destination).toHaveValue("33401");
+  expect(lookups).toHaveLength(1);
+  await destination.fill("02108");
+  await expect(page.locator("#dest-zip-status")).toHaveText("Boston, MA");
+  await page.getByRole("button", { name: "Continue", exact: true }).click();
+  await expect(page.locator('[aria-current="step"]')).toContainText("Details");
+  await expect(page.getByLabel("Full name")).toBeHidden();
+  await page.getByRole("button", { name: "Continue", exact: true }).click();
+  await expect(page.getByText("Pick a move date")).toBeVisible();
+  await page.getByRole("button", { name: "Select move date" }).click();
+  await page.locator(".vdp__day-btn:enabled").first().click();
+  await page.locator("#size").selectOption("Studio");
+  await page.getByRole("button", { name: "Continue", exact: true }).click();
+  await expect(page.locator('[aria-current="step"]')).toContainText("Quote");
+  await expect(page.getByLabel("Full name")).toBeVisible();
+  await page.getByRole("button", { name: "Previous step", exact: true }).click();
+  await expect(page.locator("#size")).toHaveValue("Studio");
+  await page.getByRole("button", { name: "Continue", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Get Free Quote" })).toBeVisible();
+  await expect(page.locator("#quote-disclosure a")).toHaveAttribute("href", "/privacy");
+  await expect(page.locator("#quote input[type=checkbox]")).toHaveCount(0);
+  await page.route("**/api/quote", route => route.fulfill({ json: { leadCaptured: false } }));
+  await page.getByLabel("Full name").fill("Test Customer");
+  await page.getByLabel("Phone number").fill("2025550123");
+  await page.getByLabel("Email address").fill("test@example.com");
+  await page.getByRole("button", { name: "Get Free Quote" }).click();
+  await expect(page.getByRole("alert").filter({ hasText: "Please try again" })).toBeVisible();
+  await expect(page.getByLabel("Email address")).toHaveValue("test@example.com");
+  await expect(page.getByRole("button", { name: "Get Free Quote" })).toBeEnabled();
+});
+
+test("the header and form show the configured phone at mobile width", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  for (const [path, number] of [
+    ["/", "(888) 397-1005"],
+    ["/top10", "(888) 397-1005"],
+    ["/tbm", "(888) 477-9232"],
+  ]) {
+    await page.goto(path);
+    const header = page.locator(".header .phone");
+    const form = page.locator(".qf__phone");
+    for (const phone of [header, form]) {
+      await expect(phone).toContainText(number);
+      await expect(phone).toHaveAttribute("href", "tel:" + number.replace(/\D/g, ""));
+      await expect(phone.locator("svg")).toHaveCSS("color", "rgb(244, 180, 0)");
+    }
+    const bounds = await header.boundingBox();
+    expect(bounds).toBeTruthy();
+    expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(320);
+    const confirmationPath = path === "/" ? "/thank-you" : path + "/thank-you";
+    await page.goto(confirmationPath);
+    await expect(page.locator(".confirmation-call a")).toHaveAttribute("href", "tel:" + number.replace(/\D/g, ""));
+    await expect(page.locator(".confirmation-next li")).toHaveCount(3);
+    await expect(page.getByRole("contentinfo").getByRole("link", { name: "Get a Quote" })).toHaveAttribute("href", path + "#quote");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  }
+});

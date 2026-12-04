@@ -54,7 +54,7 @@ export function LandingPage({
   const phoneNumber = phone ?? source.phone;
 
   return (
-    <main>
+    <main className="landing-page">
       <Hero
         layout={heroLayout}
         source={source}
@@ -66,8 +66,8 @@ export function LandingPage({
         imagePositionLg={heroImagePositionLg}
       />
       <TrustStrip />
+      <Testimonials items={testimonials} />
       <OfferButton />
-      <Testimonials items={testimonials} showBbbReviews={source.slug === "top10"} />
       <WhatSetsUsApart phone={phoneNumber} />
       <PromoBanner />
       <MovingSavings />

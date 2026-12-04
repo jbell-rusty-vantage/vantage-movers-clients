@@ -85,7 +85,6 @@ export function Hero({
           <Suspense fallback={<QuoteFormSkeleton compact />}>
             <QuoteForm
               compact
-              heading="Get your free moving quote"
               sourceCompany={source.sourceCompany}
               sourceCompanySite={source.sourceCompanySite}
               phone={phone}

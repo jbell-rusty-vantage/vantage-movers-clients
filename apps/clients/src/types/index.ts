@@ -45,6 +45,7 @@ export interface SiteConfig {
   email: string;
   hours: string;
   address: {
+    street: string;
     line1: string;
     line2: string;
   };

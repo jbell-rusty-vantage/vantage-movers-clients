@@ -1,14 +1,8 @@
 import type { Review } from "@/types";
 
-export const bbbReviews = {
-  href: "https://www.bbb.org/us/fl/boynton-beach/profile/moving-brokers/vantage-movers-llc-0633-92031922/customer-reviews",
-  label: "Read Vantage Movers reviews on BBB",
-};
-
 export const reviewsIntro = {
   eyebrow: "REAL CUSTOMERS. REAL EXPERIENCES.",
   title: "Trusted to Move What Matters.",
-  body: "See why customers choose Vantage Movers for their long-distance relocation.",
 };
 
 export const reviews: Review[] = [

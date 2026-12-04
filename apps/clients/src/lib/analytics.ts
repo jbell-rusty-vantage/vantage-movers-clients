@@ -3,7 +3,7 @@
 import { track } from "@vercel/analytics";
 
 const FORM_NAME = "moving_quote";
-const FORM_VERSION = "2026-06";
+const FORM_VERSION = "2026-12";
 const BOUNCE_SESSION_KEY = "vantage_bounce_session";
 const BOUNCE_STARTED_AT_KEY = "vantage_bounce_started_at";
 const BOUNCE_LANDING_PATH_KEY = "vantage_bounce_landing_path";
