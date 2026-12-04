@@ -600,14 +600,46 @@
 }
 
 .finalcta__number {
-  color: inherit;
-  font-size: clamp(1.75rem, 3.5vw, 3rem);
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.75rem;
+  color: var(--navy);
+  font-size: clamp(1.125rem, 1.5vw, 1.25rem);
   font-weight: 800;
   line-height: 1.25;
-  padding-block: .2rem;
-  margin-bottom: 1.15rem;
 }
-.finalcta__number:hover { text-decoration: underline; }
+.finalcta__number svg { color: var(--trust-blue); }
+.finalcta__number:hover { color: var(--trust-blue); text-decoration: none; }
+
+.finalcta__actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: .5rem;
+}
+.finalcta__coordinator {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 1rem;
+  font-weight: 650;
+}
+.finalcta__coordinator:hover { color: var(--trust-blue); }
+.finalcta__or { font-size: .9375rem; font-weight: 600; color: #516579; }
+.finalcta__actions .btn { min-height: 2.75rem; font-size: 1rem; }
+
+@media (max-width: 36rem) {
+  .finalcta__actions { flex-direction: column; gap: .375rem; margin-top: 0; }
+  .finalcta__or { display: flex; align-items: center; gap: .75rem; }
+  .finalcta__or::before, .finalcta__or::after {
+    content: "";
+    width: 2rem;
+    height: 1px;
+    background: #cdd6de;
+  }
+}
 
 .footer {
   padding-block: clamp(2rem, 4vw, 4rem);

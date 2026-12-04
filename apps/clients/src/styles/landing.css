@@ -24,7 +24,7 @@
 }
 
 .landing-page :is(.sets-apart__body, .moving-steps__intro, .section__head > p,
-    .banner__body, .moving-faq header p, .finalcta__prompt) {
+    .banner__body, .moving-faq header p) {
   font-size: clamp(1rem, 1.4vw, 1.125rem);
   line-height: 1.6;
 }
