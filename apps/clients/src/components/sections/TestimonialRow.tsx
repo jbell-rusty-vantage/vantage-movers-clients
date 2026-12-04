@@ -1,19 +1,13 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, CircleCheck } from "lucide-react";
 import { reviewsIntro } from "@/content/reviews";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Stars } from "@/components/ui/Stars";
+import type { Review } from "@/types";
 
-export interface ReviewCard {
-  name: string;
-  text: string;
-  detail: string;
-  rating: number;
-}
-
-function TestimonialCard({ card }: { card: ReviewCard }) {
+function TestimonialCard({ card }: { card: Review }) {
   const [expanded, setExpanded] = useState(false);
   const quoteId = useId();
   const words = card.name.split(/\s+/);
@@ -27,7 +21,12 @@ function TestimonialCard({ card }: { card: ReviewCard }) {
         <span className="tcard__avatar" aria-hidden="true">{initials.toUpperCase()}</span>
         <span><b>{card.name}</b>{card.detail && <small>{card.detail}</small>}</span>
       </figcaption>
-      {card.rating > 0 && card.rating <= 5 && <Stars value={card.rating} size={15} />}
+      <div className="tcard__rating">
+        {card.rating > 0 && card.rating <= 5 && <Stars value={card.rating} size={15} />}
+        {card.bbbReview && (
+          <CircleCheck className="tcard__source" size={16} role="img" aria-label="BBB review" aria-hidden={false} />
+        )}
+      </div>
       <blockquote id={quoteId}>{shorten && !expanded ? preview + "…" : card.text}</blockquote>
       {shorten && (
         <button className="tcard__more" type="button" aria-expanded={expanded} aria-controls={quoteId}
@@ -40,7 +39,7 @@ function TestimonialCard({ card }: { card: ReviewCard }) {
   );
 }
 
-export function TestimonialRow({ cards }: { cards: ReviewCard[] }) {
+export function TestimonialRow({ cards }: { cards: Review[] }) {
   const track = useRef<HTMLDivElement>(null);
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
@@ -67,6 +66,10 @@ export function TestimonialRow({ cards }: { cards: ReviewCard[] }) {
     const first = row?.firstElementChild;
     const second = first?.nextElementSibling;
     if (!row || !first || !second) return;
+    if (direction > 0 && atEnd) {
+      row.scrollTo({ left: 0 });
+      return;
+    }
     const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
     row.scrollBy({ left: direction * step });
   }
@@ -74,22 +77,20 @@ export function TestimonialRow({ cards }: { cards: ReviewCard[] }) {
   return (
     <section className="testi" id="reviews" aria-labelledby="reviews-title">
       <div className="wrap">
-        <div className="testi__head">
-          <div>
-            <Eyebrow>{reviewsIntro.eyebrow}</Eyebrow>
-            <h2 id="reviews-title">{reviewsIntro.title}</h2>
+        <header className="testi__head">
+          <Eyebrow center>{reviewsIntro.eyebrow}</Eyebrow>
+          <h2 id="reviews-title">{reviewsIntro.title}</h2>
+        </header>
+        <div className="testi__carousel">
+          <button className="testi__arrow" type="button" aria-label="Previous review" aria-controls="review-row" disabled={atStart} onClick={() => move(-1)}>
+            <ChevronLeft aria-hidden="true" />
+          </button>
+          <div ref={track} id="review-row" className="testi__row" role="region" aria-label="Customer reviews" tabIndex={0}>
+            {cards.map(card => <TestimonialCard key={card.text} card={card} />)}
           </div>
-          <div className="testi__controls">
-            <button type="button" aria-label="Previous review" aria-controls="review-row" disabled={atStart} onClick={() => move(-1)}>
-              <ChevronLeft aria-hidden="true" />
-            </button>
-            <button type="button" aria-label="Next review" aria-controls="review-row" disabled={atEnd} onClick={() => move(1)}>
-              <ChevronRight aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-        <div ref={track} id="review-row" className="testi__row" role="region" aria-label="Customer reviews" tabIndex={0}>
-          {cards.map(card => <TestimonialCard key={card.text} card={card} />)}
+          <button className="testi__arrow" type="button" aria-label="Next review" aria-controls="review-row" disabled={atStart && atEnd} onClick={() => move(1)}>
+            <ChevronRight aria-hidden="true" />
+          </button>
         </div>
       </div>
     </section>

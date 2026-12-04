@@ -332,15 +332,17 @@ export function QuoteForm({ compact, heading = "Receive your free moving quote",
         )}
       </div>
       <div className="qf__foot">
-        <button
-          type="button"
-          className="qf__back"
-          aria-label="Previous step"
-          onClick={() => changeStep(step - 1)}
-          disabled={step === 0 || loading}
-        >
-          <ChevronLeft size={20} aria-hidden="true" />
-        </button>
+        {step > 0 && (
+          <button
+            type="button"
+            className="qf__back"
+            aria-label="Previous step"
+            onClick={() => changeStep(step - 1)}
+            disabled={loading}
+          >
+            <ChevronLeft size={20} aria-hidden="true" />
+          </button>
+        )}
         <Button
           type="submit"
           variant="gold"

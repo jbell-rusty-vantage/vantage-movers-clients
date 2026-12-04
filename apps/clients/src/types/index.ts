@@ -78,8 +78,10 @@ export interface Service {
 
 export interface Review {
   name: string;
-  location: string;
+  detail: string;
   text: string;
+  rating: number;
+  bbbReview?: boolean;
 }
 
 export interface CtaLink {

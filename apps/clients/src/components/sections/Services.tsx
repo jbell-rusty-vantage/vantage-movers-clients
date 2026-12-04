@@ -20,11 +20,12 @@ function serviceImage(
 }
 
 export interface ServicesProps {
+  showIcons?: boolean;
   /** Override service card photos by registry key or public path. */
   images?: Partial<Record<SiteImageKey, string>>;
 }
 
-export function Services({ images }: ServicesProps = {}) {
+export function Services({ images, showIcons = true }: ServicesProps = {}) {
   return (
     <section className="section services" id="services" aria-labelledby="services-title">
       <div className="wrap">
@@ -44,9 +45,11 @@ export function Services({ images }: ServicesProps = {}) {
                 className="svc__img"
               />
               <div className="svc__body">
-                <span className="svc__ico">
-                  <Icon name={s.icon} />
-                </span>
+                {showIcons && (
+                  <span className="svc__ico">
+                    <Icon name={s.icon} />
+                  </span>
+                )}
                 <h3>{s.title}</h3>
                 <p>{s.body}</p>
               </div>

@@ -226,7 +226,7 @@
 
 .qf__foot {
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   margin-top: 12px;
 }
@@ -234,6 +234,10 @@
 .qf__foot .btn {
   padding-inline: .75rem;
   transform: none;
+}
+
+.qf__foot:has(.qf__back) {
+  grid-template-columns: 48px minmax(0, 1fr);
 }
 
 .qf__back {

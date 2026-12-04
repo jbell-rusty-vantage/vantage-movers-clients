@@ -48,12 +48,14 @@ test("idle restarts after activity and visibility changes, then shows only once 
   await page.reload({ waitUntil: "networkidle" });
   await page.clock.fastForward(40_000);
   await expect(dialog).toHaveCount(0);
-  const opener = page.getByRole("button", { name: "View offer" });
-  await opener.focus();
-  await page.keyboard.press("Enter");
-  await expect(dialog.getByRole("button", { name: "Close offer" })).toBeFocused();
-  await page.keyboard.press("Escape");
-  await expect(opener).toBeFocused();
+  for (const selector of [".truststrip + .arrival__offer", "#moving-savings + .arrival__offer:has(+ #services)"]) {
+    const opener = page.locator(selector).getByRole("button", { name: "View offer" });
+    await opener.focus();
+    await page.keyboard.press("Enter");
+    await expect(dialog.getByRole("button", { name: "Close offer" })).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(opener).toBeFocused();
+  }
 });
 
 async function leaveTop(page: Page) {
@@ -108,7 +110,7 @@ test("desktop exit respects focused fields and returning to the quote retains th
   await leaveTop(page);
   const dialog = page.getByRole("dialog", { name: "$750 off" });
   await expect(dialog).toHaveCount(0);
-  const opener = page.getByRole("button", { name: "View offer" });
+  const opener = page.locator(".truststrip + .arrival__offer").getByRole("button", { name: "View offer" });
   await opener.focus();
   await leaveTop(page);
   await expect(dialog).toBeVisible();
@@ -162,7 +164,7 @@ test("the calendar, pending submission and completed quote suppress automatic of
   await page.locator("#email").fill("offer-test@example.com");
   await page.locator("#quote [type=submit]").press("Enter");
   await expect(page.locator("#quote [type=submit]")).toBeDisabled();
-  await page.getByRole("button", { name: "View offer" }).focus();
+  await page.locator(".truststrip + .arrival__offer").getByRole("button", { name: "View offer" }).focus();
   await page.clock.fastForward(11_000);
   await expect(offer).toHaveCount(0);
   releaseResponse();

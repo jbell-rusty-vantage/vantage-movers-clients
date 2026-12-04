@@ -66,12 +66,14 @@ export function LandingPage({
         imagePositionLg={heroImagePositionLg}
       />
       <TrustStrip />
-      <Testimonials items={testimonials} />
       <OfferButton />
+      <Testimonials items={testimonials} />
       <WhatSetsUsApart phone={phoneNumber} />
       <PromoBanner />
       <MovingSavings />
+      <OfferButton />
       <Services
+        showIcons={false}
         images={{
           longDistanceMoves: resolved.longDistanceMoves,
           packingStorage: resolved.packingStorage,

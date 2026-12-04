@@ -25,7 +25,6 @@ export function QuoteFormSkeleton({ compact }: { compact?: boolean }) {
       </div>
       <div className="qf__foot">
         <Skeleton h={52} />
-        <Skeleton h={52} />
       </div>
     </div>
   );

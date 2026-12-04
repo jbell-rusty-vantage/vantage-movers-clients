@@ -48,7 +48,9 @@
   scroll-margin-top: 6rem;
   text-align: center;
 }
-.moving-steps .wrap { padding-inline: clamp(1rem, 2.35vw, 1.75rem); }
+.moving-steps { position: relative; overflow: hidden; background: var(--navy); }
+.moving-steps .wrap { position: relative; padding-inline: clamp(1rem, 2.35vw, 1.75rem); }
+.moving-steps h2 { color: var(--white); }
 .sets-apart {
   padding-block: clamp(.8125rem, 1.7vw, 2rem) clamp(1.75rem, 3.8vw, 3rem);
 }
@@ -119,7 +121,7 @@
 .moving-savings__note { margin-top: .25rem; }
 .moving-steps__intro {
   margin-top: .45rem;
-  color: #455e7a;
+  color: #dce7f0;
 }
 .moving-steps__list {
   display: grid;
@@ -152,7 +154,7 @@
 }
 .moving-steps__actions { display: grid; justify-items: center; gap: .25rem; }
 .moving-steps__actions .phone { min-height: 2.75rem; gap: .5rem; font-weight: 600; }
-.moving-steps__actions .phone__icon { width: auto; height: auto; background: none; color: var(--trust-blue); }
+.moving-steps__actions .phone__icon { width: auto; height: auto; background: none; color: var(--gold); }
 .moving-steps__actions .btn {
   width: min(100%, 14.375rem);
   min-height: 3.125rem;
@@ -166,19 +168,16 @@
 .moving-faq {
   padding-block: clamp(1.25rem, 2.6vw, 2.5rem);
   scroll-margin-top: 6rem;
-  background: #0e0e0e;
-  color: #e7e7e7;
-  border: 1px solid #333;
+  background: var(--white);
+  color: var(--navy);
+  border: 1px solid var(--steel-200);
   border-radius: var(--radius);
 }
 .moving-faq .wrap { max-width: 64rem; padding-inline: clamp(.875rem, 1.85vw, 1.75rem); }
 .moving-faq header { text-align: center; margin-bottom: .75rem; }
 .moving-faq h2 { color: inherit; }
-.moving-faq p {
-  color: #cbcbcb;
-}
 .moving-faq header p { margin-top: .875rem; }
-.moving-faq details + details { border-top: 1px solid #333; }
+.moving-faq details + details { border-top: 1px solid var(--steel-200); }
 .moving-faq details[open]:not(:last-child) { padding-bottom: 1.75rem; }
 .moving-faq details + details[open] { padding-top: 1.125rem; }
 .moving-faq summary {
@@ -195,7 +194,7 @@
   line-height: 1.3;
 }
 .moving-faq summary::-webkit-details-marker { display: none; }
-.moving-faq summary:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.moving-faq summary:focus-visible { outline: 2px solid var(--trust-blue); outline-offset: -2px; }
 .moving-faq details p { padding-inline: .5rem; }
 .moving-faq__indicator {
   width: .625rem;
@@ -364,7 +363,7 @@
   font-family: Georgia, serif;
   font-weight: 400;
 }
-.arrival__copy > p:last-of-type {
+.arrival__intro p {
   font-size: 1.05rem;
   line-height: 1.55;
 }
@@ -384,6 +383,19 @@
   }
   /* Let the subtitle set the column width; the card fills that column. */
   .arrival__trust { contain: inline-size; }
+  .arrival--overlay .arrival__story { justify-content: center; }
+  .arrival--overlay .arrival__copy {
+    align-self: stretch;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: 1.25rem;
+    padding-block: 0;
+    text-align: start;
+  }
+  .arrival--overlay .arrival__intro { align-self: center; }
+  .arrival--overlay .arrival__intro h1 { margin-top: 0; }
+  .arrival--overlay .arrival__trust { margin-top: 0; }
+  .arrival--overlay .arrival__quote { align-self: end; }
 }
 .arrival__trust-title {
   color: #fff;
@@ -454,7 +466,7 @@
 .arrival__quote .qf__label { font-size: .875rem; }
 .arrival__quote :is(input, select) { font-size: 1rem; }
 .arrival__quote .qf__help { font-size: .94rem; }
-.arrival__quote .qf__phone { margin-top: .15rem; min-height: 2.75rem; font-size: clamp(1.45rem, 2.3vw, 1.85rem); }
+.arrival__quote .qf__phone { margin-top: .15rem; min-height: 2.75rem; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); }
 .arrival__offer {
   background: #103349;
   color: white;
@@ -470,6 +482,11 @@
   font-weight: 700;
 }
 .arrival__offer p { font-size: 1rem; }
+.arrival__offer button { min-height: 2.75rem; }
+.arrival__offer button:focus-visible, .finalcta a:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 3px;
+}
 .arrival__offer button, .arrival__jump {
   color: white;
   background: transparent;
@@ -566,7 +583,7 @@
   .arrival--overlay .arrival__copy { padding-top: clamp(10rem, 32vw, 14rem); }
   .arrival__copy { padding: 5rem 1rem .75rem; }
   .arrival__copy h1 { font-size: clamp(2.85rem, 9vw, 4.4rem); }
-  .arrival__copy > p:last-of-type { max-width: 29rem; font-size: 1rem; }
+  .arrival__intro p { max-width: 29rem; font-size: 1rem; }
   .arrival__jump { display: inline-block; }
   .arrival__offer { display: grid; grid-template-columns: 1fr auto; gap: .2rem .8rem; }
   .arrival__offer button { grid-column: 2; grid-row: 1 / 3; }

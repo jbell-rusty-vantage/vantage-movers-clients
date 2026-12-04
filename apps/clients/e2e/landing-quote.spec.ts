@@ -16,18 +16,19 @@ for (const width of [320, 390, 1280]) {
     const geometry = () => forward.evaluate(button => {
       const form = button.closest("form")!;
       const pane = form.querySelector(".qf__pane")!.getBoundingClientRect();
-      const back = form.querySelector(".qf__back")!.getBoundingClientRect();
+      const back = form.querySelector(".qf__back")?.getBoundingClientRect();
       const rect = button.getBoundingClientRect();
       return {
         gap: Math.round(rect.top - pane.bottom),
-        rowOffset: Math.round(rect.top - back.top),
+        rowOffset: back ? Math.round(rect.top - back.top) : null,
         left: Math.round(rect.left),
         width: Math.round(rect.width),
       };
     });
+    await expect(back).toHaveCount(0);
     const initial = await geometry();
     expect(initial.gap).toBe(12);
-    expect(initial.rowOffset).toBe(0);
+    expect(initial.width).toBe(Math.round((await page.locator(".qf__foot").boundingBox())!.width));
     const zipGap = await forward.evaluate(button =>
       button.getBoundingClientRect().top - document.querySelector("#dest-zip")!.getBoundingClientRect().bottom,
     );
@@ -36,18 +37,26 @@ for (const width of [320, 390, 1280]) {
     await page.getByLabel("Destination ZIP code").fill("02108");
     await forward.click();
     await expect(page.locator('[aria-current="step"]')).toContainText("Details");
-    expect(await geometry()).toEqual(initial);
+    const details = await geometry();
+    expect(details.gap).toBe(12);
+    expect(details.rowOffset).toBe(0);
     await page.getByRole("button", { name: "Select move date" }).click();
     await page.locator(".vdp__day-btn:enabled").first().click();
     await page.locator("#size").selectOption("Studio");
     await forward.click();
     await expect(forward).toHaveText("Get Free Quote");
-    expect(await geometry()).toEqual(initial);
+    expect(await geometry()).toEqual(details);
+    if (width > 800) {
+      const trust = (await page.locator(".arrival__trust").boundingBox())!;
+      const quote = (await page.locator("#quote").boundingBox())!;
+      expect(Math.abs(trust.y + trust.height - quote.y - quote.height)).toBeLessThan(1);
+    }
     await back.click();
     await expect(page.locator("#size")).toHaveValue("Studio");
-    expect(await geometry()).toEqual(initial);
+    expect(await geometry()).toEqual(details);
     await back.click();
     await expect(page.getByLabel("Pickup ZIP code")).toHaveValue("33401");
+    await expect(back).toHaveCount(0);
     expect(await geometry()).toEqual(initial);
   });
 }

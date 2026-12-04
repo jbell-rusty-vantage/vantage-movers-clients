@@ -60,8 +60,10 @@ export function Hero({
         <div className="arrival__story">
           {layout === "split" && photo}
           <div className="arrival__copy">
-            <h1 id="arrival-title">Quality Moving.<br /><em>Smarter Pricing.</em></h1>
-            <p>Personalized residential, corporate, and military relocation services at competitive nationwide rates.</p>
+            <div className="arrival__intro">
+              <h1 id="arrival-title">Quality Moving.<br /><em>Smarter Pricing.</em></h1>
+              <p>Personalized residential, corporate, and military relocation services at competitive nationwide rates.</p>
+            </div>
             <div className="arrival__trust">
               <p className="arrival__trust-title">Nationwide service. Personalized experience.</p>
               <ul className="arrival__signals">

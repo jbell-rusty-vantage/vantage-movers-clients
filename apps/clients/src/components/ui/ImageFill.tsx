@@ -80,6 +80,7 @@ export interface ImageFillProps {
   className?: string;
   style?: CSSProperties;
   showLabel?: boolean;
+  showMotif?: boolean;
   /** Dark gradient overlay; pass a number 0-1 to control opacity. */
   overlay?: boolean | number;
   /** Real photo path under /public. When set, replaces the gradient placeholder. */
@@ -100,6 +101,7 @@ export function ImageFill({
   className,
   style,
   showLabel = true,
+  showMotif = true,
   overlay,
   src,
   alt = "",
@@ -110,17 +112,17 @@ export function ImageFill({
 }: ImageFillProps) {
   const s = SCENES[scene] ?? SCENES.hero;
 
-  if (src) {
-    return (
-      <div
-        className={cn("fill fill--photo", className)}
-        style={{
-          background: `radial-gradient(120% 120% at 80% 0%, ${s.g[0]} 0%, ${s.g[1]} 70%)`,
-          ...style,
-        }}
-      >
-        <div className="fill__grain" aria-hidden />
-        <MotifShapes kind={s.motif} />
+  return (
+    <div
+      className={cn("fill", src && "fill--photo", className)}
+      style={{
+        background: `radial-gradient(120% 120% at 80% 0%, ${s.g[0]} 0%, ${s.g[1]} 70%)`,
+        ...style,
+      }}
+    >
+      <div className="fill__grain" aria-hidden />
+      {showMotif && <MotifShapes kind={s.motif} />}
+      {src && (
         <Image
           className="fill__photo"
           src={src}
@@ -132,27 +134,7 @@ export function ImageFill({
           loading={preload ? undefined : "lazy"}
           decoding="async"
         />
-        {overlay ? (
-          <div
-            className="fill__ov"
-            style={{ opacity: typeof overlay === "number" ? overlay : 0.55 }}
-          />
-        ) : null}
-        {children}
-      </div>
-    );
-  }
-
-  return (
-    <div
-      className={cn("fill", className)}
-      style={{
-        background: `radial-gradient(120% 120% at 80% 0%, ${s.g[0]} 0%, ${s.g[1]} 70%)`,
-        ...style,
-      }}
-    >
-      <div className="fill__grain" aria-hidden />
-      <MotifShapes kind={s.motif} />
+      )}
       {overlay ? (
         <div
           className="fill__ov"
@@ -160,7 +142,7 @@ export function ImageFill({
         />
       ) : null}
       {children}
-      {showLabel && s.label && <span className="fill__label">{s.label}</span>}
+      {!src && showLabel && s.label && <span className="fill__label">{s.label}</span>}
     </div>
   );
 }
