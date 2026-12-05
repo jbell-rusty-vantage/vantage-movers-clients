@@ -250,9 +250,10 @@ export async function getMovingCarriers(options: { pageSize?: number } = {}): Pr
 /** Create a form lead in vantage-main-server. */
 export async function createFormLead(
   input: CreateFormLeadInput,
+  route?: "api/v1/form-leads",
 ): Promise<CreateFormLeadResult> {
   try {
-    const res = await fetch(`${API_BASE_URL}/${FORM_LEAD_ROUTE}`, {
+    const res = await fetch(`${API_BASE_URL}/${route ?? FORM_LEAD_ROUTE}`, {
       method: "POST",
       headers: authHeaders(),
       body: JSON.stringify(input),

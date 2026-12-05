@@ -3,14 +3,15 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 const PROMO_SEEN_KEY = "vm_promo_seen";
-const EXIT_INTENT_TOP_PX = 8;
+const EXIT_GRACE_MS = 2_000;
+const EXIT_INTERIOR_PX = 24;
 
 export interface PromoTriggerOptions {
   /** Seconds of no interaction before firing (0 disables inactivity trigger). */
   inactivitySec?: number;
   /** Fire when the cursor leaves the top of the viewport (desktop). */
   exitIntent?: boolean;
-  /** Don't auto-fire again once dismissed this session. */
+  /** Don't auto-fire again once displayed this session. */
   oncePerSession?: boolean;
   /** Prevent opening while the customer is in a higher-priority flow. */
   shouldSuppress?: () => boolean;
@@ -30,13 +31,7 @@ export function usePromoTrigger({
   const fired = useRef(false);
 
   const openNow = useCallback(() => {
-    if (shouldSuppress?.()) return;
     fired.current = true;
-    setOpen(true);
-  }, [shouldSuppress]);
-
-  const close = useCallback(() => {
-    setOpen(false);
     if (oncePerSession) {
       try {
         sessionStorage.setItem(PROMO_SEEN_KEY, "1");
@@ -44,7 +39,9 @@ export function usePromoTrigger({
         /* ignore */
       }
     }
+    setOpen(true);
   }, [oncePerSession]);
+  const close = useCallback(() => setOpen(false), []);
 
   useEffect(() => {
     if (oncePerSession) {
@@ -56,66 +53,85 @@ export function usePromoTrigger({
     }
 
     let timer: ReturnType<typeof setTimeout> | null = null;
-
-    const isTyping = () => {
-      const el = document.activeElement as HTMLElement | null;
-      return !!el?.closest?.(".qf, input, textarea, select");
-    };
-
-    const isSuppressed = () => shouldSuppress?.() ?? false;
+    let foregroundSince = 0;
+    let mouseWasInside = false;
+    const isForeground = () =>
+      document.readyState === "complete" && !document.hidden && document.hasFocus();
 
     const schedule = () => {
       if (timer) clearTimeout(timer);
-      if (!fired.current && inactivitySec > 0) timer = setTimeout(fire, inactivitySec * 1000);
+      if (isForeground() && !fired.current && inactivitySec > 0) {
+        timer = setTimeout(fire, inactivitySec * 1000);
+      }
     };
 
     function fire() {
-      if (fired.current) return;
-      if (isTyping() || isSuppressed()) {
+      if (fired.current || !isForeground()) return;
+      if (
+        shouldSuppress?.() ||
+        document.activeElement?.closest(".qf, input, textarea, select") ||
+        document.querySelector('.qf [aria-expanded="true"]')
+      ) {
         schedule();
         return;
       }
-      fired.current = true;
-      setOpen(true);
+      openNow();
     }
 
     const onActivity = () => {
       if (!fired.current) schedule();
     };
-    const onExit = (e: MouseEvent) => {
-      if (e.clientY > EXIT_INTENT_TOP_PX) return;
-
-      // Some browsers/extensions provide a relatedTarget when crossing browser
-      // chrome. Only ignore the event when the pointer is still inside the page.
-      if (e.relatedTarget instanceof Node && document.documentElement.contains(e.relatedTarget)) {
-        return;
-      }
-
-      fire();
+    const resetObservation = () => {
+      foregroundSince = performance.now();
+      mouseWasInside = false;
+      schedule();
+    };
+    const onPointerMove = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") mouseWasInside = false;
+      else if (event.isTrusted && event.clientY >= EXIT_INTERIOR_PX && isForeground()) mouseWasInside = true;
+      onActivity();
+    };
+    const onExit = (event: PointerEvent) => {
+      const fromInside = mouseWasInside;
+      mouseWasInside = false;
+      if (
+        fromInside && event.isTrusted && event.pointerType === "mouse" && !event.relatedTarget &&
+        event.clientY <= 0 && event.clientX > 0 && event.clientX < window.innerWidth &&
+        performance.now() - foregroundSince >= EXIT_GRACE_MS
+      ) fire();
     };
 
     const acts: (keyof WindowEventMap)[] = [
-      "mousemove",
       "mousedown",
       "keydown",
+      "input",
+      "focusin",
       "scroll",
       "touchstart",
       "wheel",
     ];
     acts.forEach((a) => window.addEventListener(a, onActivity, { passive: true }));
-    if (exitIntent) {
-      document.addEventListener("mouseout", onExit);
-      document.documentElement.addEventListener("mouseleave", onExit);
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("load", resetObservation);
+    window.addEventListener("focus", resetObservation);
+    window.addEventListener("blur", resetObservation);
+    document.addEventListener("visibilitychange", resetObservation);
+    if (exitIntent && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      document.documentElement.addEventListener("pointerleave", onExit);
     }
-    schedule();
+    resetObservation();
 
     return () => {
       if (timer) clearTimeout(timer);
       acts.forEach((a) => window.removeEventListener(a, onActivity));
-      document.removeEventListener("mouseout", onExit);
-      document.documentElement.removeEventListener("mouseleave", onExit);
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("load", resetObservation);
+      window.removeEventListener("focus", resetObservation);
+      window.removeEventListener("blur", resetObservation);
+      document.removeEventListener("visibilitychange", resetObservation);
+      document.documentElement.removeEventListener("pointerleave", onExit);
     };
-  }, [inactivitySec, exitIntent, oncePerSession, shouldSuppress]);
+  }, [inactivitySec, exitIntent, oncePerSession, openNow, shouldSuppress]);
 
   return [open, openNow, close];
 }

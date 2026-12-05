@@ -1,17 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { useSearchParams } from "next/navigation";
-import {
-  useForm,
-  type FieldError,
-  type UseFormRegister,
-  type UseFormSetValue,
-} from "react-hook-form";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { ChevronLeft } from "lucide-react";
 import { cn } from "@vantage/utils";
 import { telHref } from "@/lib/format";
-import { quoteFormAnalytics, trackEvent, trackZipNotRecognized } from "@/lib/analytics";
+import { resolvePartnerReference } from "@/lib/partner-reference";
+import { PARTNERS } from "@/content/partners";
+import { quoteFormAnalytics, trackEvent } from "@/lib/analytics";
 import { site } from "@/content/site";
 import {
   MOVE_SIZES,
@@ -30,21 +28,15 @@ import { Label } from "@/components/ui/Label";
 import { MoveDatePicker } from "@vantage/ui";
 import { usePromo } from "@/components/promo/PromoProvider";
 import { StepIndicator } from "./StepIndicator";
+import { ZipCompletionField } from "./ZipCompletionField";
 
-type LocationFieldName = "pickup" | "dest";
-type StepName = "locations" | "move_details" | "confirmation";
+type StepName = "locations" | "move_details" | "contact_info";
 
 const STEP_ANALYTICS: Record<number, { step_name: StepName; step_number: number }> = {
   0: { step_name: "locations", step_number: 1 },
   1: { step_name: "move_details", step_number: 2 },
-  2: { step_name: "confirmation", step_number: 3 },
+  2: { step_name: "contact_info", step_number: 3 },
 };
-
-interface ZipSuggestion {
-  placeId: string;
-  text: string;
-  postalCode: string;
-}
 
 function Field({
   id,
@@ -66,141 +58,9 @@ function Field({
   );
 }
 
-function createSessionToken() {
-  if (typeof crypto !== "undefined" && "randomUUID" in crypto) {
-    return crypto.randomUUID();
-  }
-  return `${Date.now()}-${Math.random().toString(36).slice(2)}`;
-}
-
-function ZipCompletionField({
-  id,
-  label,
-  fieldName,
-  placeholder,
-  displayValue,
-  onDisplayChange,
-  register,
-  setValue,
-  error,
-}: {
-  id: string;
-  label: string;
-  fieldName: LocationFieldName;
-  placeholder: string;
-  displayValue: string;
-  onDisplayChange: (value: string) => void;
-  register: UseFormRegister<QuoteFormInput>;
-  setValue: UseFormSetValue<QuoteFormInput>;
-  error?: FieldError;
-}) {
-  const [resolvedRegion, setResolvedRegion] = useState("");
-  const [lookupWarning, setLookupWarning] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [lookupError, setLookupError] = useState("");
-  const lastUnrecognizedZip = useRef("");
-  const [sessionToken] = useState(createSessionToken);
-
-  useEffect(() => {
-    const zip = displayValue.replace(/\D/g, "").slice(0, 5);
-
-    if (zip.length !== 5) {
-      return;
-    }
-
-    const controller = new AbortController();
-    const timeout = window.setTimeout(async () => {
-      setLoading(true);
-      setLookupError("");
-      try {
-        const res = await fetch(
-          `/api/places/autocomplete?input=${encodeURIComponent(zip)}&sessionToken=${encodeURIComponent(sessionToken)}`,
-          { signal: controller.signal },
-        );
-        if (!res.ok) throw new Error("Unable to resolve ZIP");
-        const data = (await res.json()) as { suggestions?: ZipSuggestion[] };
-        const match = data.suggestions?.find((suggestion) => suggestion.postalCode === zip);
-
-        if (!match) {
-          setValue(fieldName, zip, { shouldDirty: true, shouldTouch: true, shouldValidate: true });
-          setResolvedRegion("");
-          setLookupWarning(
-            "We couldn't verify this ZIP automatically, but you can still continue.",
-          );
-          if (lastUnrecognizedZip.current !== zip) {
-            lastUnrecognizedZip.current = zip;
-            trackZipNotRecognized({
-              field_name: fieldName,
-              zip,
-              suggestion_count: data.suggestions?.length ?? 0,
-            });
-          }
-          return;
-        }
-
-        lastUnrecognizedZip.current = "";
-        setValue(fieldName, match.postalCode, {
-          shouldDirty: true,
-          shouldTouch: true,
-          shouldValidate: true,
-        });
-        setResolvedRegion(match.text);
-        setLookupWarning("");
-      } catch {
-        if (!controller.signal.aborted) {
-          setValue(fieldName, zip, { shouldDirty: true, shouldTouch: true, shouldValidate: true });
-          setResolvedRegion("");
-          setLookupError("ZIP lookup is unavailable. Please try again.");
-        }
-      } finally {
-        if (!controller.signal.aborted) setLoading(false);
-      }
-    }, 250);
-
-    return () => {
-      window.clearTimeout(timeout);
-      controller.abort();
-    };
-  }, [displayValue, fieldName, sessionToken, setValue]);
-
-  return (
-    <Field id={id} label={label} error={error?.message || lookupError}>
-      <input type="hidden" {...register(fieldName)} />
-      <div className="qf__zip">
-        <div className="qf__input-ico">
-          <Icon name="pin" />
-          <Input
-            id={id}
-            placeholder={placeholder}
-            value={displayValue}
-            autoComplete="postal-code"
-            inputMode="numeric"
-            maxLength={5}
-            onChange={(e) => {
-              const nextZip = e.target.value.replace(/\D/g, "").slice(0, 5);
-              onDisplayChange(nextZip);
-              setResolvedRegion("");
-              setLookupWarning("");
-              setLookupError("");
-              setLoading(false);
-              setValue(fieldName, nextZip, { shouldDirty: true, shouldValidate: false });
-            }}
-          />
-        </div>
-        {loading && <span className="qf__zip-status">Resolving ZIP...</span>}
-        {!loading && resolvedRegion && (
-          <span className="qf__zip-status qf__zip-status--ok">{resolvedRegion}</span>
-        )}
-        {!loading && lookupWarning && (
-          <span className="qf__zip-status qf__zip-status--warning">{lookupWarning}</span>
-        )}
-      </div>
-    </Field>
-  );
-}
-
 export interface QuoteFormProps {
   compact?: boolean;
+  heading?: string;
   /** Lead source company sent to the API (from the landing-page URL segment). */
   sourceCompany?: string;
   /** Origin site recorded with the lead. */
@@ -209,35 +69,43 @@ export interface QuoteFormProps {
   phone?: string;
 }
 
-export function QuoteForm({ compact, sourceCompany, sourceCompanySite, phone }: QuoteFormProps) {
+export function QuoteForm({ compact, heading = "Receive your free moving quote", sourceCompany, sourceCompanySite, phone }: QuoteFormProps) {
   const [step, setStep] = useState(0);
-  const [result, setResult] = useState<QuoteResult | null>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const previousHeight = useRef<number | undefined>(undefined);
+  const router = useRouter();
+  const pathname = usePathname();
   const [loading, setLoading] = useState(false);
   const [submitError, setSubmitError] = useState("");
-  const [pickupZip, setPickupZip] = useState("");
-  const [destZip, setDestZip] = useState("");
 
-  // Lead-source ref number passed by partner companies (?ref_no=...).
   const searchParams = useSearchParams();
-  const refNo = searchParams.get("ref_no")?.trim() || undefined;
   const { setPromoSuppressed } = usePromo();
   const formStarted = useRef(false);
+  const submitting = useRef(false);
   const phoneNumber = phone ?? site.phone;
+
+  useEffect(() => {
+    if (sourceCompany === PARTNERS.top10.sourceCompany) {
+      resolvePartnerReference(sourceCompany, searchParams.get("ref_no"));
+    }
+  }, [searchParams, sourceCompany]);
+
+  useEffect(() => () => setPromoSuppressed(false), [setPromoSuppressed]);
 
   const {
     register,
+    control,
     trigger,
     getValues,
     getFieldState,
-    reset,
     setValue,
-    watch,
     formState: { errors },
   } = useForm<QuoteFormInput, unknown, QuoteFormValues>({
     resolver: zodResolver(quoteFormSchema),
     defaultValues: emptyQuote,
     mode: "onTouched",
   });
+  const moveDate = useWatch({ control, name: "date" });
 
   useEffect(() => {
     const stepMeta = STEP_ANALYTICS[step];
@@ -245,6 +113,23 @@ export function QuoteForm({ compact, sourceCompany, sourceCompanySite, phone }: 
       ...quoteFormAnalytics,
       ...stepMeta,
     });
+  }, [step]);
+
+  function changeStep(next: number) {
+    previousHeight.current = bodyRef.current?.getBoundingClientRect().height;
+    setStep(next);
+  }
+
+  useLayoutEffect(() => {
+    const body = bodyRef.current;
+    const from = previousHeight.current;
+    if (!body || from === undefined || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const to = body.getBoundingClientRect().height;
+    const transition = body.animate(
+      [{ height: `${from}px`, overflow: "clip" }, { height: `${to}px`, overflow: "clip" }],
+      { duration: 180, easing: "ease-out" },
+    );
+    return () => transition.cancel();
   }, [step]);
 
   function markFormStarted() {
@@ -277,6 +162,8 @@ export function QuoteForm({ compact, sourceCompany, sourceCompanySite, phone }: 
   }
 
   async function submitQuote() {
+    if (submitting.current) return;
+    submitting.current = true;
     setPromoSuppressed(true);
     setLoading(true);
     setSubmitError("");
@@ -289,24 +176,20 @@ export function QuoteForm({ compact, sourceCompany, sourceCompanySite, phone }: 
           ...getValues(),
           source_company: sourceCompany,
           source_company_site: sourceCompanySite,
-          ref_no: refNo,
-          sms_consent: getValues("smsConsent"),
+          ref_no: resolvePartnerReference(sourceCompany, new URLSearchParams(window.location.search).get("ref_no")),
+          sms_consent: true,
         }),
       });
       if (!res.ok) throw new Error("Quote request failed");
       const data: QuoteResult = await res.json();
-      setResult(data);
-      trackEvent(data.leadCaptured ? "form_submit_success" : "form_submit_failed", {
-        ...safeQuoteMetadata(),
-        error_type: data.leadCaptured ? null : "lead_capture_failed",
-      });
-      trackEvent("quote_estimate_viewed", safeQuoteMetadata());
-      setStep(2);
+      if (!data.leadCaptured) throw new Error("Lead capture failed");
+      trackEvent("form_submit_success", safeQuoteMetadata());
+      router.replace(`${pathname.replace(/\/$/, "")}/thank-you`);
     } catch {
       trackEvent("form_submit_failed", safeQuoteMetadata());
       setSubmitError("Something went wrong. Please try again or give us a call.");
       setPromoSuppressed(false);
-    } finally {
+      submitting.current = false;
       setLoading(false);
     }
   }
@@ -323,21 +206,11 @@ export function QuoteForm({ compact, sourceCompany, sourceCompanySite, phone }: 
       ...quoteFormAnalytics,
       ...STEP_ANALYTICS[step],
     });
-    if (step === 1) {
+    if (step === 2) {
       await submitQuote();
     } else {
-      setStep((s) => s + 1);
+      changeStep(step + 1);
     }
-  }
-
-  function handleReset() {
-    reset(emptyQuote);
-    setPickupZip("");
-    setDestZip("");
-    setResult(null);
-    setSubmitError("");
-    setPromoSuppressed(false);
-    setStep(0);
   }
 
   return (
@@ -349,214 +222,146 @@ export function QuoteForm({ compact, sourceCompany, sourceCompanySite, phone }: 
       noValidate
     >
       <div className="qf__head">
-        <h3>Request Moving Quote</h3>
+        <h2>INSTANT QUOTE</h2>
+        <p>{heading}</p>
       </div>
 
       <StepIndicator step={step} />
 
-      <div className="qf__body">
+      <div ref={bodyRef} className="qf__body">
         {step === 0 && (
           <div className="qf__pane">
-            <ZipCompletionField
-              id="pickup-zip"
-              label="Pickup Zip"
-              fieldName="pickup"
-              placeholder="Enter pickup ZIP"
-              displayValue={pickupZip}
-              onDisplayChange={setPickupZip}
-              register={register}
-              setValue={setValue}
-              error={errors.pickup}
-            />
-            <ZipCompletionField
-              id="dest-zip"
-              label="Destination Zip"
-              fieldName="dest"
-              placeholder="Enter destination ZIP"
-              displayValue={destZip}
-              onDisplayChange={setDestZip}
-              register={register}
-              setValue={setValue}
-              error={errors.dest}
-            />
+            {(["pickup", "dest"] as const).map((fieldName) => (
+              <Controller
+                key={fieldName}
+                name={fieldName}
+                control={control}
+                render={({ field, fieldState }) => (
+                  <ZipCompletionField
+                    id={`${fieldName}-zip`}
+                    label={fieldName === "pickup" ? "Pickup ZIP code" : "Destination ZIP code"}
+                    fieldName={fieldName}
+                    value={field.value}
+                    onChange={field.onChange}
+                    onBlur={field.onBlur}
+                    inputRef={field.ref}
+                    error={fieldState.error?.message}
+                  />
+                )}
+              />
+            ))}
           </div>
         )}
 
         {step === 1 && (
           <div className="qf__pane">
-            <div className="qf__row">
-              <Field id="date" label="Move Date" error={errors.date?.message}>
-                <MoveDatePicker
-                  id="date"
-                  variant="clients"
-                  value={watch("date")}
-                  hasError={!!errors.date}
-                  placeholder="Select move date"
-                  onOpen={() =>
-                    trackEvent("calendar_or_date_picker_opened", {
+            <Field id="date" label="Move Date" error={errors.date?.message}>
+              <MoveDatePicker
+                id="date"
+                variant="clients"
+                value={moveDate}
+                hasError={!!errors.date}
+                placeholder="Select move date"
+                onOpen={() =>
+                  trackEvent("calendar_or_date_picker_opened", {
+                    ...quoteFormAnalytics,
+                    ...STEP_ANALYTICS[1],
+                  })
+                }
+                onChange={(nextDate) =>
+                  setValue("date", nextDate, {
+                    shouldDirty: true,
+                    shouldTouch: true,
+                    shouldValidate: true,
+                  })
+                }
+                onBlur={() => void trigger("date")}
+              />
+            </Field>
+            <Field id="size" label="Move Size" error={errors.size?.message}>
+              <Select
+                id="size"
+                {...register("size", {
+                  onChange: (event) =>
+                    trackEvent("lead_quality_signal_selected", {
                       ...quoteFormAnalytics,
                       ...STEP_ANALYTICS[1],
-                    })
-                  }
-                  onChange={(nextDate) =>
-                    setValue("date", nextDate, {
-                      shouldDirty: true,
-                      shouldTouch: true,
-                      shouldValidate: true,
-                    })
-                  }
-                  onBlur={() => void trigger("date")}
-                />
-              </Field>
-              <Field id="size" label="Move Size" error={errors.size?.message}>
-                <Select
-                  id="size"
-                  {...register("size", {
-                    onChange: (event) =>
-                      trackEvent("lead_quality_signal_selected", {
-                        ...quoteFormAnalytics,
-                        ...STEP_ANALYTICS[1],
-                        move_size: event.target.value,
-                      }),
-                  })}
-                >
-                  <option value="" disabled>
-                    Select…
+                      move_size: event.target.value,
+                    }),
+                })}
+              >
+                <option value="" disabled>
+                  Select…
+                </option>
+                {MOVE_SIZES.map((s) => (
+                  <option key={s} value={s}>
+                    {s}
                   </option>
-                  {MOVE_SIZES.map((s) => (
-                    <option key={s} value={s}>
-                      {s}
-                    </option>
-                  ))}
-                </Select>
-              </Field>
-            </div>
+                ))}
+              </Select>
+            </Field>
+          </div>
+        )}
+
+        {step === 2 && (
+          <div className="qf__pane">
             <Field id="name" label="Full name" error={errors.name?.message}>
-              <Input id="name" placeholder="Jane Doe" {...register("name")} />
+              <Input id="name" autoComplete="name" placeholder="Jane Doe" {...register("name")} />
             </Field>
             <Field id="phone" label="Phone number" error={errors.phone?.message}>
               <Input
                 id="phone"
                 type="tel"
                 inputMode="tel"
+                autoComplete="tel"
                 placeholder="(555) 123-4567"
                 {...register("phone")}
               />
             </Field>
             <Field id="email" label="Email address" error={errors.email?.message}>
-              <Input id="email" type="email" placeholder="jane@email.com" {...register("email")} />
+              <Input id="email" type="email" autoComplete="email" placeholder="jane@email.com" {...register("email")} />
             </Field>
-            <label className="qf__sms-consent" htmlFor="sms-consent">
-              <input id="sms-consent" type="checkbox" {...register("smsConsent")} />
-              <span className="qf__sms-consent-label">
-                I agree to receive SMS messages from {site.name} about my moving quote request,
-                scheduling updates, appointment reminders, and customer support. Up to 4 messages
-                per month. Message and data rates may apply. Reply STOP to opt out. Reply HELP for
-                help.{" "}
-                <a
-                  href="/sms-privacy"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackEvent("sms_privacy_clicked", { link_location: "quote_form" })}
-                >
-                  SMS Privacy Policy
-                </a>
-                .{" "}
-                <a
-                  href="/sms-terms"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackEvent("sms_terms_clicked", { link_location: "quote_form" })}
-                >
-                  SMS Terms
-                </a>
-                . Consent is not required to submit a quote request.
-              </span>
-            </label>
-          </div>
-        )}
-
-        {step === 2 && result && (
-          <div className="qf__pane qf__result">
-            <div className="qf__result-badge">
-              <Icon name="check" width={20} height={20} />
-            </div>
-            <p className="qf__result-cap">Thank you for submitting your request</p>
-            <div className="qf__result-meta">
-              <span>
-                <Icon name="pin" width={15} height={15} /> {getValues("pickup")} →{" "}
-                {getValues("dest")}
-              </span>
-              <span>
-                <Icon name="truck" width={15} height={15} /> ~{result.miles} mi · {getValues("size")}
-              </span>
-            </div>
-            <div className="qf__result-note">
-              <p>A Moving coordinator will reach out to you shortly</p>
-              <p className="qf__result-call">
-                To speak to a Coordinator Immediately Call{" "}
-                <a
-                  href={telHref(phoneNumber)}
-                  className="qf__result-phone"
-                  onClick={() => trackEvent("phone_clicked", { link_location: "quote_result" })}
-                >
-                  {phoneNumber}
-                </a>
-              </p>
-            </div>
-            <button type="button" className="qf__reset" onClick={handleReset}>
-              ↺ Start a new quote
-            </button>
+            <p id="quote-disclosure" className="qf__legal">
+              By submitting, you agree to our{" "}
+              <a href="/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a> and allow
+              Vantage Movers to contact you with moving updates, offers, and related information.
+            </p>
+            {submitError && <p className="qf__err" role="alert">{submitError}</p>}
           </div>
         )}
       </div>
-
-      {step < 2 && (
-        <>
-          {submitError && (
-            <p className="qf__err" style={{ textAlign: "center", marginBottom: 8 }}>
-              {submitError}
-            </p>
-          )}
-          <div className="qf__foot">
-            {step > 0 && (
-              <button
-                type="button"
-                className="qf__back"
-                onClick={() => setStep((s) => s - 1)}
-                disabled={loading}
-              >
-                Previous
-              </button>
-            )}
-            <Button type="submit" block disabled={loading} arrow={!loading}>
-              {loading ? "Calculating…" : step === 1 ? "GET QUOTE" : "Next"}
-            </Button>
-          </div>
-        </>
-      )}
-
-      <p className="qf__help">
-        Need help?{" "}
-        <a
-          href={telHref(phoneNumber)}
-          onClick={() => trackEvent("phone_clicked", { link_location: "quote_form_help" })}
+      <div className="qf__foot">
+        {step > 0 && (
+          <button
+            type="button"
+            className="qf__back"
+            aria-label="Previous step"
+            onClick={() => changeStep(step - 1)}
+            disabled={loading}
+          >
+            <ChevronLeft size={20} aria-hidden="true" />
+          </button>
+        )}
+        <Button
+          type="submit"
+          variant="gold"
+          block
+          disabled={loading}
+          arrow={!loading}
+          aria-describedby={step === 2 ? "quote-disclosure" : undefined}
         >
-          Call Now
-        </a>
-      </p>
+          {loading ? "Submitting…" : step === 2 ? "Get Free Quote" : "Continue"}
+        </Button>
+      </div>
+
+      <p className="qf__help">Or speak to a moving expert directly:</p>
       <a
         href={telHref(phoneNumber)}
         className="qf__phone"
         onClick={() => trackEvent("phone_clicked", { link_location: "quote_form" })}
       >
-        <Icon name="phone" width={16} height={16} fill="currentColor" stroke="none" /> {phoneNumber}
+        <Icon name="phone" /> {phoneNumber}
       </a>
-
-      <p className="qf__legal">
-        By submitting this form, you acknowledge that Vantage Movers may contact you with updates,
-        offers, and information relevant to your moving process.
-      </p>
     </form>
   );
 }

@@ -9,7 +9,7 @@ export const smsTerms: LegalDoc = {
   slug: "sms-terms",
   title: "SMS Terms & Conditions",
   description: `${site.name} SMS Terms & Conditions for the Vantage Home Movers SMS Program.`,
-  lastUpdated: "June 2026",
+  lastUpdated: "December 4, 2026",
   heroNote: "Terms for SMS messages related to moving quote requests and support.",
   lead: `These SMS Terms & Conditions apply to the ${site.name} SMS Program. By opting in to receive SMS messages, you agree to the terms below.`,
   sections: [
@@ -26,7 +26,7 @@ export const smsTerms: LegalDoc = {
       blocks: [
         {
           type: "p",
-          html: `${site.name} sends SMS messages to customers who opt in on our website quote form. Messages relate to moving quote requests, appointment scheduling, appointment reminders, service updates, and customer support.`,
+          html: `${site.name} sends SMS messages to customers who consent by submitting our website quote form. Messages relate to moving quote requests, appointment scheduling, appointment reminders, service updates, and customer support.`,
         },
       ],
     },
@@ -76,7 +76,7 @@ export const smsTerms: LegalDoc = {
       blocks: [
         {
           type: "p",
-          html: "SMS consent is optional and is not required to submit a quote request on our website.",
+          html: "By submitting our website quote form, you consent to receive text messages from Vantage Movers about your moving request.",
         },
       ],
     },

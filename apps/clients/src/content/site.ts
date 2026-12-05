@@ -1,5 +1,7 @@
 import type { SiteConfig } from "@/types";
 
+const street = "1880 N Congress Ave";
+
 /**
  * Central site configuration. This is the single place to update brand
  * details, the public phone number, license numbers, and the footer
@@ -11,10 +13,12 @@ export const site: SiteConfig = {
   email: "support@vantagehomemovers.com",
   hours: "Mon–Sun · 8am–11pm",
   address: {
-    line1: "1880 N Congress Ave Ste 401A",
+    street,
+    line1: `${street} Ste 401A`,
     line2: "Boynton Beach, FL 33426",
   },
   license: {
+    label: "Licensed Moving Broker",
     dot: "DOT: 4078939",
     mc: "MC: 1551322",
   },

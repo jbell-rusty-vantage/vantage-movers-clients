@@ -2,9 +2,9 @@ import type { Service } from "@/types";
 import { SITE_IMAGES } from "@/content/images";
 
 export const servicesIntro = {
-  eyebrow: "",
-  title: "",
-  body: "",
+  eyebrow: "OUR MOVING SERVICES",
+  title: "Whatever the Move, We've Got You Covered.",
+  body: "Flexible relocation solutions for every stage of life.",
 };
 
 export const services: Service[] = [

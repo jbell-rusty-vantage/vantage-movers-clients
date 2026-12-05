@@ -9,9 +9,9 @@ export const smsPrivacyPolicy: LegalDoc = {
   slug: "sms-privacy",
   title: "SMS Privacy Policy",
   description: `${site.name} SMS Privacy Policy — how we collect, use, and protect information for our SMS program.`,
-  lastUpdated: "June 2026",
+  lastUpdated: "December 4, 2026",
   heroNote: "This policy applies specifically to SMS messages from our moving quote program.",
-  lead: `${site.name} sends SMS messages only to customers who opt in on our website quote form. This SMS Privacy Policy explains how we use mobile numbers and SMS consent information for quote requests, scheduling updates, appointment reminders, service updates, and customer support.`,
+  lead: `${site.name} sends SMS messages only to customers who consent by submitting our website quote form. This SMS Privacy Policy explains how we use mobile numbers and SMS consent information for quote requests, scheduling updates, appointment reminders, service updates, and customer support.`,
   sections: [
     {
       id: "overview",
@@ -68,7 +68,7 @@ export const smsPrivacyPolicy: LegalDoc = {
         },
         {
           type: "p",
-          html: `You can reply <strong>STOP</strong> to unsubscribe from SMS messages at any time. You can reply <strong>HELP</strong> for assistance or contact us at <a href="${tel}">${site.phone}</a> or <a href="${mailto}">${email}</a>. SMS consent is optional and is not required to submit a quote request.`,
+          html: `You can reply <strong>STOP</strong> to unsubscribe from SMS messages at any time. You can reply <strong>HELP</strong> for assistance or contact us at <a href="${tel}">${site.phone}</a> or <a href="${mailto}">${email}</a>.`,
         },
       ],
     },

@@ -15,7 +15,7 @@ export interface TrustLogo {
 }
 
 export const trustStrip: { label: string; logos: TrustLogo[] } = {
-  label: "As trusted & reviewed on",
+  label: "As featured and trusted on",
   logos: [
     { src: "/partnerlogos/tbm_leads.svg", alt: "TBM", width: 190, height: 50 },
     { src: "/partnerlogos/tbm_prime_leads.svg", alt: "TBM Prime", width: 134, height: 40 },
@@ -31,14 +31,6 @@ export const trustStrip: { label: string; logos: TrustLogo[] } = {
   ],
 };
 
-/** 6. Promo banner — pricing CTA. */
-export const promoBanner: BannerContent = {
-  scene: "promo",
-  eyebrow: "",
-  title: ["Long Distance Moves", "Starting at $1,499"],
-  body: "Find out how much we can help you save",
-};
-
 /** 8. Expertise banner (tall) — planning section. */
 export const expertiseBanner: BannerContent = {
   scene: "expertise",
@@ -49,13 +41,66 @@ export const expertiseBanner: BannerContent = {
   image: SITE_IMAGES.expertiseBanner,
 };
 
-/** 12. Final CTA banner. */
-export const finalCta: BannerContent = {
-  scene: "finalcta",
-  eyebrow: "",
-  title: ["Request a Free Moving Quote."],
-  body: "Tell us your pickup zip code to get your FREE estimate",
-  overlay: 0.7,
+export const whatSetsUsApart = {
+  eyebrow: "What sets us apart",
+  title: "Raising the Standard in Moving",
+  body: "At Vantage Movers, we combine personalized service, competitive pricing, and dedicated support to deliver a better moving experience.",
+  button: "GET MY FREE QUOTE",
+};
+
+export const movingSavings = {
+  eyebrow: "Exclusive moving savings",
+  title: "More Reasons to Move With Vantage.",
+  offers: [
+    {
+      icon: "medal",
+      title: "Military Discounts",
+      body: "Special savings for eligible active-duty service members and veterans.",
+    },
+    {
+      icon: "heart",
+      title: "Senior Discounts",
+      body: "Additional savings for eligible senior citizens planning their next move.",
+    },
+    {
+      icon: "calendar",
+      title: "Seasonal Offers",
+      body: "Ask about current promotions and flexible moving date savings.",
+    },
+  ],
+  button: "Check My Available Discounts",
+  note: "Subject to eligibility and availability.",
+} as const;
+
+export const movingSteps = {
+  eyebrow: "A simpler way to move",
+  title: "Three Steps. One Simple Move.",
+  intro: "From your first quote to your new home, we help simplify every step of your relocation.",
+  steps: [
+    {
+      icon: "clipboard",
+      title: "Request Your Quote",
+      body: "Tell us about your move and receive a personalized estimate.",
+    },
+    {
+      icon: "calendar",
+      title: "Plan Your Move",
+      body: "Customize your services and schedule with a relocation specialist.",
+    },
+    {
+      icon: "truck",
+      title: "Make Your Move",
+      body: "We coordinate your relocation with a licensed and insured carrier.",
+    },
+  ],
+  button: "GET MY FREE QUOTE",
+} as const;
+
+export const finalCta = {
+  intro: "Ready to Make Your Move?",
+  title: "Get a Free Personalized Moving Estimate Today",
+  prompt: "Speak to a Moving Coordinator",
+  button: "GET MY FREE ESTIMATE",
 };
 
 /** 11. Support two-column section (reversed). */

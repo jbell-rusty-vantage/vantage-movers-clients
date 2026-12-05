@@ -1,5 +1,6 @@
 import { CmsText } from "@/components/cms/Content";
 import type { MovingCarrier } from "@vantage/api-client";
+import { fmcsaSnapshotUrl } from "@/lib/content";
 import { heroBodyFont, heroHeadingFont } from "@/lib/fonts";
 
 type MovingCarriersTableProps = {
@@ -36,9 +37,13 @@ export function MovingCarriersTable({ carriers }: MovingCarriersTableProps) {
               <tbody className="divide-y divide-[#E8EFF8] text-[#334155]">
                 <CmsText scope="components/interactive/MovingCarriersTable.tsx">{carriers.map((carrier) => (
                   <tr key={`${carrier.dot_number}-${carrier.mc_number}`} className="hover:bg-[#F8FBFF]">
-                    <td className="px-4 py-3 font-bold text-brand-blue"><CmsText scope="components/interactive/MovingCarriersTable.tsx">{carrier.name}</CmsText></td>
-                    <td className="px-4 py-3 font-semibold"><CmsText scope="components/interactive/MovingCarriersTable.tsx">{carrier.dot_number}</CmsText></td>
-                    <td className="px-4 py-3 font-semibold"><CmsText scope="components/interactive/MovingCarriersTable.tsx">{carrier.mc_number}</CmsText></td>
+                    <td className="px-4 py-3 font-bold text-brand-blue">{carrier.name}</td>
+                    <td className="px-4 py-3 font-semibold">
+                      <a href={fmcsaSnapshotUrl(carrier.dot_number)} aria-label={`FMCSA record for ${carrier.name}, USDOT ${carrier.dot_number}`} className="text-brand-blue underline">
+                        {carrier.dot_number}
+                      </a>
+                    </td>
+                    <td className="px-4 py-3 font-semibold">{carrier.mc_number}</td>
                   </tr>
                 ))}</CmsText>
               </tbody>

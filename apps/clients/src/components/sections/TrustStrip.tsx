@@ -1,12 +1,12 @@
 import Image from "next/image";
 import { trustStrip } from "@/content/sections";
 
-function LogoRow({ keyPrefix }: { keyPrefix: string }) {
+export function TrustLogos() {
   return (
     <>
       {trustStrip.logos.map((l) => (
         <span
-          key={`${keyPrefix}-${l.src}`}
+          key={l.src}
           className={`trustlogo${l.imgClass ? ` trustlogo--${l.imgClass}` : ""}`}
         >
           <Image
@@ -30,9 +30,9 @@ export function TrustStrip() {
         <div className="truststrip__viewport">
           {/* Track rendered 3x for a seamless loop. */}
           <div className="truststrip__track">
-            <LogoRow keyPrefix="a" />
-            <LogoRow keyPrefix="b" />
-            <LogoRow keyPrefix="c" />
+            <TrustLogos />
+            <TrustLogos />
+            <TrustLogos />
           </div>
         </div>
       </div>

@@ -10,7 +10,7 @@ import { business, carrierContactsPage } from "@/lib/content";
 import { heroBodyFont, heroHeadingFont } from "@/lib/fonts";
 
 export const metadata: Metadata = {
-  title: `${carrierContactsPage.title} | ${business.name}`,
+  title: carrierContactsPage.title,
   description: carrierContactsPage.description,
   alternates: {
     canonical: "/carrier-contacts",
@@ -94,6 +94,9 @@ export default function CarrierContactsPage() {
                 </div>
                 <p className="mb-4 text-[15px] leading-[1.7] text-ink-soft"><CmsText scope="app/(en)/carrier-contacts/page.tsx">{"Please do not submit passwords or sensitive credentials through the carrier request form."}</CmsText></p>
                 <p className="text-[13px] leading-[1.7] text-[#64748B]">
+                  Planning a move? <Link href="/consumer-information" className="text-brand-blue underline">View the carrier list and consumer information.</Link>
+                </p>
+                <p className="mt-3 text-[13px] leading-[1.7] text-[#64748B]">
                   <CmsText scope="app/(en)/carrier-contacts/page.tsx">{business.brokerLine}</CmsText><CmsText scope="app/(en)/carrier-contacts/page.tsx">{" - DOT "}</CmsText><CmsText scope="app/(en)/carrier-contacts/page.tsx">{business.dot}</CmsText><CmsText scope="app/(en)/carrier-contacts/page.tsx">{" - MC "}</CmsText><CmsText scope="app/(en)/carrier-contacts/page.tsx">{business.mc}</CmsText>
                 </p>
               </aside>

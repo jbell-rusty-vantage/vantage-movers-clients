@@ -823,6 +823,9 @@ export function QuoteWizard({
         <span className="inline-flex items-center gap-1.5"><LockKeyhole size={14} aria-hidden /><CmsText scope="components/interactive/QuoteWizard.tsx|lib/quote-copy.ts|schemas/quote-form.schema.ts">{locale === "es" ? "Sus datos están seguros" : "Your Data is Secure"}</CmsText></span>
         <Link scope="components/interactive/QuoteWizard.tsx" href="/privacy" className="inline-flex items-center gap-1.5 text-brand-blue no-underline hover:underline"><ShieldCheck size={15} aria-hidden /><CmsText scope="components/interactive/QuoteWizard.tsx|lib/quote-copy.ts|schemas/quote-form.schema.ts">{locale === "es" ? "Su privacidad es nuestra prioridad" : "Privacy is our Priority"}</CmsText></Link>
       </div>
+      <p className="mt-3 text-center text-sm">
+        <Link href="/how-moving-estimates-work" onClick={saveDraft} className="text-brand-blue underline">{locale === "es" ? "Cómo funcionan los presupuestos de mudanza (en inglés)" : "How moving estimates work"}</Link>
+      </p>
     </form>
   );
 }

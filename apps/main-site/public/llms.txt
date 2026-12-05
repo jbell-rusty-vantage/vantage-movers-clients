@@ -1,25 +1,23 @@
-# Vantage Movers
+# Vantage Movers LLC
 
-Vantage Movers is a licensed interstate household goods moving broker serving customers planning long-distance relocations in the United States.
+> Vantage Movers LLC is an interstate household-goods broker in Boynton Beach, Florida (USDOT 4078939, MC 1551322). Vantage arranges transportation through independent motor carriers. The assigned carrier picks up, transports and delivers the shipment.
 
-Important public pages:
+## For customers
 
-- Home: https://vantagehomemovers.com/
-- Carrier Contacts: https://vantagehomemovers.com/carrier-contacts
-- Privacy Policy: https://vantagehomemovers.com/privacy
-- Terms & Conditions: https://vantagehomemovers.com/terms
-- Cancellation Policy: https://vantagehomemovers.com/cancellation
-- SMS Privacy Policy: https://vantagehomemovers.com/sms-privacy
-- SMS Terms: https://vantagehomemovers.com/sms-terms
-- Accessibility: https://vantagehomemovers.com/accessibility
+- [Consumer information and carrier list](https://www.vantagehomemovers.com/consumer-information): How to identify the carrier and check its federal registration.
+- [How moving estimates work](https://www.vantagehomemovers.com/how-moving-estimates-work): The written estimate, the carrier’s tariff, broker fees and carrier charges.
+- [FMCSA registration](https://safer.fmcsa.dot.gov/query.asp?searchtype=ANY&query_type=queryCarrierSnapshot&query_param=USDOT&query_string=4078939): Federal record of Vantage’s broker authority.
+- [Website terms](https://www.vantagehomemovers.com/terms): Quote requests and broker services.
+- [Cancellation policy](https://www.vantagehomemovers.com/cancellation): Broker fee, carrier payments and cancellation requests.
+- [Main site](https://www.vantagehomemovers.com/): Contact Vantage at (888) 477-9232 or support@vantagehomemovers.com.
 
-Compliance note:
+## For motor carriers
 
-Vantage Movers is a licensed interstate household goods moving broker. Vantage is not a motor carrier and does not transport household goods directly. Vantage coordinates and arranges transportation of household goods through FMCSA-authorized motor carriers.
+- [Apply to join the carrier network](https://www.vantagehomemovers.com/carrier-contacts): Contact Vantage dispatch about working with the broker.
 
-Business identifiers:
+## Optional
 
-- DOT: 4078939
-- MC: 1551322
-- Phone: (888) 477-9232
-- Email: support@vantagehomemovers.com
+- [Privacy policy](https://www.vantagehomemovers.com/privacy)
+- [SMS privacy](https://www.vantagehomemovers.com/sms-privacy)
+- [SMS terms](https://www.vantagehomemovers.com/sms-terms)
+- [Accessibility](https://www.vantagehomemovers.com/accessibility)

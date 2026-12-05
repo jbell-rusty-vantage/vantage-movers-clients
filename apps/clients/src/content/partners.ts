@@ -47,6 +47,7 @@ export const MAIN_SITE: PartnerConfig = {
   name: "Vantage Home Movers",
   sourceCompany: "main_site",
   sourceCompanySite: "vantagequotes.com",
+  phone: "(888) 397-1005",
 };
 
 export const PARTNERS: Record<string, PartnerConfig> = {
@@ -74,7 +75,8 @@ export const PARTNERS: Record<string, PartnerConfig> = {
     slug: "top10",
     name: "Top 10",
     sourceCompany: "top10_leads",
-    sourceCompanySite: "vantagequotes.com/top10",
+    sourceCompanySite: "vantagemoves.com/top10",
+    phone: "(888) 397-1005",
     logo: "/partnerlogos/top10.svg",
     logoWidth: 130,
     logoHeight: 36,
@@ -96,6 +98,11 @@ export const PARTNERS: Record<string, PartnerConfig> = {
 
 /** All partner slugs that have a dedicated landing route. */
 export const PARTNER_SLUGS = Object.keys(PARTNERS);
+
+export function isLandingPath(pathname: string) {
+  const slug = pathname.replace(/^\/+|\/+$/g, "");
+  return slug === "" || PARTNER_SLUGS.includes(slug);
+}
 
 /**
  * Resolve a partner config from a pathname (e.g. "/tbm/") or a bare slug

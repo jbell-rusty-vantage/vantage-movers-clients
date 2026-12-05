@@ -3,7 +3,7 @@
 import { track } from "@vercel/analytics";
 
 const FORM_NAME = "moving_quote";
-const FORM_VERSION = "2026-06";
+const FORM_VERSION = "2026-12";
 const BOUNCE_SESSION_KEY = "vantage_bounce_session";
 const BOUNCE_STARTED_AT_KEY = "vantage_bounce_started_at";
 const BOUNCE_LANDING_PATH_KEY = "vantage_bounce_landing_path";
@@ -19,11 +19,20 @@ export const quoteFormAnalytics = {
   form_version: FORM_VERSION,
 } as const;
 
-function getSessionStorage() {
+function readSessionItem(key: string) {
   try {
-    return window.sessionStorage;
+    return window.sessionStorage.getItem(key);
   } catch {
     return null;
+  }
+}
+
+function writeSessionItem(key: string, value: string) {
+  try {
+    window.sessionStorage.setItem(key, value);
+    return true;
+  } catch {
+    return false;
   }
 }
 
@@ -37,27 +46,19 @@ function createSessionId() {
 function getOrCreateBounceSession() {
   if (typeof window === "undefined") return null;
 
-  const storage = getSessionStorage();
-  const existingSessionId = storage?.getItem(BOUNCE_SESSION_KEY);
+  const existingSessionId = readSessionItem(BOUNCE_SESSION_KEY);
   if (existingSessionId) return existingSessionId;
 
   const sessionId = createSessionId();
-  storage?.setItem(BOUNCE_SESSION_KEY, sessionId);
-  return sessionId;
-}
-
-function markBounceConverted() {
-  if (typeof window === "undefined") return;
-  getSessionStorage()?.setItem(BOUNCE_CONVERTED_KEY, "true");
+  return writeSessionItem(BOUNCE_SESSION_KEY, sessionId) ? sessionId : null;
 }
 
 function bounceBaseProperties(): AnalyticsProperties {
-  const storage = getSessionStorage();
-  const startedAt = Number(storage?.getItem(BOUNCE_STARTED_AT_KEY) || Date.now());
+  const startedAt = Number(readSessionItem(BOUNCE_STARTED_AT_KEY) || Date.now());
 
   return {
     session_id: getOrCreateBounceSession() || "unknown",
-    landing_path: storage?.getItem(BOUNCE_LANDING_PATH_KEY) || window.location.pathname,
+    landing_path: readSessionItem(BOUNCE_LANDING_PATH_KEY) || window.location.pathname,
     current_path: window.location.pathname,
     seconds_on_site: Math.max(0, Math.round((Date.now() - startedAt) / 1000)),
   };
@@ -65,32 +66,31 @@ function bounceBaseProperties(): AnalyticsProperties {
 
 export function trackEvent(eventName: string, properties: AnalyticsProperties = {}) {
   if (typeof window === "undefined") return;
-  if (CONVERSION_EVENTS.has(eventName)) markBounceConverted();
+  if (CONVERSION_EVENTS.has(eventName)) writeSessionItem(BOUNCE_CONVERTED_KEY, "true");
   track(eventName, properties);
 }
 
 export function initializeBounceTracking() {
   if (typeof window === "undefined") return () => {};
 
-  const storage = getSessionStorage();
   const sessionId = getOrCreateBounceSession();
+  if (!sessionId) return () => {};
 
-  if (storage && !storage.getItem(BOUNCE_STARTED_AT_KEY)) {
-    storage.setItem(BOUNCE_STARTED_AT_KEY, String(Date.now()));
-    storage.setItem(BOUNCE_LANDING_PATH_KEY, window.location.pathname);
+  if (!readSessionItem(BOUNCE_STARTED_AT_KEY)) {
+    writeSessionItem(BOUNCE_STARTED_AT_KEY, String(Date.now()));
+    writeSessionItem(BOUNCE_LANDING_PATH_KEY, window.location.pathname);
     trackEvent("site_visit", {
       ...bounceBaseProperties(),
-      session_id: sessionId || "unknown",
+      session_id: sessionId,
       seconds_on_site: 0,
     });
   }
 
   function reportBounce(reason: string) {
-    if (!storage) return;
-    if (storage.getItem(BOUNCE_CONVERTED_KEY) === "true") return;
-    if (storage.getItem(BOUNCE_REPORTED_KEY) === "true") return;
+    if (readSessionItem(BOUNCE_CONVERTED_KEY) === "true") return;
+    if (readSessionItem(BOUNCE_REPORTED_KEY) === "true") return;
 
-    storage.setItem(BOUNCE_REPORTED_KEY, "true");
+    if (!writeSessionItem(BOUNCE_REPORTED_KEY, "true")) return;
     trackEvent("site_bounce", {
       ...bounceBaseProperties(),
       exit_reason: reason,

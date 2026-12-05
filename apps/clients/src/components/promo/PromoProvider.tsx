@@ -7,14 +7,14 @@ import {
   useEffect,
   useMemo,
   useRef,
-  useState,
   type ReactNode,
 } from "react";
 import { usePathname } from "next/navigation";
 import { promo } from "@/content/promo";
-import { resolvePartner } from "@/content/partners";
+import { isLandingPath, resolvePartner } from "@/content/partners";
 import { usePromoTrigger } from "@/hooks/usePromoTrigger";
 import { PromoModal } from "./PromoModal";
+import { OfferDialog } from "./OfferDialog";
 
 interface PromoContextValue {
   openPromo: () => void;
@@ -32,28 +32,26 @@ export function usePromo() {
 
 export function PromoProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const phoneNumber = resolvePartner(pathname).phone;
+  const partner = resolvePartner(pathname);
+  const phoneNumber = partner.phone;
+  const isLanding = isLandingPath(pathname);
+  const promoEnabled = promo.enabled && !pathname.endsWith("/thank-you");
+  const idleSeconds = isLanding && partner.slug === "top10" ? 10 : promo.inactivitySec;
   const previousPathname = useRef(pathname);
   const promoSuppressedRef = useRef(false);
-  const [promoSuppressed, setPromoSuppressed] = useState(false);
   const shouldSuppressPromo = useCallback(() => promoSuppressedRef.current, []);
   const updatePromoSuppressed = useCallback((suppressed: boolean) => {
     promoSuppressedRef.current = suppressed;
-    setPromoSuppressed(suppressed);
   }, []);
   const [open, openNow, close] = usePromoTrigger({
-    inactivitySec: promo.enabled ? promo.inactivitySec : 0,
-    exitIntent: promo.enabled && promo.exitIntent,
+    inactivitySec: promoEnabled ? idleSeconds : 0,
+    exitIntent: promoEnabled && promo.exitIntent,
     shouldSuppress: shouldSuppressPromo,
   });
   const contextValue = useMemo(
     () => ({ openPromo: openNow, setPromoSuppressed: updatePromoSuppressed }),
     [openNow, updatePromoSuppressed],
   );
-
-  useEffect(() => {
-    if (promoSuppressed && open) close();
-  }, [close, open, promoSuppressed]);
 
   useEffect(() => {
     if (previousPathname.current !== pathname) {
@@ -65,7 +63,10 @@ export function PromoProvider({ children }: { children: ReactNode }) {
   return (
     <PromoContext.Provider value={contextValue}>
       {children}
-      {promo.enabled && (
+      {promoEnabled && isLanding && open && (
+        <OfferDialog phone={phoneNumber} onClose={close} />
+      )}
+      {promoEnabled && !isLanding && (
         <PromoModal
           open={open}
           onClose={close}

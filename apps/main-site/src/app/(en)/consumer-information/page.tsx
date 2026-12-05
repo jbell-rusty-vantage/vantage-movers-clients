@@ -1,3 +1,4 @@
+import { directoryPathFor } from "@/lib/publication";
 import { FederalMovingResources } from "@/components/editorial/FederalMovingResources";
 import { CmsText } from "@/components/cms/Content";
 import type { Metadata } from "next";
@@ -9,11 +10,12 @@ import { Header } from "@/components/layout/Header";
 import { MovingCarriersSection } from "@/components/layout/MovingCarriersSection";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { Container } from "@/components/ui/Container";
+import { business, fmcsaSnapshotUrl } from "@/lib/content";
 import { heroBodyFont, heroHeadingFont } from "@/lib/fonts";
 
 export const metadata: Metadata = {
   title: "Consumer Information",
-  description: "Find FMCSA moving guidance, federal registration lookup, reference PDFs and the Vantage carrier network directory.",
+  description: "Learn how Vantage Movers LLC arranges interstate moves, find the carriers in its network and verify their federal registration.",
   alternates: {
     canonical: "/consumer-information",
   },
@@ -42,8 +44,19 @@ export default async function ConsumerInformationPage() {
             ><CmsText scope="app/(en)/consumer-information/page.tsx">{"Consumer Information"}</CmsText></h1>
           </Container>
         </section>
-        <Container className="py-10"><FederalMovingResources /><Link href="/resources" className="font-semibold text-brand-blue">Explore Vantage’s moving guides →</Link></Container>
+        <Container className="py-10">
+          <div className="max-w-3xl space-y-4 leading-relaxed text-ink-soft">
+            <h2 className="font-display text-2xl font-bold text-brand-blue">Who arranges your move?</h2>
+            <p>{business.legalName} is an interstate household-goods broker. We work with a network of independent carriers to arrange transportation. Your assigned carrier provides the truck and crew that pick up, transport and deliver your belongings.</p>
+            <p>Our office is at {business.address.join(", ")}. <a className="text-brand-blue underline" href={fmcsaSnapshotUrl(business.dot)}>Verify Vantage’s broker authority with FMCSA (USDOT {business.dot}, MC {business.mc}).</a></p>
+            <h2 className="pt-3 font-display text-2xl font-bold text-brand-blue">How can I verify my carrier?</h2>
+            <p>Ask your coordinator for the carrier’s legal name and USDOT number. Select its USDOT number in the list below to open its federal record. Match the name and number to your moving paperwork and check its operating authority for household goods.</p>
+            <p><Link className="text-brand-blue underline" href="/how-moving-estimates-work">How moving estimates work</Link></p>
+            {carriers.length === 0 && <p>For the current carrier list, call <a className="text-brand-blue underline" href={business.phoneHref}>{business.phoneDisplay}</a>.</p>}
+          </div>
+        </Container>
         <MovingCarriersSection carriers={carriers} />
+        <Container className="py-10"><FederalMovingResources />{directoryPathFor("en", "resource") && <Link href="/resources" className="font-semibold text-brand-blue">Explore Vantage’s moving guides →</Link>}</Container>
       </main>
       <SiteFooter />
     </>

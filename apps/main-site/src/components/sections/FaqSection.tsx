@@ -1,6 +1,7 @@
 import { CmsElement } from "@/components/cms/Content";
 import { CmsText } from "@/components/cms/Content";
 import { Phone } from "lucide-react";
+import Link from "next/link";
 import { FaqAccordion } from "@/components/interactive/FaqAccordion";
 import { Container } from "@/components/ui/Container";
 import { business } from "@/lib/content";
@@ -32,7 +33,8 @@ export function FaqSection({ locale = "en" }: { locale?: "en" | "es" }) {
           <p
             className={`mb-[26px] text-base leading-[1.6] text-[#64748B] ${heroBodyFont.className}`}
           >
-            <CmsText scope="components/sections/FaqSection.tsx">{es ? "Resuelva las preguntas importantes antes de planificar su mudanza." : "Find answers to common questions and what to expect throughout the relocation process."}</CmsText>
+            <CmsText scope="components/sections/FaqSection.tsx">{es ? "Resuelva las preguntas importantes antes de planificar su mudanza." : "Find answers to common questions and what to expect throughout the relocation process."}</CmsText>{" "}
+            <Link href="/how-moving-estimates-work" className="text-brand-blue underline">{es ? "Cómo funcionan los presupuestos de mudanza (en inglés)" : "How moving estimates work"}</Link>
           </p>
           <CmsElement element="a" scope="components/sections/FaqSection.tsx"
             href={business.phoneHref}

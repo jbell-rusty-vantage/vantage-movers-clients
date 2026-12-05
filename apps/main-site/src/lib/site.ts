@@ -1,7 +1,10 @@
 import { business } from "@/lib/content";
 
-export const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? "https://vantagehomemovers.com";
+const productionOrigin = "https://www.vantagehomemovers.com";
+const configuredOrigin = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
+export const siteUrl = !configuredOrigin || configuredOrigin === "https://vantagehomemovers.com"
+  ? productionOrigin
+  : configuredOrigin;
 
 export const siteName = business.name;
 

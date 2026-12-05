@@ -4,6 +4,7 @@
 
 export const business = {
   name: "Vantage Movers",
+  legalName: "Vantage Movers LLC",
   tagline: "MOVERS",
   phoneDisplay: "(888) 477-9232",
   phoneHref: "tel:8884779232",
@@ -17,6 +18,10 @@ export const business = {
   brokerDisclaimer:
     "Vantage Movers is a licensed interstate moving broker. Vantage is not a motor carrier and does not transport household goods. Vantage coordinates and arranges transportation of household goods through FMCSA-authorized motor carriers. Final charges are based on the carrier's tariff, shipment inventory, requested services, route, and move conditions. Carrier tariffs are available for inspection from the carrier upon reasonable request.",
 } as const;
+
+export function fmcsaSnapshotUrl(dotNumber: string) {
+  return `https://safer.fmcsa.dot.gov/query.asp?searchtype=ANY&query_type=queryCarrierSnapshot&query_param=USDOT&query_string=${encodeURIComponent(dotNumber)}`;
+}
 
 /** Header / nav chrome copy — Storybook Layout/Header Playground. */
 export const headerChrome = {
@@ -169,7 +174,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "What type of estimates are provided?",
-    a: "Read the estimate's stated type and terms before agreeing. Compare the inventory, included services and possible additional charges, and ask the coordinator and carrier to clarify anything that is unclear in writing.",
+    a: "Your written estimate identifies the estimate type and the inventory and services it covers. A binding estimate sets the price for the listed shipment and services. With a non-binding estimate, final charges depend on the actual shipment weight, services provided and the carrier’s published tariff. Requesting a quote online starts the conversation with a coordinator.",
   },
   {
     q: "What could cause my moving estimate to change?",
@@ -432,8 +437,8 @@ export const footerServiceLinks = [
 ];
 
 export const footerCompanyLinks = [
-  { label: "Join Our Carrier Network", href: "/carrier-contacts" },
-  { label: "Consumer Information", href: "/consumer-information" },
+  { label: "Consumer Information & Carrier List", href: "/consumer-information" },
+  { label: "Apply to Join Our Carrier Network", href: "/carrier-contacts" },
   { label: "About Us", href: "/#about" },
   { label: "Service Areas", href: "/#map" },
   { label: "FAQs", href: "/#faq" },

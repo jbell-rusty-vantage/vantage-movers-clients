@@ -30,8 +30,8 @@ export function Footer({ locale = "en" }: { locale?: "en" | "es" }) {
     ...(entryById("military-moving", locale) ? [{ href: `${paths.home}#military-appreciation`, label: es ? "Homenaje a militares y veteranos" : "Honoring military & veterans" }] : []),
     { href: `${paths.home}#quote`, label: es ? "Solicitar una cotización" : "Get a moving quote" },
     { href: entries.some(e => e.kind === "state") ? paths.location : "/#map", label: es ? "Explore destinos" : "Explore destinations" },
-    { href: "/consumer-information", label: es ? "Información al consumidor (inglés)" : "Consumer information" },
-    { href: "/carrier-contacts", label: es ? "Red de transportistas (inglés)" : "Join our carrier network" },
+    { href: "/consumer-information", label: es ? "Información al consumidor y lista de transportistas (inglés)" : "Consumer information and carrier list" },
+    { href: "/carrier-contacts", label: es ? "Solicitar ingreso a la red de transportistas (inglés)" : "Apply to join our carrier network" },
     { href: "/accessibility", label: es ? "Accesibilidad (inglés)" : "Accessibility" },
   ];
   const legalLabels = ["Privacidad", "Términos y condiciones", "Privacidad de SMS", "Términos de SMS", "Cancelaciones", "Derechos y responsabilidades", "Prepárese para mudarse", "No vender mi información"];

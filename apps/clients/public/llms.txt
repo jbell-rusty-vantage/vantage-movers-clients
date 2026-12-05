@@ -1,0 +1,10 @@
+# Vantage Movers LLC quote site
+
+> This site accepts moving quote requests for Vantage Movers LLC, an interstate household-goods broker (USDOT 4078939, MC 1551322). Vantage arranges the move through an independent motor carrier. The assigned carrier transports the shipment.
+
+## Official customer information
+
+- [Vantage consumer information and carrier list](https://www.vantagehomemovers.com/consumer-information): Identify the broker and verify the carriers in its network.
+- [How moving estimates work](https://www.vantagehomemovers.com/how-moving-estimates-work): Understand written estimates, the carrier’s tariff and payments.
+- [FMCSA company snapshot](https://safer.fmcsa.dot.gov/query.asp?searchtype=ANY&query_type=queryCarrierSnapshot&query_param=USDOT&query_string=4078939): Check Vantage’s federal broker registration.
+- [Vantage main site](https://www.vantagehomemovers.com/): Company information and customer contact details.

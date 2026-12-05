@@ -1,4 +1,4 @@
-import { business, faqs } from "@/lib/content";
+import { business, faqs, fmcsaSnapshotUrl } from "@/lib/content";
 import { absoluteUrl, siteName, siteUrl } from "@/lib/site";
 import { JsonLd } from "./JsonLd";
 
@@ -20,6 +20,8 @@ export function HomePageJsonLd() {
       "@type": "Organization",
       "@id": organizationId,
       name: siteName,
+      legalName: business.legalName,
+      sameAs: [fmcsaSnapshotUrl(business.dot)],
       url: siteUrl,
       description: business.brokerDisclaimer,
       telephone: business.phoneDisplay,
