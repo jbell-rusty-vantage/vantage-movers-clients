@@ -1,4 +1,5 @@
 import { Phone } from "lucide-react";
+import Link from "next/link";
 import { FaqAccordion } from "@/components/interactive/FaqAccordion";
 import { Container } from "@/components/ui/Container";
 import { business } from "@/lib/content";
@@ -23,7 +24,7 @@ export function FaqSection() {
             className={`mb-[26px] text-base leading-[1.6] text-[#64748B] ${heroBodyFont.className}`}
           >
             Find answers to common questions and what to expect throughout the relocation
-            process.
+            process. <Link href="/how-moving-estimates-work" className="text-brand-blue underline">Learn how moving estimates work.</Link>
           </p>
           <a
             href={business.phoneHref}

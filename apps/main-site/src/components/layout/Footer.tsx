@@ -24,8 +24,8 @@ const linkClassName =
   "no-underline transition-colors duration-150 hover:[color:var(--footer-link-hover)]";
 const emphasizedLinkClassName = `${linkClassName} font-extrabold`;
 
-function companyLinkClassName(label: string) {
-  return label === "Join Our Carrier Network" || label === "Consumer Information"
+function companyLinkClassName(href: string) {
+  return href === "/carrier-contacts" || href === "/consumer-information"
     ? emphasizedLinkClassName
     : linkClassName;
 }
@@ -116,8 +116,8 @@ export function Footer() {
                   <Link
                     key={link.label}
                     href={link.href}
-                    scroll={link.label === "Consumer Information" ? false : undefined}
-                    className={companyLinkClassName(link.label)}
+                    scroll={link.href === "/consumer-information" ? false : undefined}
+                    className={companyLinkClassName(link.href)}
                     style={{ color: colors.linkColor }}
                     data-analytics-location="footer_company"
                   >
@@ -127,7 +127,7 @@ export function Footer() {
                   <a
                     key={link.label}
                     href={link.href}
-                    className={companyLinkClassName(link.label)}
+                    className={companyLinkClassName(link.href)}
                     style={{ color: colors.linkColor }}
                     data-analytics-location="footer_company"
                   >

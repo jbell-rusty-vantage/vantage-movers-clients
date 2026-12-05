@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
+import Link from "next/link";
 import {
   useForm,
   useWatch,
@@ -681,6 +682,9 @@ export function QuoteWizard({
           ))}
         </div>
       )}
+      <p className="mt-3 text-center text-sm">
+        <Link href="/how-moving-estimates-work" className="text-brand-blue underline">How moving estimates work</Link>
+      </p>
     </form>
   );
 }

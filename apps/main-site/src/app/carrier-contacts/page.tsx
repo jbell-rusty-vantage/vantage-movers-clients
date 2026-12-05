@@ -8,7 +8,7 @@ import { business, carrierContactsPage } from "@/lib/content";
 import { heroBodyFont, heroHeadingFont } from "@/lib/fonts";
 
 export const metadata: Metadata = {
-  title: `${carrierContactsPage.title} | ${business.name}`,
+  title: carrierContactsPage.title,
   description: carrierContactsPage.description,
   alternates: {
     canonical: "/carrier-contacts",
@@ -109,6 +109,9 @@ export default function CarrierContactsPage() {
                   request form.
                 </p>
                 <p className="text-[13px] leading-[1.7] text-[#64748B]">
+                  Planning a move? <Link href="/consumer-information" className="text-brand-blue underline">View the carrier list and consumer information.</Link>
+                </p>
+                <p className="mt-3 text-[13px] leading-[1.7] text-[#64748B]">
                   {business.brokerLine} - DOT {business.dot} - MC {business.mc}
                 </p>
               </aside>

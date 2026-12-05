@@ -1,4 +1,4 @@
-import { business, faqs, quoteSection } from "@/lib/content";
+import { business, faqs, fmcsaSnapshotUrl, quoteSection } from "@/lib/content";
 import { absoluteUrl, siteDescription, siteName, siteUrl } from "@/lib/site";
 import { JsonLd } from "./JsonLd";
 
@@ -17,9 +17,11 @@ export function HomePageJsonLd() {
   const structuredData = [
     {
       "@context": "https://schema.org",
-      "@type": "MovingCompany",
+      "@type": "Organization",
       "@id": organizationId,
       name: siteName,
+      legalName: business.legalName,
+      sameAs: [fmcsaSnapshotUrl(business.dot)],
       url: siteUrl,
       description: siteDescription,
       telephone: business.phoneDisplay,
@@ -46,7 +48,6 @@ export function HomePageJsonLd() {
         ratingValue: quoteSection.rating.value,
         reviewCount: quoteSection.rating.reviewCount,
       },
-      priceRange: "$$",
     },
     {
       "@context": "https://schema.org",

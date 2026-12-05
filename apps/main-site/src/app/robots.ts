@@ -15,7 +15,7 @@ export default function robots(): MetadataRoute.Robots {
 
   return {
     rules: {
-      userAgent: "*",
+      userAgent: ["*", "OAI-SearchBot"],
       allow: "/",
       disallow: ["/api/", "/ready-to-move", "/your-rights"],
     },
