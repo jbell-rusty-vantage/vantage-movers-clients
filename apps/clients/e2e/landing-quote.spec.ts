@@ -7,7 +7,7 @@ test.use({
 });
 
 for (const width of [320, 390, 1280]) {
-  test(`quote navigation stays in place on each step at ${width}px`, async ({ page }) => {
+  test(`quote fields stay centered on Location and Details and fit on the final step at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/tbm#quote", { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready.then(() => undefined));
@@ -21,6 +21,16 @@ for (const width of [320, 390, 1280]) {
     })).toBe(1);
     const forward = page.locator("#quote button[type=submit]");
     const back = page.getByRole("button", { name: "Previous step" });
+    const checkFieldSpacing = async () => {
+      const gaps = await page.locator("#quote form").evaluate(form => {
+        const pane = form.querySelector(".qf__pane")!.getBoundingClientRect();
+        const progress = form.querySelector(".qf__steps")!.getBoundingClientRect();
+        const actions = form.querySelector(".qf__foot")!.getBoundingClientRect();
+        return [pane.top - progress.bottom, actions.top - pane.bottom];
+      });
+      expect(Math.min(...gaps)).toBeGreaterThan(12);
+      expect(Math.abs(gaps[0] - gaps[1])).toBeLessThan(10);
+    };
     const geometry = () => forward.evaluate(button => {
       const form = button.closest("form")!;
       const back = form.querySelector(".qf__back")?.getBoundingClientRect();
@@ -34,6 +44,7 @@ for (const width of [320, 390, 1280]) {
     });
     await expect(back).toHaveCount(0);
     const initial = await geometry();
+    await checkFieldSpacing();
     expect(initial.width).toBe(Math.round((await page.locator(".qf__foot").boundingBox())!.width));
     await page.getByLabel("Pickup ZIP code").fill("33401");
     await page.getByLabel("Destination ZIP code").fill("02108");
@@ -44,6 +55,7 @@ for (const width of [320, 390, 1280]) {
     expect(size.x).toBeCloseTo(date.x, 0);
     expect(size.y).toBeGreaterThan(date.y + date.height);
     const details = await geometry();
+    await checkFieldSpacing();
     expect(details.top).toBe(initial.top);
     expect(details.rowOffset).toBe(0);
     await page.getByRole("button", { name: "Select move date" }).click();
@@ -51,7 +63,8 @@ for (const width of [320, 390, 1280]) {
     await page.locator("#size").selectOption("Studio");
     await forward.click();
     await expect(forward).toHaveText("Get Free Quote");
-    expect(await geometry()).toEqual(details);
+    const body = page.locator("#quote .qf__body");
+    expect(await body.evaluate(el => el.scrollHeight - el.clientHeight)).toBe(0);
     if (width > 800) {
       const trust = (await page.locator(".arrival__trust").boundingBox())!;
       const quote = (await page.locator("#quote").boundingBox())!;

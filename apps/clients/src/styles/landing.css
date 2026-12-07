@@ -458,24 +458,36 @@
 .arrival__quote .qf {
   display: flex;
   flex-direction: column;
-  height: 44rem;
+  height: 38.5rem;
   overflow: auto;
   border: 1px solid #d8dfdf;
   border-radius: inherit;
   box-shadow: none;
-  padding: clamp(1.25rem, 2.5vw, 2.25rem);
+  padding: 1.125rem clamp(1rem, 1.75vw, 1.5rem);
 }
-.arrival__quote .qf__head { container-type: inline-size; }
+.arrival__quote .qf__head { margin-bottom: 1rem; }
+.arrival__quote .qf__steps { margin-bottom: 1rem; }
+.arrival__quote .qf__step { gap: .25rem; }
+.arrival__quote .qf__step-num { width: 1.75rem; height: 1.75rem; font-size: .8125rem; }
 .arrival__quote .qf > * { flex-shrink: 0; }
 .arrival__quote .qf__body {
   flex: 1 1 0;
   min-height: 0;
   overflow: auto;
-  scrollbar-gutter: stable;
   /* Leave room for the focus ring around the fields. */
   margin: -4px;
   padding: 4px;
 }
+.arrival__quote .qf__body--pair {
+  flex: 1 0 auto;
+  align-content: safe center;
+  overflow: visible;
+}
+.arrival__quote .qf__body--pair + .qf__foot { margin-bottom: 3rem; }
+.arrival__quote .qf__pane { gap: .625rem; }
+.arrival__quote .qf__body--pair .qf__pane { gap: 1.25rem; }
+.arrival__quote .qf__field { gap: .25rem; }
+.arrival__quote .qf__foot .btn { min-height: 2.75rem; padding-block: .5rem; }
 @media (forced-colors: none) {
   .arrival__quote .qf__body::-webkit-scrollbar { width: 12px; }
   .arrival__quote .qf__body::-webkit-scrollbar-track,
@@ -495,14 +507,19 @@
   }
 }
 .arrival__quote .qf__head h2 {
-  font-size: clamp(1.125rem, 6.5cqi, 1.5rem);
+  font-size: 1.25rem;
   line-height: 1.25;
 }
-.arrival__quote .qf__head p { font-size: clamp(.9375rem, 5cqi, 1.125rem); }
-.arrival__quote .qf__label { font-size: .875rem; }
-.arrival__quote :is(input, select) { font-size: 1rem; }
-.arrival__quote .qf__help { font-size: .94rem; }
-.arrival__quote .qf__phone { margin-top: .15rem; min-height: 2.75rem; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); }
+.arrival__quote .qf__head p { margin-top: .125rem; font-size: .9375rem; }
+.arrival__quote .qf__label { font-size: .8125rem; }
+.arrival__quote :is(input, select, .vdp__trigger) {
+  min-height: 2.75rem;
+  padding-block: .5rem;
+  font-size: 1rem;
+}
+.arrival__quote .qf__legal { font-size: .875rem; line-height: 1.4; }
+.arrival__quote .qf__help { margin-top: .625rem; font-size: .8125rem; }
+.arrival__quote .qf__phone { margin-top: 0; min-height: 2.75rem; font-size: 1.0625rem; }
 .arrival__offer {
   background: #103349;
   color: white;

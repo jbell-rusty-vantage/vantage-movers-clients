@@ -209,7 +209,7 @@ export function QuoteForm({ compact, heading = "Receive your free moving quote",
 
       <StepIndicator step={step} />
 
-      <div className="qf__body">
+      <div className={cn("qf__body", step < 2 && "qf__body--pair")}>
         {step === 0 && (
           <div className="qf__pane">
             {(["pickup", "dest"] as const).map((fieldName) => (
