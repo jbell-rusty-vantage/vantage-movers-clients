@@ -50,6 +50,14 @@ export const MAIN_SITE: PartnerConfig = {
   phone: "(888) 397-1005",
 };
 
+const top10Logo = {
+  logo: "/Top10-New-Logo.svg",
+  logoWidth: 300,
+  logoHeight: 54,
+  logoStyle: { width: "clamp(5rem, 16vw, 8rem)", maxWidth: "100%" },
+  alt: "Top 10 Movers",
+};
+
 export const PARTNERS: Record<string, PartnerConfig> = {
   tbm: {
     slug: "tbm",
@@ -66,10 +74,7 @@ export const PARTNERS: Record<string, PartnerConfig> = {
     name: "TBM Prime",
     sourceCompany: "tbm_prime_leads",
     sourceCompanySite: "vantagequotes.com/tbm-primes",
-    logo: "/partnerlogos/tbm_prime_leads.svg",
-    logoWidth: 134,
-    logoHeight: 40,
-    alt: "TBM Prime",
+    ...top10Logo,
   },
   top10: {
     slug: "top10",
@@ -77,11 +82,7 @@ export const PARTNERS: Record<string, PartnerConfig> = {
     sourceCompany: "top10_leads",
     sourceCompanySite: "vantagemoves.com/top10",
     phone: "(888) 397-1005",
-    logo: "/Top10-New-Logo.svg",
-    logoWidth: 300,
-    logoHeight: 54,
-    logoStyle: { width: "clamp(5rem, 16vw, 8rem)", maxWidth: "100%" },
-    alt: "Top 10 Movers",
+    ...top10Logo,
   },
   getmovers: {
     slug: "getmovers",

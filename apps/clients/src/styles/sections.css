@@ -262,6 +262,10 @@
   transition: opacity 0.2s;
 }
 
+.trustlogo__img--top10 {
+  scale: 0.85;
+}
+
 .trustlogo--getmovers {
   flex: none;
   height: 30px;
