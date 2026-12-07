@@ -19,7 +19,7 @@ export const trustStrip: { label: string; logos: TrustLogo[] } = {
   logos: [
     { src: "/partnerlogos/tbm_leads.svg", alt: "TBM", width: 190, height: 50 },
     { src: "/partnerlogos/tbm_prime_leads.svg", alt: "TBM Prime", width: 134, height: 40 },
-    { src: "/partnerlogos/top10.svg", alt: "Top 10 Moving Companies", width: 130, height: 36 },
+    { src: "/Top10-New-Logo.svg", alt: "Top 10 Movers", width: 300, height: 54 },
     { src: "/partnerlogos/convoice.svg", alt: "Consumer Voice", width: 99, height: 30 },
     {
       src: "/partnerlogos/getmovers.svg",

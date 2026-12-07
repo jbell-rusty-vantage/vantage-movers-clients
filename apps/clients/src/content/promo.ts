@@ -8,7 +8,7 @@ import { URGENCY_TEXT } from "./sections";
  */
 export const promo: PromoConfig = {
   enabled: process.env.NEXT_PUBLIC_PROMO_ENABLED !== "false",
-  amount: Number(process.env.NEXT_PUBLIC_PROMO_AMOUNT ?? 750),
+  amount: Number(process.env.NEXT_PUBLIC_PROMO_AMOUNT ?? 500),
   inactivitySec: Number(process.env.NEXT_PUBLIC_PROMO_INACTIVITY ?? 35),
   exitIntent: process.env.NEXT_PUBLIC_PROMO_EXIT_INTENT !== "false",
   urgencyText: URGENCY_TEXT,

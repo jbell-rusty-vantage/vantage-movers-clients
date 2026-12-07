@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -71,8 +71,6 @@ export interface QuoteFormProps {
 
 export function QuoteForm({ compact, heading = "Receive your free moving quote", sourceCompany, sourceCompanySite, phone }: QuoteFormProps) {
   const [step, setStep] = useState(0);
-  const bodyRef = useRef<HTMLDivElement>(null);
-  const previousHeight = useRef<number | undefined>(undefined);
   const router = useRouter();
   const pathname = usePathname();
   const [loading, setLoading] = useState(false);
@@ -113,23 +111,6 @@ export function QuoteForm({ compact, heading = "Receive your free moving quote",
       ...quoteFormAnalytics,
       ...stepMeta,
     });
-  }, [step]);
-
-  function changeStep(next: number) {
-    previousHeight.current = bodyRef.current?.getBoundingClientRect().height;
-    setStep(next);
-  }
-
-  useLayoutEffect(() => {
-    const body = bodyRef.current;
-    const from = previousHeight.current;
-    if (!body || from === undefined || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const to = body.getBoundingClientRect().height;
-    const transition = body.animate(
-      [{ height: `${from}px`, overflow: "clip" }, { height: `${to}px`, overflow: "clip" }],
-      { duration: 180, easing: "ease-out" },
-    );
-    return () => transition.cancel();
   }, [step]);
 
   function markFormStarted() {
@@ -209,7 +190,7 @@ export function QuoteForm({ compact, heading = "Receive your free moving quote",
     if (step === 2) {
       await submitQuote();
     } else {
-      changeStep(step + 1);
+      setStep(step + 1);
     }
   }
 
@@ -228,7 +209,7 @@ export function QuoteForm({ compact, heading = "Receive your free moving quote",
 
       <StepIndicator step={step} />
 
-      <div ref={bodyRef} className="qf__body">
+      <div className="qf__body">
         {step === 0 && (
           <div className="qf__pane">
             {(["pickup", "dest"] as const).map((fieldName) => (
@@ -336,7 +317,7 @@ export function QuoteForm({ compact, heading = "Receive your free moving quote",
             type="button"
             className="qf__back"
             aria-label="Previous step"
-            onClick={() => changeStep(step - 1)}
+            onClick={() => setStep(step - 1)}
             disabled={loading}
           >
             <ChevronLeft size={20} aria-hidden="true" />

@@ -7,7 +7,7 @@ test.use({
 });
 
 for (const width of [320, 390, 1280]) {
-  test(`navigation follows the visible fields on each quote step at ${width}px`, async ({ page }) => {
+  test(`quote navigation stays in place on each step at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/tbm#quote", { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready.then(() => undefined));
@@ -23,11 +23,10 @@ for (const width of [320, 390, 1280]) {
     const back = page.getByRole("button", { name: "Previous step" });
     const geometry = () => forward.evaluate(button => {
       const form = button.closest("form")!;
-      const pane = form.querySelector(".qf__pane")!.getBoundingClientRect();
       const back = form.querySelector(".qf__back")?.getBoundingClientRect();
       const rect = button.getBoundingClientRect();
       return {
-        gap: Math.round(rect.top - pane.bottom),
+        top: Math.round(rect.top - form.getBoundingClientRect().top),
         rowOffset: back ? Math.round(rect.top - back.top) : null,
         left: Math.round(rect.left),
         width: Math.round(rect.width),
@@ -35,12 +34,7 @@ for (const width of [320, 390, 1280]) {
     });
     await expect(back).toHaveCount(0);
     const initial = await geometry();
-    expect(initial.gap).toBe(12);
     expect(initial.width).toBe(Math.round((await page.locator(".qf__foot").boundingBox())!.width));
-    const zipGap = await forward.evaluate(button =>
-      button.getBoundingClientRect().top - document.querySelector("#dest-zip")!.getBoundingClientRect().bottom,
-    );
-    expect(zipGap).toBeLessThanOrEqual(16);
     await page.getByLabel("Pickup ZIP code").fill("33401");
     await page.getByLabel("Destination ZIP code").fill("02108");
     await forward.click();
@@ -50,7 +44,7 @@ for (const width of [320, 390, 1280]) {
     expect(size.x).toBeCloseTo(date.x, 0);
     expect(size.y).toBeGreaterThan(date.y + date.height);
     const details = await geometry();
-    expect(details.gap).toBe(12);
+    expect(details.top).toBe(initial.top);
     expect(details.rowOffset).toBe(0);
     await page.getByRole("button", { name: "Select move date" }).click();
     await page.locator(".vdp__day-btn:enabled").first().click();
@@ -74,6 +68,44 @@ for (const width of [320, 390, 1280]) {
     await expect(page.getByLabel("Pickup ZIP code")).toHaveValue("33401");
     await expect(back).toHaveCount(0);
     expect(await geometry()).toEqual(initial);
+  });
+}
+
+for (const [path, width] of [
+  ["/top10", 320], ["/tbm", 390], ["/tbm-primes", 820], ["/getmovers", 1280], ["/", 1440],
+] as const) {
+  test(`form and hero stay in place through every step on ${path} at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(`${path}#quote`, { waitUntil: "networkidle" });
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
+    const form = page.locator("#quote form");
+    const submit = form.locator("button[type=submit]");
+    const bounds = () => page.locator(".arrival, .arrival__intro, #quote form").evaluateAll(elements =>
+      elements.map(el => {
+        const rect = el.getBoundingClientRect();
+        return [rect.left + scrollX, rect.top + scrollY, rect.width, rect.height].map(Math.round);
+      }),
+    );
+    const initial = await bounds();
+    await submit.click();
+    await expect(form.locator(".has-error")).toHaveCount(2);
+    expect(await bounds()).toEqual(initial);
+    await page.getByLabel("Pickup ZIP code").fill("33401");
+    await page.getByLabel("Destination ZIP code").fill("02108");
+    await submit.click();
+    await page.getByRole("button", { name: "Select move date" }).click();
+    expect(await bounds()).toEqual(initial);
+    await page.locator(".vdp__day-btn:enabled").first().click();
+    await page.locator("#size").selectOption("Studio");
+    await submit.click();
+    await expect(submit).toHaveText("Get Free Quote");
+    expect(await bounds()).toEqual(initial);
+    await submit.click();
+    await expect(form.locator(".has-error")).toHaveCount(3);
+    expect(await bounds()).toEqual(initial);
+    await page.getByRole("button", { name: "Previous step" }).click();
+    await expect(page.locator("#size")).toHaveValue("Studio");
+    expect(await bounds()).toEqual(initial);
   });
 }
 
@@ -140,7 +172,8 @@ test("the header and form show the configured phone at mobile width", async ({ p
     for (const phone of [header, form]) {
       await expect(phone).toContainText(number);
       await expect(phone).toHaveAttribute("href", "tel:" + number.replace(/\D/g, ""));
-      await expect(phone.locator("svg")).toHaveCSS("color", "rgb(244, 180, 0)");
+      const iconColor = path === "/top10" && phone === header ? "rgb(6, 43, 85)" : "rgb(244, 180, 0)";
+      await expect(phone.locator("svg")).toHaveCSS("color", iconColor);
     }
     const bounds = await header.boundingBox();
     expect(bounds).toBeTruthy();

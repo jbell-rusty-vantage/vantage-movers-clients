@@ -21,7 +21,7 @@ async function visit(page: Page, path: string) {
 
 test("idle restarts after activity and visibility changes, then shows only once per tab", async ({ page }) => {
   await visit(page, "/top10");
-  const dialog = page.getByRole("dialog", { name: "$750 off" });
+  const dialog = page.getByRole("dialog", { name: "$500 off" });
   await page.clock.fastForward(9_999);
   await expect(dialog).toHaveCount(0);
   await page.evaluate(() => window.dispatchEvent(new Event("input")));
@@ -108,7 +108,7 @@ test("desktop exit respects focused fields and returning to the quote retains th
   await pickup.fill("33426");
   await page.clock.fastForward(12_000);
   await leaveTop(page);
-  const dialog = page.getByRole("dialog", { name: "$750 off" });
+  const dialog = page.getByRole("dialog", { name: "$500 off" });
   await expect(dialog).toHaveCount(0);
   const opener = page.locator(".truststrip + .arrival__offer").getByRole("button", { name: "View offer" });
   await opener.focus();
@@ -153,7 +153,7 @@ test("the calendar, pending submission and completed quote suppress automatic of
   await page.getByRole("button", { name: "Select move date" }).press("Enter");
   const day = page.locator(".vdp__day-btn:enabled").first();
   await day.focus();
-  const offer = page.getByRole("dialog", { name: "$750 off" });
+  const offer = page.getByRole("dialog", { name: "$500 off" });
   await page.clock.fastForward(11_000);
   await expect(offer).toHaveCount(0);
   await day.press("Enter");
@@ -185,6 +185,6 @@ test.describe("touch", () => {
     });
     await expect(page.getByRole("dialog")).toHaveCount(0);
     await page.clock.fastForward(10_000);
-    await expect(page.getByRole("dialog", { name: "$750 off" })).toBeVisible();
+    await expect(page.getByRole("dialog", { name: "$500 off" })).toBeVisible();
   });
 });
