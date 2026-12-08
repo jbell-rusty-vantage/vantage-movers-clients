@@ -64,6 +64,22 @@ async function leaveTop(page: Page) {
   await page.mouse.move(180, -4);
 }
 
+test("the homepage waits for ten quiet seconds after pointer and carousel activity", async ({ page }) => {
+  await visit(page, "/");
+  const offer = page.getByRole("dialog", { name: "$500 off" });
+  await page.clock.fastForward(2_100);
+  await leaveTop(page);
+  await expect(offer).toHaveCount(0);
+
+  await page.clock.fastForward(9_000);
+  await expect(offer).toHaveCount(0);
+  await page.locator("#review-row").evaluate(row => row.dispatchEvent(new Event("scroll")));
+  await page.clock.fastForward(9_999);
+  await expect(offer).toHaveCount(0);
+  await page.clock.fastForward(1);
+  await expect(offer).toBeVisible();
+});
+
 test("arrival, unarmed top-edge events and side exits keep the offer closed", async ({ page }) => {
   await visit(page, "/top10");
   const dialog = page.getByRole("dialog");
@@ -178,6 +194,17 @@ test("the calendar, pending submission and completed quote suppress automatic of
 
 test.describe("touch", () => {
   test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+  test("tapping the homepage starts a fresh inactivity countdown", async ({ page }) => {
+    await visit(page, "/");
+    const offer = page.getByRole("dialog", { name: "$500 off" });
+    await page.clock.fastForward(9_000);
+    await page.locator(".qf__head").tap();
+    await page.clock.fastForward(9_999);
+    await expect(offer).toHaveCount(0);
+    await page.clock.fastForward(1);
+    await expect(offer).toBeVisible();
+  });
+
   test("opens on idle and ignores synthetic mouse exit", async ({ page }) => {
     await visit(page, "/top10");
     await page.evaluate(() => {

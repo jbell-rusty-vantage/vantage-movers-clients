@@ -35,8 +35,9 @@ export function PromoProvider({ children }: { children: ReactNode }) {
   const partner = resolvePartner(pathname);
   const phoneNumber = partner.phone;
   const isLanding = isLandingPath(pathname);
+  const isHomepage = pathname === "/";
   const promoEnabled = promo.enabled && !pathname.endsWith("/thank-you");
-  const idleSeconds = isLanding && partner.slug === "top10" ? 10 : promo.inactivitySec;
+  const idleSeconds = isHomepage || (isLanding && partner.slug === "top10") ? 10 : promo.inactivitySec;
   const previousPathname = useRef(pathname);
   const promoSuppressedRef = useRef(false);
   const shouldSuppressPromo = useCallback(() => promoSuppressedRef.current, []);
@@ -44,8 +45,9 @@ export function PromoProvider({ children }: { children: ReactNode }) {
     promoSuppressedRef.current = suppressed;
   }, []);
   const [open, openNow, close] = usePromoTrigger({
+    pathname,
     inactivitySec: promoEnabled ? idleSeconds : 0,
-    exitIntent: promoEnabled && promo.exitIntent,
+    exitIntent: promoEnabled && promo.exitIntent && !isHomepage,
     shouldSuppress: shouldSuppressPromo,
   });
   const contextValue = useMemo(

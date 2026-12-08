@@ -7,6 +7,8 @@ const EXIT_GRACE_MS = 2_000;
 const EXIT_INTERIOR_PX = 24;
 
 export interface PromoTriggerOptions {
+  /** Start a fresh observation window on route changes. */
+  pathname: string;
   /** Seconds of no interaction before firing (0 disables inactivity trigger). */
   inactivitySec?: number;
   /** Fire when the cursor leaves the top of the viewport (desktop). */
@@ -22,6 +24,7 @@ export interface PromoTriggerOptions {
  * comes first. Shows once per session and never interrupts an active form fill.
  */
 export function usePromoTrigger({
+  pathname,
   inactivitySec = 35,
   exitIntent = true,
   oncePerSession = true,
@@ -57,6 +60,7 @@ export function usePromoTrigger({
     let mouseWasInside = false;
     const isForeground = () =>
       document.readyState === "complete" && !document.hidden && document.hasFocus();
+    const trackExit = exitIntent && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
     const schedule = () => {
       if (timer) clearTimeout(timer);
@@ -87,8 +91,10 @@ export function usePromoTrigger({
       schedule();
     };
     const onPointerMove = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse") mouseWasInside = false;
-      else if (event.isTrusted && event.clientY >= EXIT_INTERIOR_PX && isForeground()) mouseWasInside = true;
+      if (trackExit) {
+        if (event.pointerType !== "mouse") mouseWasInside = false;
+        else if (event.isTrusted && event.clientY >= EXIT_INTERIOR_PX && isForeground()) mouseWasInside = true;
+      }
       onActivity();
     };
     const onExit = (event: PointerEvent) => {
@@ -101,37 +107,41 @@ export function usePromoTrigger({
       ) fire();
     };
 
-    const acts: (keyof WindowEventMap)[] = [
-      "mousedown",
+    const activityEvents: (keyof WindowEventMap)[] = [
+      "pointerdown",
+      "click",
       "keydown",
       "input",
       "focusin",
+      "focusout",
       "scroll",
-      "touchstart",
       "wheel",
     ];
-    acts.forEach((a) => window.addEventListener(a, onActivity, { passive: true }));
+    // Capture scroll activity inside elements such as the reviews carousel.
+    activityEvents.forEach((event) => window.addEventListener(event, onActivity, { passive: true, capture: true }));
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("load", resetObservation);
+    window.addEventListener("pageshow", resetObservation);
     window.addEventListener("focus", resetObservation);
     window.addEventListener("blur", resetObservation);
     document.addEventListener("visibilitychange", resetObservation);
-    if (exitIntent && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    if (trackExit) {
       document.documentElement.addEventListener("pointerleave", onExit);
     }
     resetObservation();
 
     return () => {
       if (timer) clearTimeout(timer);
-      acts.forEach((a) => window.removeEventListener(a, onActivity));
+      activityEvents.forEach((event) => window.removeEventListener(event, onActivity, true));
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("load", resetObservation);
+      window.removeEventListener("pageshow", resetObservation);
       window.removeEventListener("focus", resetObservation);
       window.removeEventListener("blur", resetObservation);
       document.removeEventListener("visibilitychange", resetObservation);
       document.documentElement.removeEventListener("pointerleave", onExit);
     };
-  }, [inactivitySec, exitIntent, oncePerSession, openNow, shouldSuppress]);
+  }, [pathname, inactivitySec, exitIntent, oncePerSession, openNow, shouldSuppress]);
 
   return [open, openNow, close];
 }
