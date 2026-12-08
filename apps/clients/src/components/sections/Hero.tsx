@@ -32,6 +32,7 @@ export function Hero({
   imagePosition,
   imagePositionLg,
 }: HeroProps) {
+  const quoteFirstOnMobile = source.slug === "";
   const style = {
     "--arrival-overlay": overlayOpacity,
     "--arrival-brightness": imageBrightness,
@@ -48,15 +49,32 @@ export function Hero({
       sizes={layout === "overlay" ? "100vw" : "(max-width: 800px) 100vw, (max-width: 1280px) 55vw, 730px"}
     />
   );
+  const quote = (
+    <div id="quote" className="arrival__quote" tabIndex={-1}>
+      <Suspense fallback={<QuoteFormSkeleton compact />}>
+        <QuoteForm
+          compact
+          sourceCompany={source.sourceCompany}
+          sourceCompanySite={source.sourceCompanySite}
+          phone={phone}
+        />
+      </Suspense>
+    </div>
+  );
 
   return (
-    <section className={`arrival arrival--${layout}`} style={style} aria-labelledby="arrival-title">
+    <section
+      className={`arrival arrival--${layout}${quoteFirstOnMobile ? " arrival--quote-first" : ""}`}
+      style={style}
+      aria-labelledby="arrival-title"
+    >
       {layout === "overlay" && (
         <div className="arrival__backdrop" aria-hidden="true">
           <div className="arrival__scene">{photo}</div>
         </div>
       )}
       <div className="wrap arrival__grid">
+        {quoteFirstOnMobile && quote}
         <div className="arrival__story">
           {layout === "split" && photo}
           <div className="arrival__copy">
@@ -83,16 +101,7 @@ export function Hero({
             <a className="arrival__jump" href="#quote">Start my free quote</a>
           </div>
         </div>
-        <div id="quote" className="arrival__quote" tabIndex={-1}>
-          <Suspense fallback={<QuoteFormSkeleton compact />}>
-            <QuoteForm
-              compact
-              sourceCompany={source.sourceCompany}
-              sourceCompanySite={source.sourceCompanySite}
-              phone={phone}
-            />
-          </Suspense>
-        </div>
+        {!quoteFirstOnMobile && quote}
       </div>
     </section>
   );

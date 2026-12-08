@@ -266,6 +266,7 @@
 .arrival__grid {
   display: grid;
   grid-template-columns: minmax(0, 1.43fr) minmax(22rem, 1fr);
+  grid-template-areas: "story quote";
   gap: clamp(1rem, 2.3vw, 2rem);
   align-items: stretch;
 }
@@ -276,6 +277,7 @@
   }
 }
 .arrival__story {
+  grid-area: story;
   position: relative;
   isolation: isolate;
   display: flex;
@@ -449,6 +451,7 @@
 .arrival__logos .trustlogo { width: auto; height: auto; opacity: 1; }
 .arrival__logos .trustlogo__img { width: auto; height: 1.4rem; max-width: 7rem; object-fit: contain; opacity: 1; }
 .arrival__quote {
+  grid-area: quote;
   align-self: start;
   scroll-margin-top: 6rem;
   border-radius: 1rem;
@@ -536,7 +539,7 @@
 }
 .arrival__offer p { font-size: 1rem; }
 .arrival__offer button { min-height: 2.75rem; }
-.arrival__offer button:focus-visible, .finalcta a:focus-visible {
+.arrival__offer button:focus-visible, .arrival__jump:focus-visible, .finalcta a:focus-visible {
   outline: 2px solid var(--white);
   outline-offset: 3px;
 }
@@ -627,7 +630,10 @@
 .arrival-dialog__body a { background: var(--gold); color: var(--navy); border-radius: .6rem; }
 .arrival-dialog__body button { background: none; border: none; text-decoration: underline; text-underline-offset: .2em; }
 @media (max-width: 800px) {
-  .arrival__grid { grid-template-columns: 1fr; }
+  .arrival__grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "story" "quote";
+  }
   .arrival__story { min-height: clamp(17rem, 61vw, 26rem); }
   /* Keep the couple in frame as the form scrolls over the same photo. */
   .arrival__scene { position: sticky; top: 0; height: 100svh; max-height: 100%; }
@@ -640,6 +646,39 @@
   .arrival__jump { display: inline-block; }
   .arrival__offer { display: grid; grid-template-columns: 1fr auto; gap: .2rem .8rem; }
   .arrival__offer button { grid-column: 2; grid-row: 1 / 3; }
+
+  .arrival--quote-first .arrival__grid { grid-template-areas: "quote" "story"; gap: 1.25rem; }
+  .arrival--quote-first .arrival__quote {
+    width: 100%;
+    max-width: 32rem;
+    justify-self: center;
+  }
+  .arrival--quote-first .qf { height: 37rem; padding-block: 1rem .75rem; }
+  .arrival--quote-first :is(.qf__head, .qf__steps) { margin-bottom: .75rem; }
+  .arrival--quote-first .qf__pane { gap: .5rem; }
+  .arrival--quote-first .qf__body--pair + .qf__foot { margin-bottom: 2.25rem; }
+  .arrival--quote-first .qf__help { margin-top: .375rem; }
+  .arrival--quote-first .arrival__scene {
+    position: absolute;
+    inset: auto 0 0;
+    height: 52rem;
+  }
+  .arrival--quote-first.arrival--overlay .arrival__image { object-position: var(--arrival-position, 19% center); }
+  .arrival--quote-first .arrival__scene::before {
+    background: linear-gradient(180deg, #152933, #15293314 18%, #071c2ba8 42%, #071c2be6 70%, #071c2b);
+  }
+  .arrival--quote-first.arrival--overlay .arrival__copy {
+    max-width: 36rem;
+    margin-inline: auto;
+    padding-top: clamp(5rem, 19vw, 8rem);
+    text-align: center;
+  }
+  .arrival--quote-first.arrival--overlay .arrival__intro p { margin-inline: auto; }
+  .arrival--quote-first .arrival__copy h1 { font-size: clamp(2rem, 10vw, 4.25rem); }
+  .arrival--quote-first .arrival__intro p { text-wrap: pretty; }
+  .arrival--quote-first .arrival__trust-title { text-wrap: balance; }
+  .arrival--quote-first .arrival__jump { display: inline-grid; min-height: 2.75rem; place-items: center; }
+  .arrival--quote-first + .truststrip { display: none; }
 }
 @media (max-width: 520px), (min-width: 801px) and (max-width: 1000px) {
   .arrival__signals { grid-template-columns: repeat(2, minmax(0, 1fr)); }

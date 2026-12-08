@@ -9,7 +9,7 @@ test.use({
 for (const width of [320, 390, 1280]) {
   test(`quote fields stay centered on Location and Details and fit on the final step at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("/tbm#quote", { waitUntil: "networkidle" });
+    await page.goto("/#quote", { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready.then(() => undefined));
     await expect(page.locator("#quote").getByRole("heading", { name: "INSTANT QUOTE", exact: true })).toBeVisible();
     const subtitle = page.locator(".qf__head p");
@@ -70,6 +70,7 @@ for (const width of [320, 390, 1280]) {
       const quote = (await page.locator("#quote").boundingBox())!;
       const intro = (await page.locator(".arrival__intro").boundingBox())!;
       const gap = trust.y - intro.y - intro.height;
+      expect(intro.x + intro.width).toBeLessThan(quote.x);
       expect(gap).toBeGreaterThan(0);
       expect(gap).toBeLessThanOrEqual(60);
       expect(Math.abs(trust.y + trust.height - quote.y - quote.height)).toBeLessThan(1);
@@ -170,6 +171,19 @@ test("pickup and destination share one lookup and accept keyboard and pointer se
   await expect(page.getByRole("alert").filter({ hasText: "Please try again" })).toBeVisible();
   await expect(page.getByLabel("Email address")).toHaveValue("test@example.com");
   await expect(page.getByRole("button", { name: "Get Free Quote" })).toBeEnabled();
+});
+
+test("the homepage places the quote and its Continue button above the hero copy on a small phone", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto("/");
+  const quote = page.locator("#quote");
+  await expect(quote.getByRole("button", { name: "Continue", exact: true })).toBeInViewport({ ratio: 1 });
+  const quoteBounds = (await quote.boundingBox())!;
+  const storyBounds = (await page.locator(".arrival__story").boundingBox())!;
+  expect(quoteBounds.y + quoteBounds.height).toBeLessThan(storyBounds.y);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  await page.getByRole("link", { name: "Start my free quote" }).click();
+  await expect(quote).toBeFocused();
 });
 
 test("the header and form show the configured phone at mobile width", async ({ page }) => {
