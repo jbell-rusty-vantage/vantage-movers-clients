@@ -173,17 +173,19 @@ test("pickup and destination share one lookup and accept keyboard and pointer se
   await expect(page.getByRole("button", { name: "Get Free Quote" })).toBeEnabled();
 });
 
-test("the homepage places the quote and its Continue button above the hero copy on a small phone", async ({ page }) => {
+test("mobile landing pages show the intro and quote before the features", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
-  await page.goto("/");
-  const quote = page.locator("#quote");
-  await expect(quote.getByRole("button", { name: "Continue", exact: true })).toBeInViewport({ ratio: 1 });
-  const quoteBounds = (await quote.boundingBox())!;
-  const storyBounds = (await page.locator(".arrival__story").boundingBox())!;
-  expect(quoteBounds.y + quoteBounds.height).toBeLessThan(storyBounds.y);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
-  await page.getByRole("link", { name: "Start my free quote" }).click();
-  await expect(quote).toBeFocused();
+  for (const path of ["/top10", "/", "/tbm", "/tbm-primes", "/getmovers"]) {
+    await page.goto(path);
+    const quote = page.locator("#quote");
+    await expect(quote.getByLabel("Pickup ZIP code")).toBeInViewport();
+    const intro = (await page.locator(".arrival__intro").boundingBox())!;
+    const form = (await quote.boundingBox())!;
+    const features = (await page.locator(".arrival__trust").boundingBox())!;
+    expect(intro.y + intro.height).toBeLessThan(form.y);
+    expect(form.y + form.height).toBeLessThan(features.y);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  }
 });
 
 test("the header and form show the configured phone at mobile width", async ({ page }) => {

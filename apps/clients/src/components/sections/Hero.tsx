@@ -32,7 +32,6 @@ export function Hero({
   imagePosition,
   imagePositionLg,
 }: HeroProps) {
-  const quoteFirstOnMobile = source.slug === "";
   const style = {
     "--arrival-overlay": overlayOpacity,
     "--arrival-brightness": imageBrightness,
@@ -64,7 +63,7 @@ export function Hero({
 
   return (
     <section
-      className={`arrival arrival--${layout}${quoteFirstOnMobile ? " arrival--quote-first" : ""}`}
+      className={`arrival arrival--${layout}`}
       style={style}
       aria-labelledby="arrival-title"
     >
@@ -74,13 +73,13 @@ export function Hero({
         </div>
       )}
       <div className="wrap arrival__grid">
-        {quoteFirstOnMobile && quote}
         <div className="arrival__story">
           {layout === "split" && photo}
           <div className="arrival__copy">
             <div className="arrival__intro">
               <h1 id="arrival-title">Quality Moving.<br /><em>Smarter Pricing.</em></h1>
-              <p>Personalized residential, corporate, and military relocation services at competitive nationwide rates.</p>
+              <p>Plan your nationwide move with a personalized quote and dedicated support.</p>
+              <div className="arrival__rating"><span aria-hidden="true">★★★★★</span> Customer rated</div>
             </div>
             <div className="arrival__trust">
               <p className="arrival__trust-title">Nationwide service. Personalized experience.</p>
@@ -98,10 +97,9 @@ export function Hero({
               <p className="arrival__trust-title">{trustStrip.label}</p>
               <div className="arrival__logos"><TrustLogos /></div>
             </div>
-            <a className="arrival__jump" href="#quote">Start my free quote</a>
           </div>
         </div>
-        {!quoteFirstOnMobile && quote}
+        {quote}
       </div>
     </section>
   );
