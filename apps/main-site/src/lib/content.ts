@@ -72,8 +72,8 @@ export const trustStrip = {
     {
       src: "/partnerlogos/top10.svg",
       alt: "Top 10 Moving Companies",
-      width: 130,
-      height: 36,
+      width: 300,
+      height: 54,
     },
     {
       src: "/partnerlogos/convoice.svg",
