@@ -1,5 +1,5 @@
-import { business, faqs, fmcsaSnapshotUrl, quoteSection } from "@/lib/content";
-import { absoluteUrl, siteDescription, siteName, siteUrl } from "@/lib/site";
+import { business, faqs, fmcsaSnapshotUrl } from "@/lib/content";
+import { absoluteUrl, siteName, siteUrl } from "@/lib/site";
 import { JsonLd } from "./JsonLd";
 
 const address = {
@@ -23,14 +23,10 @@ export function HomePageJsonLd() {
       legalName: business.legalName,
       sameAs: [fmcsaSnapshotUrl(business.dot)],
       url: siteUrl,
-      description: siteDescription,
+      description: business.brokerDisclaimer,
       telephone: business.phoneDisplay,
       email: business.email,
       address,
-      areaServed: {
-        "@type": "Country",
-        name: "United States",
-      },
       identifier: [
         {
           "@type": "PropertyValue",
@@ -43,11 +39,6 @@ export function HomePageJsonLd() {
           value: business.mc,
         },
       ],
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: quoteSection.rating.value,
-        reviewCount: quoteSection.rating.reviewCount,
-      },
     },
     {
       "@context": "https://schema.org",
