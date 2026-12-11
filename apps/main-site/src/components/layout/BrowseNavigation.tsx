@@ -25,7 +25,7 @@ export function BrowseNavigation({ locale, links, services, locations, alternate
   const panels = {
     services: { path: es ? "/es/servicios" : "/services", cards: services, label: es ? "Servicios de mudanza" : "Moving services", title: es ? "Una mudanza comienza con un buen plan." : "Every move starts with a good plan.", cta: es ? "Ver todos los servicios" : "Explore all services" },
     resources: { path: es ? "/es/recursos" : "/resources", cards: resources, label: es ? "Recursos para mudanzas" : "Moving resources", title: es ? "Información para cada paso." : "Know more. Move prepared.", cta: es ? "Centro de recursos" : "Visit the resource center" },
-    locations: { path: es ? "/es/destinos" : "/locations", cards: locations, label: es ? "Destinos y rutas" : "Locations and routes", title: es ? "Su próximo destino, bien preparado." : "A new place. A thoughtful plan.", cta: es ? "Explorar destinos" : "Explore destinations" },
+    locations: { path: es ? "/es/destinos" : "/locations", cards: locations, label: es ? "Destinos y rutas" : "Locations and routes", title: es ? "Su próximo destino, bien preparado." : "A new place. A thoughtful plan.", cta: es ? "Todos los estados" : "All states" },
   };
   const open = expanded?.panel;
   const panel = open ? panels[open] : null;

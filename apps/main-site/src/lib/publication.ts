@@ -40,6 +40,13 @@ export function alternateFor(entry: EditorialEntry) {
   return entryById(entry.id, entry.locale === "en" ? "es" : "en");
 }
 
+export function featuredStateGuides(locale: EditorialLocale, mode = process.env.VERCEL_ENV) {
+  return ["florida", "texas", "california", "new-york"].flatMap(id => {
+    const guide = entryById(id, locale, mode);
+    return guide ? [guide] : [];
+  });
+}
+
 export function navigationFor(locale: EditorialLocale, mode = process.env.VERCEL_ENV) {
   const es = locale === "es";
   const paths = directoryPaths[locale];

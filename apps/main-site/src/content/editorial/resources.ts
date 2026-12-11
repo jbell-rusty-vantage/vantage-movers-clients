@@ -66,7 +66,7 @@ export const resourceEntries: EditorialEntry[] = [
     id: "before-the-inventory-call", kind: "resource", path: "/resources/before-the-inventory-call",
     navLabel: "Before the inventory call", title: "Before the inventory call: a room-by-room checklist",
     description: "Walk through every room and storage space. Separate what is moving, what needs packing help and what will stay with you.",
-    sourceIds: ["fmcsa-checklist"], relatedIds: ["residential-moving", "packing-services", "comparing-moving-estimates", "madison-wisconsin"],
+    sourceIds: ["fmcsa-checklist"], relatedIds: ["residential-moving", "packing-services", "comparing-moving-estimates", "new-york"],
     sections: [
       { heading: "Build one list you can update", paragraphs: ["Use a separate line for each large item and a reasonable box estimate for smaller belongings. Mark 'moving', 'not moving' or 'undecided'. Keep the undecided items visible and ask how to update the estimate when you make a decision. This preparation list is not the carrier's final shipment inventory."], sourceIds: ["fmcsa-checklist"] },
       { heading: "Living areas and bedrooms", paragraphs: ["Open doors and look behind furniture. Note sofas, tables, chairs, beds, dressers, shelving, rugs, lamps and mirrors. Record pieces that need disassembly, glass protection or help passing through a doorway. Include closets and under-bed storage instead of counting only what is visible."], bullets: ["Living / dining room: large pieces, fragile displays, rugs and lamps.", "Each bedroom: bed frame, mattress, drawers, closet contents and mirrors.", "Home office: desk, chairs, shelves and equipment; keep sensitive records with you."] },
@@ -85,7 +85,7 @@ export const resourceEntries: EditorialEntry[] = [
     id: "before-the-inventory-call", kind: "resource", path: "/es/recursos/preparar-inventario",
     navLabel: "Prepare el inventario", title: "Antes de la llamada: inventario habitación por habitación",
     description: "Revise cada habitación y espacio de almacenamiento. Separe lo que enviará, lo que necesita ayuda de embalaje y lo que llevará consigo.",
-    sourceIds: ["fmcsa-checklist"], relatedIds: ["residential-moving", "packing-services", "comparing-moving-estimates", "madison-wisconsin"],
+    sourceIds: ["fmcsa-checklist"], relatedIds: ["residential-moving", "packing-services", "comparing-moving-estimates", "new-york"],
     sections: [
       { heading: "Prepare una lista que pueda actualizar", paragraphs: ["Use una línea para cada objeto grande y una cantidad aproximada de cajas para los pequeños. Marque 'se envía', 'no se envía' o 'por decidir'. Mantenga visibles los pendientes y pregunte cómo actualizar el presupuesto al decidir. Esta lista preparatoria no sustituye el inventario final del transportista."], sourceIds: ["fmcsa-checklist"] },
       { heading: "Sala y dormitorios", paragraphs: ["Abra puertas y mire detrás de los muebles. Anote sofás, mesas, sillas, camas, cómodas, estanterías, alfombras, lámparas y espejos. Señale lo que necesita desmontaje, protección de vidrio o ayuda para pasar por una puerta. Incluya armarios y el espacio bajo las camas, no solo lo visible."], bullets: ["Sala / comedor: muebles grandes, objetos delicados, alfombras y lámparas.", "Cada dormitorio: estructura de cama, colchón, cajones, armario y espejos.", "Oficina en casa: escritorio, sillas, estantes y equipos; lleve consigo documentos sensibles."] },

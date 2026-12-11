@@ -54,4 +54,257 @@ export const locationEntries: EditorialEntry[] = [
       { heading: "Incorpore lo aprendido al plan del envío", paragraphs: ["Vuelva al inventario con las respuestas del edificio. Añada detalles de escaleras, reserva de ascensor o embalaje y pregunte al coordinador si debe actualizar el presupuesto escrito. Lleve una bolsa personal de llegada fuera del envío para no depender de encontrar una caja la primera noche.", "Use el directorio de Wisconsin para preparar trámites del estado o vuelva a la cotización con sus datos actuales. Una guía de ciudad orienta; la disponibilidad de transportista y los servicios deben confirmarse para su ruta."] },
     ],
   }),
+
+  draft("en", {
+    "id": "texas",
+    "kind": "state",
+    "path": "/locations/texas-movers",
+    "navLabel": "Texas",
+    "title": "Moving to Texas",
+    "description": "A Dallas apartment and a Hill Country driveway call for different unloading plans. Walk your coordinator through the last mile before you compare estimates.",
+    "updatedAt": "2026-12-10",
+    "relatedIds": [
+      "before-the-inventory-call",
+      "comparing-moving-estimates"
+    ],
+    "sourceIds": [
+      "fmcsa-checklist"
+    ],
+    "sections": [
+      {
+        "heading": "Mark the right entrance",
+        "paragraphs": [
+          "At a large apartment complex, the leasing office and your building may face different streets. Send the carrier the gate instructions, building number and closest unloading space."
+        ]
+      },
+      {
+        "heading": "Check the ranch road",
+        "paragraphs": [
+          "For a rural delivery, photograph cattle guards, gravel turns and overhead branches. Ask the carrier whether its vehicle can turn around before agreeing to an unloading spot."
+        ]
+      },
+      {
+        "heading": "Build in a heat break",
+        "paragraphs": [
+          "Carry water, medication and heat-sensitive belongings with you. Ask which items the carrier will accept and who can receive the shipment if delivery shifts later in the day."
+        ]
+      },
+      {
+        "heading": "Compare the same route",
+        "paragraphs": [
+          "Give each estimator the same ZIP codes and inventory. List patio furniture, garage shelving and appliances separately so you can see which items each written estimate includes."
+        ]
+      }
+    ]
+  }),
+  draft("es", {
+    "id": "texas",
+    "kind": "state",
+    "path": "/es/destinos/texas",
+    "navLabel": "Texas",
+    "title": "Mudarse a Texas",
+    "description": "Un apartamento en Dallas y una casa rural pueden requerir accesos muy distintos. Describa el tramo final antes de comparar presupuestos.",
+    "updatedAt": "2026-12-10",
+    "relatedIds": [
+      "before-the-inventory-call",
+      "comparing-moving-estimates"
+    ],
+    "sourceIds": [
+      "fmcsa-checklist"
+    ],
+    "sections": [
+      {
+        "heading": "Identifique la entrada",
+        "paragraphs": [
+          "En un complejo grande, la oficina y su edificio pueden dar a calles distintas. Comparta el número del edificio, las instrucciones del portón y el punto de descarga."
+        ]
+      },
+      {
+        "heading": "Revise el camino rural",
+        "paragraphs": [
+          "Fotografíe curvas de grava, pasos de ganado y ramas bajas. Pregunte si el vehículo puede dar la vuelta antes de acordar el punto de descarga."
+        ]
+      },
+      {
+        "heading": "Prepárese para el calor",
+        "paragraphs": [
+          "Lleve agua, medicamentos y objetos sensibles al calor. Confirme qué artículos acepta el transportista y quién podrá recibirlos si cambia la hora de entrega."
+        ]
+      },
+      {
+        "heading": "Compare el mismo recorrido",
+        "paragraphs": [
+          "Entregue los mismos códigos postales e inventario a cada empresa. Enumere por separado muebles de patio, estantes del garaje y electrodomésticos."
+        ]
+      }
+    ]
+  }),
+  draft("en", {
+    "id": "california",
+    "kind": "state",
+    "path": "/locations/california-movers",
+    "navLabel": "California",
+    "title": "Moving to California",
+    "description": "Plan the unloading spot before pickup, whether your destination is a hillside home, a walk-up in San Francisco or a gated Southern California community.",
+    "updatedAt": "2026-12-10",
+    "relatedIds": [
+      "before-the-inventory-call",
+      "comparing-moving-estimates"
+    ],
+    "sourceIds": [
+      "fmcsa-checklist"
+    ],
+    "sections": [
+      {
+        "heading": "Walk the approach",
+        "paragraphs": [
+          "Trace the path from the nearest level unloading area to your front door. Photograph steep grades and tight switchbacks so the carrier can assess access for its truck."
+        ]
+      },
+      {
+        "heading": "Measure the turns",
+        "paragraphs": [
+          "In an older walk-up, measure landings as well as doorways. Flag a sectional sofa or long tabletop that might need disassembly, and ask who will handle it."
+        ]
+      },
+      {
+        "heading": "Coordinate the loading window",
+        "paragraphs": [
+          "Ask the building manager about dock hours, elevator protection and keys. Give the carrier the reservation details and ask how it handles a missed window."
+        ]
+      },
+      {
+        "heading": "Flag outdoor belongings",
+        "paragraphs": [
+          "List potted plants and soil separately from patio equipment. Check destination guidance and carrier acceptance before including them in the shipment."
+        ]
+      }
+    ]
+  }),
+  draft("es", {
+    "id": "california",
+    "kind": "state",
+    "path": "/es/destinos/california",
+    "navLabel": "California",
+    "title": "Mudarse a California",
+    "description": "Prepare el punto de descarga tanto para una casa en una ladera como para un apartamento sin ascensor o una comunidad con entrada controlada.",
+    "updatedAt": "2026-12-10",
+    "relatedIds": [
+      "before-the-inventory-call",
+      "comparing-moving-estimates"
+    ],
+    "sourceIds": [
+      "fmcsa-checklist"
+    ],
+    "sections": [
+      {
+        "heading": "Recorra el acceso",
+        "paragraphs": [
+          "Recorra el trayecto desde una zona nivelada hasta la puerta. Fotografíe pendientes y curvas cerradas para que el transportista evalúe el acceso."
+        ]
+      },
+      {
+        "heading": "Mida los giros",
+        "paragraphs": [
+          "En edificios sin ascensor, mida los descansillos y las puertas. Indique si un sofá o una mesa requiere desmontaje y confirme quién lo hará."
+        ]
+      },
+      {
+        "heading": "Reserve la descarga",
+        "paragraphs": [
+          "Consulte horarios del muelle, llaves y protección del ascensor. Comparta la reserva y pregunte qué ocurre si la entrega se retrasa."
+        ]
+      },
+      {
+        "heading": "Separe los artículos de jardín",
+        "paragraphs": [
+          "Enumere macetas y tierra por separado. Revise las indicaciones del destino y confirme si el transportista los acepta antes de embalarlos."
+        ]
+      }
+    ]
+  }),
+  draft("en", {
+    "id": "new-york",
+    "kind": "state",
+    "path": "/locations/new-york-movers",
+    "navLabel": "New York",
+    "title": "Moving to New York",
+    "description": "From a city freight elevator to an upstate driveway, the receiving address sets the plan. Confirm who controls access and when your carrier can unload.",
+    "updatedAt": "2026-12-10",
+    "relatedIds": [
+      "before-the-inventory-call",
+      "comparing-moving-estimates"
+    ],
+    "sourceIds": [
+      "fmcsa-checklist"
+    ],
+    "sections": [
+      {
+        "heading": "Book the freight elevator",
+        "paragraphs": [
+          "For a city apartment, ask the superintendent about service entrances, elevator slots and any insurance paperwork. Share the building contact with the assigned carrier."
+        ]
+      },
+      {
+        "heading": "Walk the block",
+        "paragraphs": [
+          "A front door and a legal unloading spot may be on different streets. Note the distance, steps and narrow corridors, then ask how the carrier accounts for that carry."
+        ]
+      },
+      {
+        "heading": "Prepare an upstate delivery",
+        "paragraphs": [
+          "If snow is possible, arrange for the driveway and steps to be cleared. Discuss a backup unloading point and confirm that someone can open the home."
+        ]
+      },
+      {
+        "heading": "Keep possession dates handy",
+        "paragraphs": [
+          "Carry keys and closing or lease contacts with you. If the home might be unavailable, ask for written storage and redelivery terms before pickup."
+        ]
+      }
+    ]
+  }),
+  draft("es", {
+    "id": "new-york",
+    "kind": "state",
+    "path": "/es/destinos/nueva-york",
+    "navLabel": "Nueva York",
+    "title": "Mudarse a Nueva York",
+    "description": "Desde un montacargas en la ciudad hasta una entrada en el norte del estado, la dirección de entrega determina el plan. Confirme quién abrirá y cuándo se podrá descargar.",
+    "updatedAt": "2026-12-10",
+    "relatedIds": [
+      "before-the-inventory-call",
+      "comparing-moving-estimates"
+    ],
+    "sourceIds": [
+      "fmcsa-checklist"
+    ],
+    "sections": [
+      {
+        "heading": "Reserve el montacargas",
+        "paragraphs": [
+          "Pregunte al encargado por la entrada de servicio, los turnos del ascensor y los documentos de seguro. Facilite su contacto al transportista asignado."
+        ]
+      },
+      {
+        "heading": "Recorra la manzana",
+        "paragraphs": [
+          "El punto de descarga y la puerta pueden estar en calles distintas. Anote la distancia, los escalones y los pasillos estrechos y pregunte cómo se calcula ese recorrido."
+        ]
+      },
+      {
+        "heading": "Prepare la llegada al norte",
+        "paragraphs": [
+          "Si pudiera nevar, coordine la limpieza de la entrada y los escalones. Acuerde un punto alternativo de descarga y quién abrirá la vivienda."
+        ]
+      },
+      {
+        "heading": "Confirme la entrega de llaves",
+        "paragraphs": [
+          "Lleve las llaves y los contactos de la firma o del alquiler. Si la vivienda podría estar cerrada, solicite por escrito las condiciones de almacenaje y segunda entrega."
+        ]
+      }
+    ]
+  }),
 ];

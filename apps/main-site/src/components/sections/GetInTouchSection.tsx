@@ -12,6 +12,7 @@ import { Container } from "@/components/ui/Container";
 import { business, quoteSection, trustStrip, type TrustLogo } from "@/lib/content";
 import { heroBodyFont, heroHeadingFont } from "@/lib/fonts";
 import { resolveSiteImage } from "@/lib/images";
+import { guideLinksFor } from "@/lib/editorial-journey";
 import { entryById } from "@/lib/publication";
 import { radiusClasses } from "@/lib/playground/layout-playground";
 import {
@@ -165,11 +166,7 @@ export function GetInTouchSection({
   featuredTestimonialPromise,
 }: GetInTouchSectionProps) {
   const genericGuide = entryById("who-handles-my-move", "en")?.path;
-  const guideLinks = genericGuide ? {
-    generic: genericGuide,
-    wisconsin: entryById("wisconsin", "en")?.path ?? genericGuide,
-    madison: entryById("madison-wisconsin", "en")?.path ?? genericGuide,
-  } : undefined;
+  const guideLinks = genericGuide ? guideLinksFor("en") : undefined;
   const reviewPromise =
     featuredTestimonialPromise ?? Promise.resolve(featuredTestimonial ?? null);
   const contactItems = [

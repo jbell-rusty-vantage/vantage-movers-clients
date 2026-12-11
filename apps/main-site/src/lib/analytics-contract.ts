@@ -14,6 +14,9 @@ const serviceSlugs = {
 };
 
 const pagePaths: Record<string, string> = {
+  "/locations/texas-movers": "texas", "/es/destinos/texas": "texas",
+  "/locations/california-movers": "california", "/es/destinos/california": "california",
+  "/locations/new-york-movers": "new-york", "/es/destinos/nueva-york": "new-york",
   "/locations/florida-movers": "florida", "/es/destinos/florida": "florida",
   "/moving-routes": "moving-routes", "/es/rutas": "moving-routes",
   "/moving-routes/florida-to-north-carolina": "florida-to-north-carolina", "/es/rutas/florida-a-carolina-del-norte": "florida-to-north-carolina",

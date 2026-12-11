@@ -23268,5 +23268,765 @@
     "defaultValue": "Del artículo a la acción. Abra una guía y use «Imprimir la hoja» para imprimirla o guardarla como PDF desde su navegador.",
     "sourceFile": "components/editorial/ResourceCenter.tsx",
     "sourceLine": 33
+  },
+  {
+    "key": "text.9f3fd69e74b585bd",
+    "section": "editorial / DirectoryPage / directoryTitles",
+    "label": "resource · Moving articles & guides",
+    "locale": "en",
+    "kind": "text",
+    "defaultValue": "Moving articles & guides",
+    "sourceFile": "components/editorial/DirectoryPage.tsx",
+    "sourceLine": 13
+  },
+  {
+    "key": "text.4e1f6eea1c0ab48a",
+    "section": "editorial / DirectoryPage / directoryTitles",
+    "label": "resource · Artículos y guías de mudanza",
+    "locale": "es",
+    "kind": "text",
+    "defaultValue": "Artículos y guías de mudanza",
+    "sourceFile": "components/editorial/DirectoryPage.tsx",
+    "sourceLine": 14
+  },
+  {
+    "key": "text.33d5d6e7b11d07d4",
+    "section": "editorial / locations / locationEntries",
+    "label": "navLabel · Texas",
+    "locale": "en",
+    "kind": "text",
+    "defaultValue": "Texas",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 62
+  },
+  {
+    "key": "text.50217fdc8a64d09a",
+    "section": "editorial / locations / locationEntries",
+    "label": "title · Moving to Texas",
+    "locale": "en",
+    "kind": "text",
+    "defaultValue": "Moving to Texas",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 63
+  },
+  {
+    "key": "text.6247f068569a0d0e",
+    "section": "editorial / locations / locationEntries",
+    "label": "description · A Dallas apartment and a Hill Country driveway call for different unloading",
+    "locale": "en",
+    "kind": "text",
+    "defaultValue": "A Dallas apartment and a Hill Country driveway call for different unloading plans. Walk your coordinator through the last mile before you compare estimates.",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 64
+  },
+  {
+    "key": "text.99d1c637667c6713",
+    "section": "editorial / locations / locationEntries",
+    "label": "heading · Mark the right entrance",
+    "locale": "en",
+    "kind": "text",
+    "defaultValue": "Mark the right entrance",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 75
+  },
+  {
+    "key": "text.5692688647ec1e8e",
+    "section": "editorial / locations / locationEntries",
+    "label": "paragraphs · At a large apartment complex, the leasing office and your building may face",
+    "locale": "en",
+    "kind": "text",
+    "defaultValue": "At a large apartment complex, the leasing office and your building may face different streets. Send the carrier the gate instructions, building number and closest unloading space.",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 77
+  },
+  {
+    "key": "text.fd7241d6da51ec2b",
+    "section": "editorial / locations / locationEntries",
+    "label": "heading · Check the ranch road",
+    "locale": "en",
+    "kind": "text",
+    "defaultValue": "Check the ranch road",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 81
+  },
+  {
+    "key": "text.041de7a053ec0668",
+    "section": "editorial / locations / locationEntries",
+    "label": "paragraphs · For a rural delivery, photograph cattle guards, gravel turns and overhead b",
+    "locale": "en",
+    "kind": "text",
+    "defaultValue": "For a rural delivery, photograph cattle guards, gravel turns and overhead branches. Ask the carrier whether its vehicle can turn around before agreeing to an unloading spot.",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 83
+  },
+  {
+    "key": "text.95007971e1e0478d",
+    "section": "editorial / locations / locationEntries",
+    "label": "heading · Build in a heat break",
+    "locale": "en",
+    "kind": "text",
+    "defaultValue": "Build in a heat break",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 87
+  },
+  {
+    "key": "text.74fc4bffc4962164",
+    "section": "editorial / locations / locationEntries",
+    "label": "paragraphs · Carry water, medication and heat-sensitive belongings with you. Ask which i",
+    "locale": "en",
+    "kind": "text",
+    "defaultValue": "Carry water, medication and heat-sensitive belongings with you. Ask which items the carrier will accept and who can receive the shipment if delivery shifts later in the day.",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 89
+  },
+  {
+    "key": "text.3c01dd393b317cc8",
+    "section": "editorial / locations / locationEntries",
+    "label": "heading · Compare the same route",
+    "locale": "en",
+    "kind": "text",
+    "defaultValue": "Compare the same route",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 93
+  },
+  {
+    "key": "text.e24bbc5ffbe888ff",
+    "section": "editorial / locations / locationEntries",
+    "label": "paragraphs · Give each estimator the same ZIP codes and inventory. List patio furniture,",
+    "locale": "en",
+    "kind": "text",
+    "defaultValue": "Give each estimator the same ZIP codes and inventory. List patio furniture, garage shelving and appliances separately so you can see which items each written estimate includes.",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 95
+  },
+  {
+    "key": "text.3adc4ac89d7731e7",
+    "section": "editorial / locations / locationEntries",
+    "label": "navLabel · Texas",
+    "locale": "es",
+    "kind": "text",
+    "defaultValue": "Texas",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 104
+  },
+  {
+    "key": "text.ea235831e959924d",
+    "section": "editorial / locations / locationEntries",
+    "label": "title · Mudarse a Texas",
+    "locale": "es",
+    "kind": "text",
+    "defaultValue": "Mudarse a Texas",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 105
+  },
+  {
+    "key": "text.c9fc9976b6fdfc3a",
+    "section": "editorial / locations / locationEntries",
+    "label": "description · Un apartamento en Dallas y una casa rural pueden requerir accesos muy disti",
+    "locale": "es",
+    "kind": "text",
+    "defaultValue": "Un apartamento en Dallas y una casa rural pueden requerir accesos muy distintos. Describa el tramo final antes de comparar presupuestos.",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 106
+  },
+  {
+    "key": "text.e912a2a98f57cda9",
+    "section": "editorial / locations / locationEntries",
+    "label": "heading · Identifique la entrada",
+    "locale": "es",
+    "kind": "text",
+    "defaultValue": "Identifique la entrada",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 117
+  },
+  {
+    "key": "text.2b30ffa70fc7e4bf",
+    "section": "editorial / locations / locationEntries",
+    "label": "paragraphs · En un complejo grande, la oficina y su edificio pueden dar a calles distint",
+    "locale": "es",
+    "kind": "text",
+    "defaultValue": "En un complejo grande, la oficina y su edificio pueden dar a calles distintas. Comparta el número del edificio, las instrucciones del portón y el punto de descarga.",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 119
+  },
+  {
+    "key": "text.48d1c19e6deb7971",
+    "section": "editorial / locations / locationEntries",
+    "label": "heading · Revise el camino rural",
+    "locale": "es",
+    "kind": "text",
+    "defaultValue": "Revise el camino rural",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 123
+  },
+  {
+    "key": "text.97bc4a0b86c3ddbc",
+    "section": "editorial / locations / locationEntries",
+    "label": "paragraphs · Fotografíe curvas de grava, pasos de ganado y ramas bajas. Pregunte si el v",
+    "locale": "es",
+    "kind": "text",
+    "defaultValue": "Fotografíe curvas de grava, pasos de ganado y ramas bajas. Pregunte si el vehículo puede dar la vuelta antes de acordar el punto de descarga.",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 125
+  },
+  {
+    "key": "text.1a84d5dbc906daf3",
+    "section": "editorial / locations / locationEntries",
+    "label": "heading · Prepárese para el calor",
+    "locale": "es",
+    "kind": "text",
+    "defaultValue": "Prepárese para el calor",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 129
+  },
+  {
+    "key": "text.f1440ce874f62f26",
+    "section": "editorial / locations / locationEntries",
+    "label": "paragraphs · Lleve agua, medicamentos y objetos sensibles al calor. Confirme qué artícul",
+    "locale": "es",
+    "kind": "text",
+    "defaultValue": "Lleve agua, medicamentos y objetos sensibles al calor. Confirme qué artículos acepta el transportista y quién podrá recibirlos si cambia la hora de entrega.",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 131
+  },
+  {
+    "key": "text.e6f6bf69166ac4e6",
+    "section": "editorial / locations / locationEntries",
+    "label": "heading · Compare el mismo recorrido",
+    "locale": "es",
+    "kind": "text",
+    "defaultValue": "Compare el mismo recorrido",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 135
+  },
+  {
+    "key": "text.fdb53375084e891e",
+    "section": "editorial / locations / locationEntries",
+    "label": "paragraphs · Entregue los mismos códigos postales e inventario a cada empresa. Enumere p",
+    "locale": "es",
+    "kind": "text",
+    "defaultValue": "Entregue los mismos códigos postales e inventario a cada empresa. Enumere por separado muebles de patio, estantes del garaje y electrodomésticos.",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 137
+  },
+  {
+    "key": "text.957e7c41c027eea0",
+    "section": "editorial / locations / locationEntries",
+    "label": "navLabel · California",
+    "locale": "en",
+    "kind": "text",
+    "defaultValue": "California",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 146
+  },
+  {
+    "key": "text.8a8d5332883106a0",
+    "section": "editorial / locations / locationEntries",
+    "label": "title · Moving to California",
+    "locale": "en",
+    "kind": "text",
+    "defaultValue": "Moving to California",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 147
+  },
+  {
+    "key": "text.443dc4ecd107af33",
+    "section": "editorial / locations / locationEntries",
+    "label": "description · Plan the unloading spot before pickup, whether your destination is a hillsi",
+    "locale": "en",
+    "kind": "text",
+    "defaultValue": "Plan the unloading spot before pickup, whether your destination is a hillside home, a walk-up in San Francisco or a gated Southern California community.",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 148
+  },
+  {
+    "key": "text.4e95fd1e55d04300",
+    "section": "editorial / locations / locationEntries",
+    "label": "heading · Walk the approach",
+    "locale": "en",
+    "kind": "text",
+    "defaultValue": "Walk the approach",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 159
+  },
+  {
+    "key": "text.cd23f1cc759da7d6",
+    "section": "editorial / locations / locationEntries",
+    "label": "paragraphs · Trace the path from the nearest level unloading area to your front door. Ph",
+    "locale": "en",
+    "kind": "text",
+    "defaultValue": "Trace the path from the nearest level unloading area to your front door. Photograph steep grades and tight switchbacks so the carrier can assess access for its truck.",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 161
+  },
+  {
+    "key": "text.e0ab49f23ea3f0b1",
+    "section": "editorial / locations / locationEntries",
+    "label": "heading · Measure the turns",
+    "locale": "en",
+    "kind": "text",
+    "defaultValue": "Measure the turns",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 165
+  },
+  {
+    "key": "text.c2a8ca9546d657ff",
+    "section": "editorial / locations / locationEntries",
+    "label": "paragraphs · In an older walk-up, measure landings as well as doorways. Flag a sectional",
+    "locale": "en",
+    "kind": "text",
+    "defaultValue": "In an older walk-up, measure landings as well as doorways. Flag a sectional sofa or long tabletop that might need disassembly, and ask who will handle it.",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 167
+  },
+  {
+    "key": "text.9c2823e5c741cc0e",
+    "section": "editorial / locations / locationEntries",
+    "label": "heading · Coordinate the loading window",
+    "locale": "en",
+    "kind": "text",
+    "defaultValue": "Coordinate the loading window",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 171
+  },
+  {
+    "key": "text.b3c68c3c84ca284c",
+    "section": "editorial / locations / locationEntries",
+    "label": "paragraphs · Ask the building manager about dock hours, elevator protection and keys. Gi",
+    "locale": "en",
+    "kind": "text",
+    "defaultValue": "Ask the building manager about dock hours, elevator protection and keys. Give the carrier the reservation details and ask how it handles a missed window.",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 173
+  },
+  {
+    "key": "text.9a4a64fb8d83dbb6",
+    "section": "editorial / locations / locationEntries",
+    "label": "heading · Flag outdoor belongings",
+    "locale": "en",
+    "kind": "text",
+    "defaultValue": "Flag outdoor belongings",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 177
+  },
+  {
+    "key": "text.84a804bd797b1f76",
+    "section": "editorial / locations / locationEntries",
+    "label": "paragraphs · List potted plants and soil separately from patio equipment. Check destinat",
+    "locale": "en",
+    "kind": "text",
+    "defaultValue": "List potted plants and soil separately from patio equipment. Check destination guidance and carrier acceptance before including them in the shipment.",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 179
+  },
+  {
+    "key": "text.64e48b72c7f3d820",
+    "section": "editorial / locations / locationEntries",
+    "label": "navLabel · California",
+    "locale": "es",
+    "kind": "text",
+    "defaultValue": "California",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 188
+  },
+  {
+    "key": "text.3b4f8c06afebaf73",
+    "section": "editorial / locations / locationEntries",
+    "label": "title · Mudarse a California",
+    "locale": "es",
+    "kind": "text",
+    "defaultValue": "Mudarse a California",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 189
+  },
+  {
+    "key": "text.aeda6415d29828eb",
+    "section": "editorial / locations / locationEntries",
+    "label": "description · Prepare el punto de descarga tanto para una casa en una ladera como para un",
+    "locale": "es",
+    "kind": "text",
+    "defaultValue": "Prepare el punto de descarga tanto para una casa en una ladera como para un apartamento sin ascensor o una comunidad con entrada controlada.",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 190
+  },
+  {
+    "key": "text.1a53c045c6336178",
+    "section": "editorial / locations / locationEntries",
+    "label": "heading · Recorra el acceso",
+    "locale": "es",
+    "kind": "text",
+    "defaultValue": "Recorra el acceso",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 201
+  },
+  {
+    "key": "text.4f7d827eea8c29ff",
+    "section": "editorial / locations / locationEntries",
+    "label": "paragraphs · Recorra el trayecto desde una zona nivelada hasta la puerta. Fotografíe pen",
+    "locale": "es",
+    "kind": "text",
+    "defaultValue": "Recorra el trayecto desde una zona nivelada hasta la puerta. Fotografíe pendientes y curvas cerradas para que el transportista evalúe el acceso.",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 203
+  },
+  {
+    "key": "text.ee2b5116d1bc7dd8",
+    "section": "editorial / locations / locationEntries",
+    "label": "heading · Mida los giros",
+    "locale": "es",
+    "kind": "text",
+    "defaultValue": "Mida los giros",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 207
+  },
+  {
+    "key": "text.96831217ac259736",
+    "section": "editorial / locations / locationEntries",
+    "label": "paragraphs · En edificios sin ascensor, mida los descansillos y las puertas. Indique si ",
+    "locale": "es",
+    "kind": "text",
+    "defaultValue": "En edificios sin ascensor, mida los descansillos y las puertas. Indique si un sofá o una mesa requiere desmontaje y confirme quién lo hará.",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 209
+  },
+  {
+    "key": "text.08750e61850e12b1",
+    "section": "editorial / locations / locationEntries",
+    "label": "heading · Reserve la descarga",
+    "locale": "es",
+    "kind": "text",
+    "defaultValue": "Reserve la descarga",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 213
+  },
+  {
+    "key": "text.3b7e6538ed875f5a",
+    "section": "editorial / locations / locationEntries",
+    "label": "paragraphs · Consulte horarios del muelle, llaves y protección del ascensor. Comparta la",
+    "locale": "es",
+    "kind": "text",
+    "defaultValue": "Consulte horarios del muelle, llaves y protección del ascensor. Comparta la reserva y pregunte qué ocurre si la entrega se retrasa.",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 215
+  },
+  {
+    "key": "text.a8c7e58d3529e7ef",
+    "section": "editorial / locations / locationEntries",
+    "label": "heading · Separe los artículos de jardín",
+    "locale": "es",
+    "kind": "text",
+    "defaultValue": "Separe los artículos de jardín",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 219
+  },
+  {
+    "key": "text.23f5cd799dd20279",
+    "section": "editorial / locations / locationEntries",
+    "label": "paragraphs · Enumere macetas y tierra por separado. Revise las indicaciones del destino ",
+    "locale": "es",
+    "kind": "text",
+    "defaultValue": "Enumere macetas y tierra por separado. Revise las indicaciones del destino y confirme si el transportista los acepta antes de embalarlos.",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 221
+  },
+  {
+    "key": "text.88c8909be48fa10c",
+    "section": "editorial / locations / locationEntries",
+    "label": "navLabel · New York",
+    "locale": "en",
+    "kind": "text",
+    "defaultValue": "New York",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 230
+  },
+  {
+    "key": "text.20d801d9b5daa446",
+    "section": "editorial / locations / locationEntries",
+    "label": "title · Moving to New York",
+    "locale": "en",
+    "kind": "text",
+    "defaultValue": "Moving to New York",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 231
+  },
+  {
+    "key": "text.61d373fe5734d89c",
+    "section": "editorial / locations / locationEntries",
+    "label": "description · From a city freight elevator to an upstate driveway, the receiving address ",
+    "locale": "en",
+    "kind": "text",
+    "defaultValue": "From a city freight elevator to an upstate driveway, the receiving address sets the plan. Confirm who controls access and when your carrier can unload.",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 232
+  },
+  {
+    "key": "text.128c0942d8984f1f",
+    "section": "editorial / locations / locationEntries",
+    "label": "heading · Book the freight elevator",
+    "locale": "en",
+    "kind": "text",
+    "defaultValue": "Book the freight elevator",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 243
+  },
+  {
+    "key": "text.1c61c2175dbbf622",
+    "section": "editorial / locations / locationEntries",
+    "label": "paragraphs · For a city apartment, ask the superintendent about service entrances, eleva",
+    "locale": "en",
+    "kind": "text",
+    "defaultValue": "For a city apartment, ask the superintendent about service entrances, elevator slots and any insurance paperwork. Share the building contact with the assigned carrier.",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 245
+  },
+  {
+    "key": "text.c49510313e32f5b4",
+    "section": "editorial / locations / locationEntries",
+    "label": "heading · Walk the block",
+    "locale": "en",
+    "kind": "text",
+    "defaultValue": "Walk the block",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 249
+  },
+  {
+    "key": "text.779ded9f518f3b9c",
+    "section": "editorial / locations / locationEntries",
+    "label": "paragraphs · A front door and a legal unloading spot may be on different streets. Note t",
+    "locale": "en",
+    "kind": "text",
+    "defaultValue": "A front door and a legal unloading spot may be on different streets. Note the distance, steps and narrow corridors, then ask how the carrier accounts for that carry.",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 251
+  },
+  {
+    "key": "text.d66d77eca2cb6b9f",
+    "section": "editorial / locations / locationEntries",
+    "label": "heading · Prepare an upstate delivery",
+    "locale": "en",
+    "kind": "text",
+    "defaultValue": "Prepare an upstate delivery",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 255
+  },
+  {
+    "key": "text.dc2d0bf03af943d2",
+    "section": "editorial / locations / locationEntries",
+    "label": "paragraphs · If snow is possible, arrange for the driveway and steps to be cleared. Disc",
+    "locale": "en",
+    "kind": "text",
+    "defaultValue": "If snow is possible, arrange for the driveway and steps to be cleared. Discuss a backup unloading point and confirm that someone can open the home.",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 257
+  },
+  {
+    "key": "text.9fdb0ad733a3d845",
+    "section": "editorial / locations / locationEntries",
+    "label": "heading · Keep possession dates handy",
+    "locale": "en",
+    "kind": "text",
+    "defaultValue": "Keep possession dates handy",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 261
+  },
+  {
+    "key": "text.bc651dac78e751a7",
+    "section": "editorial / locations / locationEntries",
+    "label": "paragraphs · Carry keys and closing or lease contacts with you. If the home might be una",
+    "locale": "en",
+    "kind": "text",
+    "defaultValue": "Carry keys and closing or lease contacts with you. If the home might be unavailable, ask for written storage and redelivery terms before pickup.",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 263
+  },
+  {
+    "key": "text.a26eeadc8539f1c4",
+    "section": "editorial / locations / locationEntries",
+    "label": "navLabel · Nueva York",
+    "locale": "es",
+    "kind": "text",
+    "defaultValue": "Nueva York",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 272
+  },
+  {
+    "key": "text.d3bfb6e7e6051548",
+    "section": "editorial / locations / locationEntries",
+    "label": "title · Mudarse a Nueva York",
+    "locale": "es",
+    "kind": "text",
+    "defaultValue": "Mudarse a Nueva York",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 273
+  },
+  {
+    "key": "text.720b544bb649b0f6",
+    "section": "editorial / locations / locationEntries",
+    "label": "description · Desde un montacargas en la ciudad hasta una entrada en el norte del estado,",
+    "locale": "es",
+    "kind": "text",
+    "defaultValue": "Desde un montacargas en la ciudad hasta una entrada en el norte del estado, la dirección de entrega determina el plan. Confirme quién abrirá y cuándo se podrá descargar.",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 274
+  },
+  {
+    "key": "text.d31fa9122e75fbfe",
+    "section": "editorial / locations / locationEntries",
+    "label": "heading · Reserve el montacargas",
+    "locale": "es",
+    "kind": "text",
+    "defaultValue": "Reserve el montacargas",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 285
+  },
+  {
+    "key": "text.f8dbfce4e21a1631",
+    "section": "editorial / locations / locationEntries",
+    "label": "paragraphs · Pregunte al encargado por la entrada de servicio, los turnos del ascensor y",
+    "locale": "es",
+    "kind": "text",
+    "defaultValue": "Pregunte al encargado por la entrada de servicio, los turnos del ascensor y los documentos de seguro. Facilite su contacto al transportista asignado.",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 287
+  },
+  {
+    "key": "text.ef112e099a0b395c",
+    "section": "editorial / locations / locationEntries",
+    "label": "heading · Recorra la manzana",
+    "locale": "es",
+    "kind": "text",
+    "defaultValue": "Recorra la manzana",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 291
+  },
+  {
+    "key": "text.4ae7f8fb699e1038",
+    "section": "editorial / locations / locationEntries",
+    "label": "paragraphs · El punto de descarga y la puerta pueden estar en calles distintas. Anote la",
+    "locale": "es",
+    "kind": "text",
+    "defaultValue": "El punto de descarga y la puerta pueden estar en calles distintas. Anote la distancia, los escalones y los pasillos estrechos y pregunte cómo se calcula ese recorrido.",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 293
+  },
+  {
+    "key": "text.8c5de6cf8dc0f358",
+    "section": "editorial / locations / locationEntries",
+    "label": "heading · Prepare la llegada al norte",
+    "locale": "es",
+    "kind": "text",
+    "defaultValue": "Prepare la llegada al norte",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 297
+  },
+  {
+    "key": "text.d26cc1ab5bfd808b",
+    "section": "editorial / locations / locationEntries",
+    "label": "paragraphs · Si pudiera nevar, coordine la limpieza de la entrada y los escalones. Acuer",
+    "locale": "es",
+    "kind": "text",
+    "defaultValue": "Si pudiera nevar, coordine la limpieza de la entrada y los escalones. Acuerde un punto alternativo de descarga y quién abrirá la vivienda.",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 299
+  },
+  {
+    "key": "text.115c97af3b1d04c6",
+    "section": "editorial / locations / locationEntries",
+    "label": "heading · Confirme la entrega de llaves",
+    "locale": "es",
+    "kind": "text",
+    "defaultValue": "Confirme la entrega de llaves",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 303
+  },
+  {
+    "key": "text.c38c95d96df95a06",
+    "section": "editorial / locations / locationEntries",
+    "label": "paragraphs · Lleve las llaves y los contactos de la firma o del alquiler. Si la vivienda",
+    "locale": "es",
+    "kind": "text",
+    "defaultValue": "Lleve las llaves y los contactos de la firma o del alquiler. Si la vivienda podría estar cerrada, solicite por escrito las condiciones de almacenaje y segunda entrega.",
+    "sourceFile": "content/editorial/locations.ts",
+    "sourceLine": 305
+  },
+  {
+    "key": "text.f2ea3c41b4d459cb",
+    "section": "editorial / LocationsDirectory",
+    "label": "Copy · Guías destacadas por estado",
+    "locale": "es",
+    "kind": "text",
+    "defaultValue": "Guías destacadas por estado",
+    "sourceFile": "components/editorial/LocationsDirectory.tsx",
+    "sourceLine": 41
+  },
+  {
+    "key": "text.59c9c532ebc1d61a",
+    "section": "editorial / LocationsDirectory",
+    "label": "Copy · Featured state guides",
+    "locale": "en",
+    "kind": "text",
+    "defaultValue": "Featured state guides",
+    "sourceFile": "components/editorial/LocationsDirectory.tsx",
+    "sourceLine": 41
+  },
+  {
+    "key": "text.4c4585d94a93e304",
+    "section": "editorial / LocationsDirectory",
+    "label": "Copy · Leer guía",
+    "locale": "es",
+    "kind": "text",
+    "defaultValue": "Leer guía",
+    "sourceFile": "components/editorial/LocationsDirectory.tsx",
+    "sourceLine": 76
+  },
+  {
+    "key": "text.4f097354e437fc33",
+    "section": "editorial / LocationsDirectory",
+    "label": "Copy · Read guide",
+    "locale": "en",
+    "kind": "text",
+    "defaultValue": "Read guide",
+    "sourceFile": "components/editorial/LocationsDirectory.tsx",
+    "sourceLine": 76
+  },
+  {
+    "key": "text.dc7f34fa8ec11704",
+    "section": "editorial / ResourceLibrary",
+    "label": "Copy · Todos los artículos",
+    "locale": "es",
+    "kind": "text",
+    "defaultValue": "Todos los artículos",
+    "sourceFile": "components/editorial/ResourceLibrary.tsx",
+    "sourceLine": 20
+  },
+  {
+    "key": "text.1d3f5cc0fce5f99b",
+    "section": "editorial / ResourceLibrary",
+    "label": "Copy · Browse all articles",
+    "locale": "en",
+    "kind": "text",
+    "defaultValue": "Browse all articles",
+    "sourceFile": "components/editorial/ResourceLibrary.tsx",
+    "sourceLine": 20
+  },
+  {
+    "key": "text.adb05e536b1b6e70",
+    "section": "layout / BrowseNavigation",
+    "label": "cta · Todos los estados",
+    "locale": "es",
+    "kind": "text",
+    "defaultValue": "Todos los estados",
+    "sourceFile": "components/layout/BrowseNavigation.tsx",
+    "sourceLine": 28
+  },
+  {
+    "key": "text.17b1425a59329258",
+    "section": "layout / BrowseNavigation",
+    "label": "cta · All states",
+    "locale": "en",
+    "kind": "text",
+    "defaultValue": "All states",
+    "sourceFile": "components/layout/BrowseNavigation.tsx",
+    "sourceLine": 28
   }
 ]

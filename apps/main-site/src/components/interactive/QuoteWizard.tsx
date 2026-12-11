@@ -557,6 +557,15 @@ export function QuoteWizard({
     setStep(0);
   }
 
+  const guidePanel = guideLinks && (
+    <aside className="mt-2 rounded-lg2 bg-cream p-3 text-sm">
+          <CmsText scope="components/interactive/QuoteWizard.tsx|lib/quote-copy.ts|schemas/quote-form.schema.ts">{destination && <p className="mb-1 font-semibold"><CmsText scope="components/interactive/QuoteWizard.tsx|lib/quote-copy.ts|schemas/quote-form.schema.ts">{destination.city || destination.state}</CmsText><CmsText scope="components/interactive/QuoteWizard.tsx|lib/quote-copy.ts|schemas/quote-form.schema.ts">{", "}</CmsText><CmsText scope="components/interactive/QuoteWizard.tsx|lib/quote-copy.ts|schemas/quote-form.schema.ts">{destination.state}</CmsText></p>}</CmsText>
+          <Link scope="components/interactive/QuoteWizard.tsx" href={guideHref ?? guideLinks.generic} onClick={saveDraft} className="font-semibold text-brand-blue underline">
+            <CmsText scope="components/interactive/QuoteWizard.tsx|lib/quote-copy.ts|schemas/quote-form.schema.ts">{destination ? copy.guide : copy.genericGuide}{guideInEnglish ? " (en inglés)" : ""}</CmsText>
+          </Link>
+        </aside>
+  );
+
   return (
     <form
       id={resolvedFormId}
@@ -620,8 +629,9 @@ export function QuoteWizard({
         })}</CmsText>
       </div>
 
+      <div className="flex h-[23rem] min-w-0 flex-col sm:h-[21rem]">
       <CmsText scope="components/interactive/QuoteWizard.tsx|lib/quote-copy.ts|schemas/quote-form.schema.ts">{result ? (
-        <div className="px-2 pt-6 pb-3.5 text-center">
+        <div className="min-h-0 overflow-y-auto px-2 pt-6 pb-3.5 text-center">
           <span className="mx-auto mb-4 grid size-[60px] place-items-center rounded-full bg-brand-yellow-soft">
             <Check className="text-brand-blue-bright" size={30} strokeWidth={2.5} />
           </span>
@@ -640,6 +650,7 @@ export function QuoteWizard({
             >
               <CmsText scope="components/interactive/QuoteWizard.tsx|lib/quote-copy.ts|schemas/quote-form.schema.ts">{business.phoneDisplay}</CmsText>
             </CmsElement><CmsText scope="components/interactive/QuoteWizard.tsx|lib/quote-copy.ts|schemas/quote-form.schema.ts">{"."}</CmsText></p>
+          {guidePanel}
           <button
             type="button"
             onClick={handleReset}
@@ -650,6 +661,7 @@ export function QuoteWizard({
         </div>
       ) : (
         <>
+          <div key={step} className="min-h-0 flex-1 overflow-y-auto px-1 py-1 [scrollbar-gutter:stable]">
           <CmsText scope="components/interactive/QuoteWizard.tsx|lib/quote-copy.ts|schemas/quote-form.schema.ts">{step === 1 && (
             <div>
               <ZipField
@@ -785,7 +797,9 @@ export function QuoteWizard({
             <p role="alert" className="mb-3 text-center text-[13.5px] text-red-500"><CmsText scope="components/interactive/QuoteWizard.tsx|lib/quote-copy.ts|schemas/quote-form.schema.ts">{submitError}</CmsText></p>
           )}</CmsText>
 
-          <div className="flex gap-3">
+            {step === 1 && guidePanel}
+          </div>
+          <div className="flex shrink-0 gap-3 pt-2">
             <CmsText scope="components/interactive/QuoteWizard.tsx|lib/quote-copy.ts|schemas/quote-form.schema.ts">{step > 0 && (
               <button
                 type="button"
@@ -807,15 +821,7 @@ export function QuoteWizard({
         </>
       )}</CmsText>
 
-      <CmsText scope="components/interactive/QuoteWizard.tsx|lib/quote-copy.ts|schemas/quote-form.schema.ts">{guideLinks && (step === 1 || result) && (
-        <aside className="mt-5 rounded-lg2 bg-cream p-3 text-sm">
-          <CmsText scope="components/interactive/QuoteWizard.tsx|lib/quote-copy.ts|schemas/quote-form.schema.ts">{destination && <p className="mb-1 font-semibold"><CmsText scope="components/interactive/QuoteWizard.tsx|lib/quote-copy.ts|schemas/quote-form.schema.ts">{destination.city || destination.state}</CmsText><CmsText scope="components/interactive/QuoteWizard.tsx|lib/quote-copy.ts|schemas/quote-form.schema.ts">{", "}</CmsText><CmsText scope="components/interactive/QuoteWizard.tsx|lib/quote-copy.ts|schemas/quote-form.schema.ts">{destination.state}</CmsText></p>}</CmsText>
-          <Link scope="components/interactive/QuoteWizard.tsx" href={guideHref ?? guideLinks.generic} onClick={saveDraft} className="font-semibold text-brand-blue underline">
-            <CmsText scope="components/interactive/QuoteWizard.tsx|lib/quote-copy.ts|schemas/quote-form.schema.ts">{destination ? copy.guide : copy.genericGuide}{guideInEnglish ? " (en inglés)" : ""}</CmsText>
-          </Link>
-        </aside>
-      )}</CmsText>
-
+      </div>
       <div className="mt-4 flex flex-wrap justify-center gap-x-3 gap-y-1 text-center text-xs text-slate-600">
         <CmsText scope="components/interactive/QuoteWizard.tsx|lib/quote-copy.ts|schemas/quote-form.schema.ts">{copy.trust.map((item) => <span key={item}><CmsText scope="components/interactive/QuoteWizard.tsx|lib/quote-copy.ts|schemas/quote-form.schema.ts">{item}</CmsText></span>)}</CmsText>
       </div>

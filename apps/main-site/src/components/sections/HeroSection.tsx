@@ -7,6 +7,7 @@ import { Headphones } from "lucide-react";
 import { business, hero as englishHero } from "@/lib/content";
 import { heroBodyFont, heroHeadingFont } from "@/lib/fonts";
 import { SITE_IMAGES } from "@/lib/images";
+import { guideLinksFor } from "@/lib/editorial-journey";
 import { entryById } from "@/lib/publication";
 import { Container } from "@/components/ui/Container";
 import { QuoteWizardSkeleton } from "@/components/feedback/LoadingSkeletons";
@@ -38,7 +39,7 @@ interface HeroSectionProps {
 export function HeroSection({ bodyPanel = false, locale = "en" }: HeroSectionProps) {
   const es = locale === "es";
   const genericGuide = entryById("who-handles-my-move", locale)?.path;
-  const guideLinks = genericGuide ? { generic: genericGuide, wisconsin: entryById("wisconsin", locale)?.path ?? genericGuide, madison: entryById("madison-wisconsin", locale)?.path ?? genericGuide } : undefined;
+  const guideLinks = genericGuide ? guideLinksFor(locale) : undefined;
   const hero = es ? {
     headline: "Prepare su mudanza de un estado a otro",
     paragraph: "Empiece con los detalles: qué llevará, dónde se muda y cuándo estará listo. Revise el inventario, los accesos y los servicios antes de elegir una propuesta.",

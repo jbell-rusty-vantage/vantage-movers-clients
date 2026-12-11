@@ -16,8 +16,8 @@ export function ResourceLibrary({ entries, locale }: { entries: EditorialEntry[]
   const reset = () => { setQuery(""); setTopic("all"); };
   return <section id="articles" className="mb-16 scroll-mt-36" aria-labelledby="library-heading">
     <div className="mb-7 flex flex-wrap items-end justify-between gap-5">
-      <div><p className="mb-3 text-xs font-bold tracking-widest text-ink-soft uppercase"><CmsText scope="components/editorial/ResourceLibrary.tsx">{es ? "La biblioteca" : "The reading room"}</CmsText></p>
-        <h2 id="library-heading" className="font-display text-3xl font-extrabold text-brand-blue"><CmsText scope="components/editorial/ResourceLibrary.tsx">{es ? "Encuentre su próximo paso" : "Find your next step"}</CmsText></h2></div>
+      <div>
+        <h2 id="library-heading" className="font-display text-3xl font-extrabold text-brand-blue"><CmsText scope="components/editorial/ResourceLibrary.tsx">{es ? "Todos los artículos" : "Browse all articles"}</CmsText></h2></div>
       <div className="w-full sm:max-w-sm"><label htmlFor="resource-search" className="mb-2 block text-sm font-semibold text-brand-blue"><CmsText scope="components/editorial/ResourceLibrary.tsx">{es ? "Buscar artículos" : "Search articles"}</CmsText></label>
         <div className="relative"><Search size={19} aria-hidden className="pointer-events-none absolute top-3.5 left-4 text-ink-soft" /><CmsElement element="input" scope="components/editorial/ResourceLibrary.tsx" id="resource-search" type="search" value={query} onChange={(event: ChangeEvent<HTMLInputElement>) => setQuery(event.target.value)} placeholder={es ? "Inventario, costos, documentos…" : "Inventory, costs, paperwork…"} className="min-h-12 w-full rounded-xl border border-cream-border bg-white py-3 pr-4 pl-11 text-base text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue" /></div>
       </div>

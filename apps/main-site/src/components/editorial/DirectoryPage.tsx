@@ -1,7 +1,7 @@
 import { CmsText } from "@/components/cms/Content";
 import { notFound } from "next/navigation";
 import type { EditorialLocale } from "@/content/editorial/types";
-import { directoryPathFor, entriesForDirectory, type DirectoryKind } from "@/lib/publication";
+import { directoryPathFor, featuredStateGuides, entriesForDirectory, type DirectoryKind } from "@/lib/publication";
 import { Header } from "@/components/layout/Header";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { Container } from "@/components/ui/Container";
@@ -10,14 +10,14 @@ import { ResourceCenter } from "./ResourceCenter";
 import { LocationsDirectory } from "./LocationsDirectory";
 
 export const directoryTitles = {
-  en: { service: "Plan the move you need", resource: "Good information. A better move.", location: "Explore all 50 states", route: "Two states. A plan that connects them." },
-  es: { service: "Prepare la mudanza que necesita", resource: "Información clara. Una mejor mudanza.", location: "Explore los 50 estados", route: "Dos estados. Un plan que los conecta." },
+  en: { service: "Plan the move you need", resource: "Moving articles & guides", location: "Explore all 50 states", route: "Two states. A plan that connects them." },
+  es: { service: "Prepare la mudanza que necesita", resource: "Artículos y guías de mudanza", location: "Explore los 50 estados", route: "Dos estados. Un plan que los conecta." },
 };
 export function DirectoryPage({ locale, kind }: { locale: EditorialLocale; kind: DirectoryKind }) {
   const es = locale === "es";
   const entries = entriesForDirectory(locale, kind);
   if (!entries.length) notFound();
-  if (kind === "location") return <LocationsDirectory locale={locale} guides={entries} />;
+  if (kind === "location") return <LocationsDirectory locale={locale} guides={featuredStateGuides(locale)} />;
   return <><Header locale={locale} alternatePath={directoryPathFor(es ? "en" : "es", kind)} />
     <main id="main-content" data-content-id={`${kind}-index`} className="bg-cream py-14 sm:py-20"><Container>
       <p className="mb-4 text-sm font-bold tracking-widest text-brand-blue uppercase"><CmsText scope="components/editorial/DirectoryPage.tsx">{"Vantage Movers"}</CmsText></p>

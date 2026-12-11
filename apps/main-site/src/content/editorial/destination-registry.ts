@@ -12,6 +12,9 @@ export interface DestinationResource {
 }
 export const destinationResources: readonly DestinationResource[] = [
   { key: "florida", country: "US", state: "FL", entryId: "florida" },
+  { key: "texas", country: "US", state: "TX", entryId: "texas" },
+  { key: "california", country: "US", state: "CA", entryId: "california" },
+  { key: "new-york", country: "US", state: "NY", entryId: "new-york" },
   { key: "wisconsin", country: "US", state: "WI", entryId: "wisconsin" },
   { key: "madison", country: "US", state: "WI", city: "madison", entryId: "madison-wisconsin", fallbackKey: "wisconsin" },
 ];

@@ -49,7 +49,7 @@ export const serviceEntries: EditorialEntry[] = [
       { heading: "Compare the work before comparing the total", paragraphs: ["Use the estimates worksheet to put two written offers side by side. If one omits packing or assumes an elevator that cannot be reserved, the totals describe different work. Ask each company to explain the differences and identify the applicable estimate terms in writing."], sourceIds: ["fmcsa-checklist"] },
       { heading: "Does an online request reserve my moving date?", paragraphs: ["A quote request begins a conversation. Treat pickup, delivery, carrier assignment and any optional services as unconfirmed until you have reviewed the arrangements and relevant documents. Keep the carrier's and coordinator's contacts together."] },
       { heading: "What if the delivery address changes?", paragraphs: ["Tell the coordinator as soon as you know. Update the city, building access and contact information, then ask whether the route, services or written estimate need to change. Use the destination guide for preparation; it does not establish availability for your shipment."] },
-    ], relatedIds: ["comparing-moving-estimates", "packing-services", "storage-options", "wisconsin", "who-handles-my-move"],
+    ], relatedIds: ["comparing-moving-estimates", "packing-services", "storage-options", "texas", "who-handles-my-move"],
   }),
   service("es", "long-distance-moving", "mudanzas-larga-distancia", {
     navLabel: "Mudanzas de larga distancia",
@@ -61,7 +61,7 @@ export const serviceEntries: EditorialEntry[] = [
       { heading: "Compare el trabajo antes de comparar el total", paragraphs: ["Use la hoja de comparación para revisar dos presupuestos escritos. Si uno no incluye el embalaje o supone un ascensor que no puede reservar, los totales corresponden a trabajos distintos. Pida a cada empresa que aclare las diferencias y las condiciones aplicables por escrito."], sourceIds: ["fmcsa-checklist"] },
       { heading: "¿La solicitud por internet reserva mi fecha?", paragraphs: ["Solicitar una cotización inicia una conversación. Considere pendientes la recogida, la entrega, la asignación de transportista y los servicios opcionales hasta revisar los acuerdos y documentos correspondientes. Guarde juntos los contactos del transportista y del coordinador."] },
       { heading: "¿Y si cambia el domicilio de entrega?", paragraphs: ["Avise al coordinador en cuanto lo sepa. Actualice la ciudad, el acceso al edificio y los datos de contacto; pregunte si deben cambiar la ruta, los servicios o el presupuesto escrito. La guía de destino sirve para prepararse, pero no confirma disponibilidad para su envío."] },
-    ], relatedIds: ["comparing-moving-estimates", "packing-services", "storage-options", "wisconsin", "who-handles-my-move"],
+    ], relatedIds: ["comparing-moving-estimates", "packing-services", "storage-options", "texas", "who-handles-my-move"],
   }),
   service("en", "residential-moving", "residential-moving", {
     navLabel: "Residential moving", title: "Plan an interstate move from your apartment or house.",

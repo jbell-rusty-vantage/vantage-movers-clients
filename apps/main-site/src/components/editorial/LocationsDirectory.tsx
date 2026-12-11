@@ -16,6 +16,7 @@ export function LocationsDirectory({ locale, guides }: { locale: EditorialLocale
   const es = locale === "es";
   const paths = directoryPaths[locale];
   const quoteHref = `${paths.home}#quote`;
+  const stateGuide = (code: string) => guides.find(guide => guide.id === stateNames[code].toLowerCase().replaceAll(" ", "-"));
   const routes = entriesForDirectory(locale, "route");
   const services = entriesForDirectory(locale, "service");
 
@@ -36,6 +37,11 @@ export function LocationsDirectory({ locale, guides }: { locale: EditorialLocale
         </Container>
       </section>
 
+      <section className="py-14 sm:py-20"><Container>
+        <h2 className="mb-4 font-display text-3xl font-extrabold text-brand-blue"><CmsText scope={scope}>{es ? "Guías destacadas por estado" : "Featured state guides"}</CmsText></h2>
+        <p className="mb-7 max-w-2xl leading-relaxed text-ink-soft"><CmsText scope={scope}>{es ? "Explore nuestras guías para preparar su llegada." : "Explore our destination guides as you get ready for arrival."}</CmsText></p>
+        <EditorialCards entries={guides} />
+      </Container></section>
       <section className="bg-cream py-14 sm:py-20" aria-labelledby="locations-map-title">
         <Container>
           <div className="mx-auto max-w-2xl text-center">
@@ -65,9 +71,9 @@ export function LocationsDirectory({ locale, guides }: { locale: EditorialLocale
           {stateRegions.map(region => <section key={region.id} id={region.id} className="mt-10 scroll-mt-36" aria-labelledby={`${region.id}-title`}>
             <h3 id={`${region.id}-title`} className="mb-5 border-b border-cream-border pb-4 font-display text-2xl font-extrabold text-brand-blue"><CmsText scope={scope}>{region[locale]}</CmsText></h3>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {region.states.map(code => <Link key={code} id={`state-${code.toLowerCase()}`} href={quoteHref} aria-label={`${es ? "Solicitar cotización" : "Get a quote"}: ${stateNames[code]}`} className="group flex scroll-mt-40 items-center gap-4 rounded-2xl border border-cream-border bg-cream p-5 no-underline transition hover:border-brand-blue hover:bg-brand-yellow-soft focus:bg-brand-yellow-soft">
+              {region.states.map(code => <Link key={code} id={`state-${code.toLowerCase()}`} href={stateGuide(code)?.path ?? quoteHref} aria-label={stateGuide(code)?.title ?? `${es ? "Solicitar cotización" : "Get a quote"}: ${stateNames[code]}`} className="group flex scroll-mt-40 items-center gap-4 rounded-2xl border border-cream-border bg-cream p-5 no-underline transition hover:border-brand-blue hover:bg-brand-yellow-soft focus:bg-brand-yellow-soft">
                 <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white font-display text-lg font-extrabold text-brand-blue">{code}</span>
-                <span className="min-w-0"><span className="block font-bold text-brand-blue">{stateNames[code]}</span><span className="mt-1 flex items-center gap-2 text-xs font-semibold text-brand-blue-bright"><CmsText scope={scope}>{es ? "Solicitar cotización" : "Get a Quote"}</CmsText><ArrowRight size={14} aria-hidden /></span></span>
+                <span className="min-w-0"><span className="block font-bold text-brand-blue">{stateNames[code]}</span><span className="mt-1 flex items-center gap-2 text-xs font-semibold text-brand-blue-bright"><CmsText scope={scope}>{stateGuide(code) ? (es ? "Leer guía" : "Read guide") : (es ? "Solicitar cotización" : "Get a quote")}</CmsText><ArrowRight size={14} aria-hidden /></span></span>
               </Link>)}
             </div>
           </section>)}
@@ -83,11 +89,6 @@ export function LocationsDirectory({ locale, guides }: { locale: EditorialLocale
         <h2 className="mb-7 font-display text-3xl font-extrabold text-brand-blue"><CmsText scope={scope}>{es ? "Servicios para su mudanza" : "Make room for the services you need"}</CmsText></h2>
         <EditorialCards entries={services} />
       </Container></section>}
-      <section className="py-14 sm:py-20"><Container>
-        <h2 className="mb-4 font-display text-3xl font-extrabold text-brand-blue"><CmsText scope={scope}>{es ? "Conozca su destino" : "Get to know your destination"}</CmsText></h2>
-        <p className="mb-7 max-w-2xl leading-relaxed text-ink-soft"><CmsText scope={scope}>{es ? "Explore nuestras guías para preparar su llegada." : "Explore our destination guides as you get ready for arrival."}</CmsText></p>
-        <EditorialCards entries={guides} />
-      </Container></section>
       <section className="bg-brand-blue py-12 text-white"><Container className="flex flex-wrap items-center justify-between gap-6">
         <h2 className="max-w-xl font-display text-3xl font-extrabold"><CmsText scope={scope}>{es ? "El próximo capítulo empieza con un plan." : "Your next chapter starts with a plan."}</CmsText></h2>
         <Link href={quoteHref} className="editorial-cta"><CmsText scope={scope}>{es ? "Solicitar cotización" : "Get your moving quote"}</CmsText><ArrowRight size={18} aria-hidden /></Link>

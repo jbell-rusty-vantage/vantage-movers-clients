@@ -8,7 +8,8 @@ describe("destination resource selection", () => {
     expect(destinationResourceKey({ country: "US", state: "WI", city: "Milwaukee" })).toBe("wisconsin");
     expect(destinationResourceKey({ country: "US", state: "AL", city: "Madison" })).toBe("generic");
     expect(destinationResourceKey({ country: "CA", state: "WI", city: "Madison" })).toBe("generic");
-    for (const state of ["DC", "PR", "CA"]) expect(destinationResourceKey({ country: "US", state, city: "" })).toBe("generic");
+    expect(destinationResourceKey({ country: "US", state: "CA", city: "Oakland" })).toBe("california");
+    for (const state of ["DC", "PR", "AL"]) expect(destinationResourceKey({ country: "US", state, city: "" })).toBe("generic");
   });
   it("retains localized preview pilots and excludes unpublished destination paths in production", () => {
     expect(guideLinksFor("es", "preview").madison).toContain("/es/");
