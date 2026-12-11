@@ -8,4 +8,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-Project guidance lives in the monorepo `.cursor/rules`.
+# Organic Main Site
+
+`@vantage/main-site` serves the organic Vantage site on local port 3001. The [Main Site implementation map](../../docs/main-site-implementation-map.md) traces quote submission, attribution, testimonials, carrier reads, and the optimization branch's Owner CMS. Use the [workspace guide](../../AGENTS.md) and [project rules](../../.cursor/rules/project-organization.mdc) for shared conventions.
+
+From the workspace root, run `pnpm --filter @vantage/main-site typecheck` and `pnpm --filter @vantage/main-site exec vitest run --config vitest.unit.config.mts`. The quote tests mock the shared API client.

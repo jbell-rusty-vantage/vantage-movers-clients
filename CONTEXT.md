@@ -1,11 +1,5 @@
 # Vantage Movers Clients
 
-Source-company landing pages and quote form. WordPress is the partner-facing production URL today. Next.js is deployed but not yet the official URL supplied to source companies.
+This repository owns the Next.js organic Main Site and partner landing pages. Follow the [website implementation map](docs/website-implementation-map.md) for rendering, quote capture and the shared server API.
 
-**Platform domain language:** [`../CONTEXT.md`](../CONTEXT.md)
-
-**ADRs:** [`../docs/adr/`](../docs/adr/)
-
-**Agent consumer rules:** [`../docs/agents/domain.md`](../docs/agents/domain.md)
-
-Codebase-specific domain terms, if any, will be added here later. Shared vocabulary always defers to the root glossary.
+The [main server's shared glossary](https://github.com/jbell-rusty-vantage/vantage-movers-server/blob/560d2f90/docs/operations/shared-glossary.md) defines platform terms. Read the [repository guide](AGENTS.md) for site-specific workflow and implementation guidance.

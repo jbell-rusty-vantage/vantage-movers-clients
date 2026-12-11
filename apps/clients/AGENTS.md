@@ -9,3 +9,5 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 <!-- END:nextjs-agent-rules -->
 
 Project guidance lives in the monorepo `.cursor/rules`.
+
+This app is `@vantage/clients` and serves the partner landing pages on local port 3000. Start with the [partner implementation map](../../docs/partner-sites-implementation-map.md) for Top10 attribution, shared quote steps, ZIP suggestions, failed submissions, thank-you routes, and offline fixtures. See the [monorepo guide](../../AGENTS.md) for the shared API and environment boundaries. Use mocked quote capture for local checks.

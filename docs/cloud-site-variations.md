@@ -2,6 +2,8 @@
 
 Owner instruction, October 30, 2026. Build a workflow where the Owner can review deployed variations, choose one, and promote its source to `main` with confidence that analytics and Form Lead ingestion still work. The current task prepares infrastructure and this brief; it does not implement design variations or an A/B testing platform.
 
+This brief records the October starting point. See the [website implementation map](website-implementation-map.md) for current code and [Top10 release notes](top10-production-release.md) for later partner production evidence.
+
 ## Read first
 
 Read `AGENTS.md`, `.cursor/rules/project-organization.mdc`, `docs/site-preview-status.md`, and `docs/website-operations-proposal.md`. The older operations proposal is broader future work, not authorization to implement marketing, resources, paid tooling or A/B assignment now.
@@ -63,7 +65,7 @@ No GA4, Clarity, paid analytics, traffic splitting or new backend attribution sc
 - Frozen install, lint, typecheck, focused tests and production build pass from a fresh checkout. Commands below work without ignored Storybook files.
 - Desktop/mobile pages, language routes, quote steps, validation, keyboard use, legal links, Places autocomplete/details and API-backed content work. Preview has effective noindex/protection; production canonical/sitemap behavior remains correct on promotion.
 - Prove the deployed site's own `/api/quote` creates a synthetic Form Lead in `testvantagemovers_sitepreview`, then read it back from the preview API. Record ref/ID and sanitized evidence. Verify attribution for Main Site and partner pages, consent, move size, LID and retry behavior.
-- The main-site route distinguishes `leadCaptured` success/failure. The partner route has historically returned an estimate even when capture failed; an estimate alone is never proof of persistence. Preserve production behavior unless deliberately changing and testing it.
+- Both apps surface `leadCaptured`. Clients returns 502 on a reported Top10 capture failure and an estimate with `leadCaptured: false` for other partner failures. An upstream Top10 `202` currently produces a successful website acknowledgement. For persistence proof, read the exact Lead back from the intended API.
 - Exercise backend unavailable, bad auth and validation errors. No conversion-success event on failed capture; no secret/PII in telemetry. Analytics failure must not stop intake. Phone clicks measure intent, not a completed Call Lead or Booking.
 - Verify events in the analytics destination, with variation and environment dimensions and no duplicate initialization. Record collection delays or plan limitations explicitly.
 - Confirm the API reports CRM skipped and messaging disabled, and no production side effects occurred. Use synthetic identity/contact data only. Do not call real customers or submit synthetic leads to production.

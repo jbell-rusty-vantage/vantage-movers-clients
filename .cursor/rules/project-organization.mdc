@@ -6,6 +6,8 @@ alwaysApply: false
 
 # Vantage Movers Clients — Project Organization
 
+Start at [the website implementation map](../../docs/website-implementation-map.md) for current journeys, evidence and app-specific proof.
+
 `vantage-movers-clients` is a **pnpm + Turborepo monorepo** for Vantage Home Movers' public, lead-capture marketing sites. It contains **two independent Next.js apps** that share workspace packages but deploy to **separate Vercel projects** with different production domains.
 
 Neither app has a database — copy lives in each app's source tree, and leads go to `vantage-main-server` via the shared `@vantage/api-client` package (server-only).
@@ -37,7 +39,7 @@ vantage-movers-clients/
 | Dev port | `3000` (`pnpm dev:clients`) | `3001` (`pnpm dev:main-site`) |
 | Vercel root | `apps/clients` | `apps/main-site` |
 | GitHub secret | `VERCEL_PROJECT_ID_MOVERS_CLIENTS` | `VERCEL_PROJECT_ID_MOVERS_MAIN_SITE` |
-| Production domain | `vantagequotes.com` | `vantagehomemovers.com` |
+| Production domain | `vantagemoves.com` for the Top10 release. Other partner payloads use `vantagequotes.com` attribution. | `vantagehomemovers.com` |
 | CI workflows | `.github/workflows/vercel-movers-clients-*.yml` | `.github/workflows/vercel-movers-main-site-*.yml` |
 
 Each app has its own `vercel.json` with `git.deploymentEnabled: false` — deploys run via GitHub Actions (prebuilt `vercel build` + `vercel deploy` from the **repo root**, not from inside the app folder).
@@ -63,7 +65,7 @@ pnpm build            # build all
 pnpm lint && pnpm typecheck
 ```
 
-Per-app env files: `apps/clients/.env` and `apps/main-site/.env` (copy from repo-root `.env` when setting up).
+Per-app env files: `apps/clients/.env` and `apps/main-site/.env`. Use approved local or isolated preview configuration for integration checks.
 
 ### Shared packages
 
@@ -103,7 +105,7 @@ Both apps list `@vantage/api-client`, `@vantage/ui` and `@vantage/utils` in `nex
 - **`LandingPage.tsx`** — orchestrates the full homepage; partner pages reuse it with a different `source`.
 - **`layout/`** — `LicenseBar`, `Header` (resolves partner from pathname), `Footer`, `Logo`.
 - **`sections/`** — landing blocks (`Hero`, `Services`, `Testimonials`, banners, CTAs). Read copy from `content/`.
-- **`quote-form/`** — multi-step quote UI; posts to `/api/quote`. Uses Google Places autocomplete via `/api/places/*`.
+- **`quote-form/`** — multi-step quote UI. It reads local ZIP suggestions through `/api/zip-suggestions` and posts to `/api/quote`.
 - **`ui/`** — primitives (`Button`, `Input`, `Select`, `ImageFill`, `Phone`, `Icon`).
 - **`policy/`** — `PolicyPage` renders `LegalDoc` from `content/legal/*`.
 - **`promo/`** — `PromoProvider` + modal; config in `content/promo.ts`.
@@ -115,7 +117,7 @@ Both apps list `@vantage/api-client`, `@vantage/ui` and `@vantage/utils` in `nex
 **Landing pages** (async Server Components → fetch testimonials → `<LandingPage />`):
 
 - `/` — canonical Vantage landing (`MAIN_SITE` from `content/partners.ts`)
-- `/tbm`, `/tbm-primes`, `/top10` — partner landings; same sections, different `source_company` + header logo
+- `/tbm`, `/tbm-primes`, `/top10`, `/getmovers` — shared landing sections with route-specific attribution, phone and branding
 
 **Legal pages** — thin `page.tsx` + `PolicyPage` + metadata from `content/legal/*`:
 
@@ -127,14 +129,14 @@ Both apps list `@vantage/api-client`, `@vantage/ui` and `@vantage/utils` in `nex
 
 **API route handlers**:
 
-- `POST /api/quote` — validate with `quoteFormSchema`, `createFormLead()` (non-blocking on failure), return `estimate()` JSON
-- `GET /api/places/autocomplete`, `GET /api/places/details` — server-side Google Places (ZIP autocomplete)
+- `POST /api/quote` — validate with `quoteFormSchema` and call `createFormLead()`. On failure Top10 returns 502 and other partners return the estimate with `leadCaptured: false`.
+- `GET /api/zip-suggestions` — local ZIP directory used by the current quote form. The separate `/api/places/*` handlers still exist.
 
 ### Partner / lead source model
 
 `content/partners.ts` maps URL slug → API payload:
 
-- `sourceCompany` must match `vantage-main-server` `SOURCE_COMPANIES` (`main_site`, `tbm_leads`, `tbm_prime_leads`, `top10_leads`).
+- `sourceCompany` must match the API's registered source and the quote handler's allowlist (`main_site`, `tbm_leads`, `tbm_prime_leads`, `top10_leads`, `get_movers_leads`).
 - `Header` calls `resolvePartner(pathname)`; `QuoteForm` sends `source_company` + `source_company_site` on submit.
 - Adding a partner: entry in `PARTNERS`, new `src/app/<slug>/page.tsx`, logo under `public/partnerlogos/`.
 
@@ -144,7 +146,7 @@ Hybrid CSS — do **not** convert existing sections to utility-only Tailwind.
 
 - `globals.css` imports: `@vantage/styles/base.css`, `primitives.css`, `sections.css`, `quote-form.css`, `promo.css`, `policy.css`.
 - Semantic BEM-like classes: `.hero__*`, `.qf__*` (quote form), `.p-*` (policy), `.btn`, `.wrap`.
-- Fonts: Archivo (headings) + Public Sans (body) in root layout.
+- Fonts: Red Hat Display (headings) and Manrope (body) from `src/lib/fonts.ts`.
 
 ---
 
@@ -174,14 +176,14 @@ Hybrid CSS — do **not** convert existing sections to utility-only Tailwind.
 
 ### Route surface
 
-- `/` — single homepage (`HomePage` with live testimonials from API)
+- `/` — organic homepage (`HomePage` with published testimonials from the selected API)
 
 **API route handlers** (same contract as clients):
 
 - `POST /api/quote`
 - `GET /api/places/autocomplete`, `GET /api/places/details`
 
-No legal pages, promo modal, or partner slug routes in this app.
+The Main Site also owns legal, accessibility and consumer-information pages and its PDF redirects. See the [Main Site map](../../docs/main-site-implementation-map.md) for copy ownership and preview CMS branch details.
 
 ### Styling (main-site)
 
@@ -195,8 +197,8 @@ Tailwind-first with inline `@theme` tokens in `globals.css` (brand blues/yellows
 - Both apps import from `@vantage/api-client` — there is no per-app `lib/vantage/server.ts`.
 - Env: `VANTAGE_API_SECRET` (required), `VANTAGE_API_BASE_URL`, optional `FORM_LEAD_ROUTE`.
 - Uses `x-api-secret` header. **Never** expose the secret or call the backend directly from client components.
-- `getTestimonials()` — cached fetch, returns `[]` on failure (static fallback copy in each app's UI).
-- `createFormLead()` — called from each app's `/api/quote`; lead failure is logged but must not block the estimate response.
+- `getTestimonials()` — cached fetch, returns `[]` on failure. App code owns the display fallback.
+- `createFormLead()` — called from each app's `/api/quote`. The handlers surface capture failure as described in their implementation maps. Top10 can receive a successful HTTP acknowledgement before a durable Form Lead is available.
 
 ## Environment Variables (per app)
 
@@ -223,7 +225,7 @@ Set in `apps/clients/.env` and/or `apps/main-site/.env` (and matching Vercel pro
 | Task | App | Start here |
 |------|-----|------------|
 | Edit partner landing copy / add partner route | clients | `content/*`, `components/sections/*`, `content/partners.ts` |
-| Change phone, license, disclaimer (landings) | clients | `content/site.ts` |
+| Change partner phone, license or disclaimer | clients | `content/partners.ts` for partner phones, `content/site.ts` for business details |
 | Add/edit legal page | clients | `content/legal/<slug>.ts`, `app/<slug>/page.tsx`, `content/navigation.ts` |
 | Edit main site copy (services, FAQ, about) | main-site | `lib/content.ts` |
 | Change quote validation or steps | either | `schemas/quote-form.schema.ts` + quote form component in that app |
@@ -238,4 +240,4 @@ After substantive changes, run `pnpm lint` and `pnpm typecheck` from the monorep
 
 ## Cloud site variations
 
-Start at `docs/cloud-site-variations.md` and the dated evidence in `docs/site-preview-status.md`. These supersede older route/font descriptions above where they differ from current source. Preview API setup is isolated from production; promote source by rebuilding on main, never by promoting a prebuilt preview artifact.
+Start at `docs/cloud-site-variations.md` and the dated evidence in `docs/site-preview-status.md`. Preview API setup is isolated from production. Promote source by rebuilding on main with Production settings.

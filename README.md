@@ -2,12 +2,14 @@
 
 pnpm workspace containing the public marketing Next.js apps and shared packages.
 
+Start with the [website implementation map](docs/website-implementation-map.md) for a route-to-service trace, test commands and environment boundaries. See [agent guidance](AGENTS.md) for the workspace conventions.
+
 ## Structure
 
 ```
 apps/
   clients/     Partner landing pages (Top10, TBM, etc.) → vantagemoves.com
-  main-site/   Vantage organic Main Site → dedicated domain (TBD)
+  main-site/   Vantage organic Main Site → vantagehomemovers.com
 packages/
   api-client/  Server-only vantage-main-server API client
   styles/      Brand tokens, base CSS, Tailwind preset
@@ -18,11 +20,7 @@ packages/
 
 ## Setup
 
-```bash
-pnpm install
-cp .env apps/clients/.env      # if migrating from pre-monorepo root .env
-cp .env apps/main-site/.env
-```
+Run `pnpm install` at the root. For local integration, configure the relevant app with its own approved server environment. Use mocked quote capture for offline checks and see the [environment map](docs/website-implementation-map.md#local-preview-and-production) before sending requests.
 
 ## Development
 

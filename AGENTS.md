@@ -8,6 +8,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-This is a pnpm + Turborepo monorepo. Bundled Next.js docs resolve from each app: `apps/clients/node_modules/next/dist/docs/` and `apps/main-site/node_modules/next/dist/docs/`. Project guidance lives in `.cursor/rules`.
+Start with the [website implementation map](docs/website-implementation-map.md) for both quote flows, upstream intake and environment selection. For a single app use the [Main Site map](docs/main-site-implementation-map.md) or [partner sites map](docs/partner-sites-implementation-map.md).
 
-For website variations and cloud work, read `docs/cloud-site-variations.md`, then `docs/site-preview-status.md`. Preview sites use the isolated website preview API. Never reuse production API credentials or promote a preview build artifact directly to production.
+This is a pnpm + Turborepo monorepo. Run `pnpm dev:main-site` on port 3001 and `pnpm dev:clients` on port 3000. Bundled Next.js docs resolve under each app's `node_modules/next/dist/docs/`. Project guidance lives in [`.cursor/rules`](.cursor/rules/).
+
+For website variations and cloud work, read [cloud variations](docs/cloud-site-variations.md), then [preview status](docs/site-preview-status.md). The isolated website preview API uses `testvantagemovers_sitepreview`. Never reuse production API credentials or promote a preview build artifact directly to production.
