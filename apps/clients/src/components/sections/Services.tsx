@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { CallLink } from "@/components/ui/CallLink";
-import { Button } from "@/components/ui/Button";
 
 export function Services({ phone }: { phone?: string }) {
   return (
@@ -20,7 +19,7 @@ export function Services({ phone }: { phone?: string }) {
               <h3>Long-Distance Moving</h3>
               <p>With our nationwide footprint we have the moving experts and coordinators ready to help you with your long distance moving journey.</p>
               <div className="service-lead__actions">
-                <Button className="btn--primary" href="#quote">Get a Free Quote</Button>
+                <a className="btn btn--primary" href="#quote">Get a Free Quote</a>
                 <CallLink phone={phone} location="services" className="btn btn--outline" />
               </div>
             </div>

@@ -150,7 +150,9 @@ test("policy pages keep their configured idle timer", async ({ page }) => {
   await page.clock.fastForward(10_000);
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await page.clock.fastForward(25_000);
-  await expect(page.getByRole("dialog")).toBeVisible();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("link", { name: "Get a free online quote" })).toHaveAttribute("href", "/#quote");
 });
 
 test("the calendar, pending submission and completed quote suppress automatic offers", async ({ page }) => {

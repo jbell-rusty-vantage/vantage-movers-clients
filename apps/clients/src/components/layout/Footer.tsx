@@ -2,7 +2,6 @@
 
 import { LandingLink } from "./LandingLink";
 import { usePathname } from "next/navigation";
-import { trackEvent, legalEventForHref } from "@/lib/analytics";
 import { site } from "@/content/site";
 import { quickLinks } from "@/content/navigation";
 import { isLandingPath, resolvePartner } from "@/content/partners";
@@ -10,27 +9,22 @@ import { CallLink } from "@/components/ui/CallLink";
 import Image from "next/image";
 
 function FooterLink({ href, label, newTab }: { href: string; label: string; newTab?: boolean }) {
-  const handleClick = () => {
-    const eventName = legalEventForHref(href);
-    if (eventName) trackEvent(eventName, { link_location: "footer" });
-  };
-
   if (newTab) {
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer" onClick={handleClick}>
+      <a href={href} target="_blank" rel="noopener noreferrer">
         {label}
       </a>
     );
   }
   if (href.startsWith("/")) {
     return (
-      <LandingLink href={href} onClick={handleClick}>
+      <LandingLink href={href}>
         {label}
       </LandingLink>
     );
   }
   return (
-    <a href={href} onClick={handleClick}>
+    <a href={href}>
       {label}
     </a>
   );

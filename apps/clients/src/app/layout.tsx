@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
+import { SiteAnalytics } from "@/components/analytics/SiteAnalytics";
 import "./globals.css";
 import { site } from "@/content/site";
 import { LicenseBar } from "@/components/layout/LicenseBar";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PromoProvider } from "@/components/promo/PromoProvider";
-import { BounceTracker } from "@/components/analytics/BounceTracker";
 import { archivo } from "@/lib/fonts";
 
 export const metadata: Metadata = {
@@ -35,9 +33,7 @@ export default function RootLayout({
           {children}
           <Footer />
         </PromoProvider>
-        <BounceTracker />
-        <Analytics />
-        <SpeedInsights />
+        <SiteAnalytics />
       </body>
     </html>
   );

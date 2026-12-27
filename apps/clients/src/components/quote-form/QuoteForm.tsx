@@ -6,7 +6,7 @@ import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { resolvePartnerReference } from "@/lib/partner-reference";
 import { PARTNERS, type PartnerConfig } from "@/content/partners";
-import { quoteFormAnalytics, trackEvent } from "@/lib/analytics";
+import { trackQuote } from "@/lib/analytics";
 import {
   MOVE_SIZES,
   STEP_FIELDS,
@@ -19,14 +19,6 @@ import { promo } from "@/content/promo";
 import { CallLink } from "@/components/ui/CallLink";
 import { usePromo } from "@/components/promo/PromoProvider";
 import { ZipCompletionField } from "./ZipCompletionField";
-
-type StepName = "locations" | "move_details" | "contact_info";
-
-const STEP_ANALYTICS: Record<number, { step_name: StepName; step_number: number }> = {
-  0: { step_name: "locations", step_number: 1 },
-  1: { step_name: "move_details", step_number: 2 },
-  2: { step_name: "contact_info", step_number: 3 },
-};
 
 const steps = ["Location", "Info", "Estimate"];
 const contactFields = [
@@ -54,6 +46,7 @@ export function QuoteForm({ source }: { source: PartnerConfig }) {
 
   const { openPromo, setPromoSuppressed } = usePromo();
   const formStarted = useRef(false);
+  const furthestStep = useRef(0);
   const submitting = useRef(false);
   const legend = useRef<HTMLLegendElement>(null);
   const previousStep = useRef(step);
@@ -86,40 +79,29 @@ export function QuoteForm({ source }: { source: PartnerConfig }) {
         legend.current?.closest(".quote")?.scrollIntoView({ block: "start" });
       }
     }
-    const stepMeta = STEP_ANALYTICS[step];
-    trackEvent("form_step_viewed", {
-      ...quoteFormAnalytics,
-      ...stepMeta,
-    });
-  }, [step]);
+    // Initial visits are counted by Vercel. Count each later step once,
+    // even if the visitor goes back and edits an earlier answer.
+    if (step > furthestStep.current) {
+      furthestStep.current = step;
+      trackQuote(source, { name: "form_step_viewed", step_name: step === 1 ? "move_details" : "contact_info" });
+    }
+  }, [step, source]);
 
   function markFormStarted() {
     if (formStarted.current) return;
     formStarted.current = true;
-    trackEvent("form_started", quoteFormAnalytics);
+    trackQuote(source, { name: "form_started" });
   }
 
   function trackValidationErrors(stepNumber: number) {
-    const stepMeta = STEP_ANALYTICS[stepNumber];
-    const values = getValues();
     for (const fieldName of STEP_FIELDS[stepNumber]) {
-      const fieldError = getFieldState(fieldName).error;
-      if (!fieldError) continue;
-      trackEvent("form_validation_error", {
-        ...quoteFormAnalytics,
-        ...stepMeta,
+      if (!getFieldState(fieldName).error) continue;
+      trackQuote(source, {
+        name: "form_validation_error",
         field_name: fieldName,
-        error_type: values[fieldName] ? "invalid" : "required",
+        error_type: getValues(fieldName) ? "invalid" : "required",
       });
     }
-  }
-
-  function safeQuoteMetadata() {
-    const values = getValues();
-    return {
-      ...quoteFormAnalytics,
-      move_size: values.size || "unknown",
-    };
   }
 
   async function submitQuote() {
@@ -128,7 +110,7 @@ export function QuoteForm({ source }: { source: PartnerConfig }) {
     setPromoSuppressed(true);
     setLoading(true);
     setSubmitError("");
-    trackEvent("form_submit_attempted", safeQuoteMetadata());
+    trackQuote(source, { name: "form_submit_attempted" });
     try {
       const { firstName, lastName, ...quote } = getValues();
       const res = await fetch("/api/quote", {
@@ -146,10 +128,10 @@ export function QuoteForm({ source }: { source: PartnerConfig }) {
       if (!res.ok) throw new Error("Quote request failed");
       const data: QuoteResult = await res.json();
       if (!data.leadCaptured) throw new Error("Lead capture failed");
-      trackEvent("form_submit_success", safeQuoteMetadata());
+      trackQuote(source, { name: "form_submit_success" });
       router.replace(`${pathname.replace(/\/$/, "")}/thank-you`);
     } catch {
-      trackEvent("form_submit_failed", safeQuoteMetadata());
+      trackQuote(source, { name: "form_submit_failed" });
       setSubmitError("Something went wrong. Please try again or give us a call.");
       setPromoSuppressed(false);
       submitting.current = false;
@@ -165,10 +147,6 @@ export function QuoteForm({ source }: { source: PartnerConfig }) {
       trackValidationErrors(step);
       return;
     }
-    trackEvent("form_step_completed", {
-      ...quoteFormAnalytics,
-      ...STEP_ANALYTICS[step],
-    });
     if (step === 2) {
       await submitQuote();
     } else {
@@ -204,7 +182,7 @@ export function QuoteForm({ source }: { source: PartnerConfig }) {
       </div>
 
       <form id="lead-form" method="post" className="quote__form" aria-labelledby="quote-title" noValidate
-        onSubmit={handleNext} onFocusCapture={markFormStarted} onChangeCapture={markFormStarted}
+        onSubmit={handleNext}
         onChange={event => {
           if (!(event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement)) return;
           const name = event.target.name as keyof QuoteFormInput;
@@ -224,7 +202,9 @@ export function QuoteForm({ source }: { source: PartnerConfig }) {
                       label={fieldName === "pickup" ? "Pickup ZIP Code" : "Destination ZIP Code"}
                       fieldName={fieldName}
                       value={field.value}
+                      onUnrecognized={() => trackQuote(source, { name: "zip_not_recognized", field_name: fieldName })}
                       onChange={zip => {
+                        if (zip) markFormStarted();
                         field.onChange(zip);
                         // Selecting a suggestion does not emit a native change event.
                         if (fieldState.error) void trigger(fieldName);
@@ -242,19 +222,12 @@ export function QuoteForm({ source }: { source: PartnerConfig }) {
             <div className="step__fields step__fields--two">
               <div className="field">
                 <label htmlFor="date">Move Date</label>
-                <input type="date" min={minDate} {...fieldProps("date")} {...register("date")}
-                  onFocus={() => trackEvent("calendar_or_date_picker_opened", {
-                    ...quoteFormAnalytics, ...STEP_ANALYTICS[1],
-                  })} />
+                <input type="date" min={minDate} {...fieldProps("date")} {...register("date")} />
                 <p className="field__error" id="date-error" aria-live="polite">{errors.date?.message}</p>
               </div>
               <div className="field">
                 <label htmlFor="size">Move Size</label>
-                <select {...fieldProps("size")} {...register("size", {
-                  onChange: event => trackEvent("lead_quality_signal_selected", {
-                    ...quoteFormAnalytics, ...STEP_ANALYTICS[1], move_size: event.target.value,
-                  }),
-                })}>
+                <select {...fieldProps("size")} {...register("size")}>
                   <option value="" disabled>- Select -</option>
                   {MOVE_SIZES.map(size => <option key={size}>{size}</option>)}
                 </select>

@@ -733,7 +733,7 @@ fieldset { border: 0; min-width: 0; }
   line-height: 1.2;
 }
 
-.section-head h2 {
+.section-head :is(h1, h2) {
   position: relative;
   padding-left: 1.1em;
   font-size: clamp(1.5rem, 0.95rem + 2.6vw, 2.75rem);
@@ -742,10 +742,10 @@ fieldset { border: 0; min-width: 0; }
   line-height: 1.05;
   letter-spacing: -0.024em;
 }
-.section-head h2 .nowrap { white-space: normal; }
-@media (min-width: 900px) { .faq .section-head h2 .nowrap { white-space: nowrap; } }
-.section-head h2::before,
-.section-head h2::after {
+.section-head :is(h1, h2) .nowrap { white-space: normal; }
+@media (min-width: 900px) { .faq .section-head :is(h1, h2) .nowrap { white-space: nowrap; } }
+.section-head :is(h1, h2)::before,
+.section-head :is(h1, h2)::after {
   content: "";
   position: absolute;
   top: 0.13em;
@@ -753,8 +753,8 @@ fieldset { border: 0; min-width: 0; }
   transform: skewX(-9deg);
   transform-origin: 0 100%;
 }
-.section-head h2::before { left: 0; width: 0.2em; background: var(--royal); }
-.section-head h2::after { left: 0.3em; width: 0.08em; background: var(--yellow); }
+.section-head :is(h1, h2)::before { left: 0; width: 0.2em; background: var(--royal); }
+.section-head :is(h1, h2)::after { left: 0.3em; width: 0.08em; background: var(--yellow); }
 
 .section-head__lede {
   margin-top: 16px;
@@ -765,11 +765,11 @@ fieldset { border: 0; min-width: 0; }
 
 @media (min-width: 900px) {
   .section-head__label { margin-bottom: 14px; font-size: 1.0625rem; }
-  .section-head h2 { padding-left: 1.05em; }
+  .section-head :is(h1, h2) { padding-left: 1.05em; }
   /* Headers that share a row with other content sit in a narrower column. */
-  .why .section-head h2,
-  .discounts .section-head h2,
-  .faq .section-head h2 { font-size: clamp(1.875rem, 0.7rem + 2vw, 2.375rem); }
+  .why .section-head :is(h1, h2),
+  .discounts .section-head :is(h1, h2),
+  .faq .section-head :is(h1, h2) { font-size: clamp(1.875rem, 0.7rem + 2vw, 2.375rem); }
 }
 
 /* ---------- Trusted and featured on ---------- */

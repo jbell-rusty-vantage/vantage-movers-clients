@@ -1,13 +1,15 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { promo } from "@/content/promo";
-import { site, telHref } from "@/content/site";
+import { CallLink } from "@/components/ui/CallLink";
 import { Icon } from "@/components/ui/Icon";
 import { useLockBodyScroll } from "@/hooks/useLockBodyScroll";
-import { trackEvent } from "@/lib/analytics";
 
-export function OfferDialog({ onClose, phone = site.phone }: { onClose: () => void; phone?: string }) {
+type OfferProps = { onClose: () => void; phone?: string; isLanding: boolean };
+
+export function OfferDialog({ onClose, phone, isLanding }: OfferProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   useLockBodyScroll(true);
   useEffect(() => {
@@ -23,7 +25,6 @@ export function OfferDialog({ onClose, phone = site.phone }: { onClose: () => vo
   }, []);
 
   function resumeQuote() {
-    trackEvent("cta_clicked", { cta_location: "promo_modal" });
     onClose();
     requestAnimationFrame(() => {
       const form = document.getElementById("quote");
@@ -33,22 +34,26 @@ export function OfferDialog({ onClose, phone = site.phone }: { onClose: () => vo
   }
 
   return (
-    <dialog className="arrival-dialog" ref={dialog} aria-labelledby="offer-title"
-      onCancel={onClose} onClick={(event) => { if (event.target === dialog.current) onClose(); }}>
-      <div className="arrival-dialog__inside">
-        <button type="button" className="arrival-dialog__close" onClick={onClose} aria-label="Close offer"><Icon name="close" /></button>
-        <div className="arrival-dialog__photo">
+    <dialog className="offer" ref={dialog} aria-labelledby="offer-title"
+      onCancel={onClose} onClick={event => { if (event.target === dialog.current) onClose(); }}>
+      <div className="offer__content">
+        <button type="button" className="offer__close" onClick={onClose} aria-label="Close offer">
+          <Icon name="close" />
+        </button>
+        <div className="offer__head">
           <p>New customer offer</p>
-          <h2 id="offer-title">${promo.amount} <em>off</em></h2>
+          <h2 id="offer-title">${promo.amount} off</h2>
           <span>your moving estimate</span>
         </div>
-        <div className="arrival-dialog__body">
+        <div className="offer__body">
           <h3>Claim your savings by phone</h3>
           <p>Mention this offer when you call for your free estimate. Available to new customers only.</p>
-          <a href={telHref(phone)} onClick={() => trackEvent("phone_clicked", { link_location: "promo_modal" })}>
-            <Icon name="phone" size={18} /> Call {phone}
-          </a>
-          <button type="button" onClick={resumeQuote}>Continue with my online quote</button>
+          <CallLink location="promo_modal" phone={phone} className="btn btn--primary" />
+          {isLanding ? (
+            <button className="btn btn--quiet" type="button" onClick={resumeQuote}>Continue with my online quote</button>
+          ) : (
+            <Link className="btn btn--quiet" href="/#quote" onClick={onClose}>Get a free online quote</Link>
+          )}
         </div>
       </div>
     </dialog>

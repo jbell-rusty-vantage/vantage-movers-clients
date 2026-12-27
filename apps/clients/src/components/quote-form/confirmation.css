@@ -1,123 +1,91 @@
-.quote-confirmation {
-  background: var(--cool-white);
-  color: var(--navy);
-  padding-block: clamp(2rem, 5vw, 4.5rem);
-}
-
-.confirmation-intro {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  align-items: center;
-  gap: clamp(2rem, 6vw, 6rem);
-}
-
+/* Reuse the landing hero and route markers, with the call action ahead of the photo. */
+.quote-confirmation .hero__grid { padding-block: 28px 36px; }
+.quote-confirmation .hero__lede { display: block; }
+.quote-confirmation .crop--hero { aspect-ratio: 2; }
+.quote-confirmation .crop--hero img { object-position: 50% 60%; }
+.quote-confirmation .hero__photo { margin-block: 28px 12px; }
 .confirmation-received, .confirmation-trust span {
   display: inline-flex;
   align-items: center;
-  gap: .5rem;
+  gap: 10px;
 }
 
-.confirmation-received {
-  font-weight: 700;
-}
-
+.confirmation-received { margin-bottom: 16px; font-weight: 750; }
 .confirmation-received svg {
-  background: var(--gold);
+  width: 30px;
+  height: 30px;
+  padding: 5px;
+  background: var(--yellow);
   border-radius: 50%;
-  padding: .2rem;
-  width: 1.6rem;
-  height: 1.6rem;
+  stroke-width: 3;
 }
 
-.confirmation-intro h1 {
-  margin-block: .75rem 1rem;
-  font-size: clamp(2.5rem, 5vw, 4.25rem);
-  line-height: 1.03;
-  letter-spacing: -.045em;
-}
-
-.confirmation-intro p:last-child, .confirmation-next li p {
-  max-width: 54ch;
-  color: var(--steel);
-  line-height: 1.6;
-}
-
-.confirmation-photo {
-  position: relative;
-  aspect-ratio: 1.85;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-}
-
-.confirmation-photo img { object-fit: cover; }
-
-.confirmation-next { margin-block: clamp(2rem, 4vw, 3.5rem); }
-.quote-confirmation h2 { font-size: clamp(1.5rem, 3vw, 2.15rem); line-height: 1.15; }
-
-.confirmation-next ol {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.75rem;
-  margin-top: 1.25rem;
-  list-style: none;
-  counter-reset: next-step;
-}
-
-.confirmation-next li {
-  position: relative;
-  padding: .85rem 0 0 2rem;
-  border-top: 1px solid var(--steel-200);
-  counter-increment: next-step;
-}
-
-.confirmation-next li::before {
-  content: counter(next-step, decimal-leading-zero);
+.confirmation-call { margin-top: 24px; }
+.confirmation-call h2 { margin-bottom: 12px; font-size: 1.0625rem; font-stretch: normal; }
+.confirmation-call .btn { padding-inline: 20px; }
+.confirmation-next { margin-top: 28px; }
+.confirmation-next h2 { font-size: clamp(1.4rem, 3vw, 2rem); }
+.confirmation-next ol { margin-top: 22px; }
+.confirmation-next li { position: relative; padding-left: 44px; }
+.confirmation-next li + li { margin-top: 20px; }
+.confirmation-next .steps__dot {
   position: absolute;
   left: 0;
-  color: var(--trust-blue);
-  font-weight: 700;
+  top: -3px;
+  background: var(--yellow);
+  border-color: var(--midnight);
 }
-
-.confirmation-next h3 { font-size: 1.15rem; margin-bottom: .4rem; }
-
-.confirmation-call {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1.25rem;
-  padding: clamp(1.25rem, 3vw, 2.5rem);
-  border-radius: var(--radius-lg);
-  background: var(--navy);
-  color: white;
+.confirmation-next li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 32px;
+  bottom: -10px;
+  left: 13px;
+  border-left: 2px dashed var(--line);
 }
-
-.confirmation-call h2 { color: white; }
-.confirmation-call p { margin-top: .5rem; max-width: 52ch; }
-.confirmation-call .phone {
-  padding: .75rem 1rem;
-  border-radius: var(--radius-sm);
-  background: var(--gold);
-}
-.confirmation-call .phone__icon { width: 1.75rem; height: 1.75rem; }
-.confirmation-call .phone__label { color: var(--navy); margin-bottom: .35rem; }
-
+.confirmation-next p { color: var(--ink-soft); font-size: 1rem; line-height: 1.45; margin-top: 6px; }
 .confirmation-trust {
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   flex-wrap: wrap;
-  gap: .6rem 1.5rem;
-  margin-top: 1.5rem;
-  color: var(--steel);
-  font-size: .875rem;
+  gap: 12px 32px;
+  padding-block: 24px;
+  font-size: .9375rem;
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--line);
 }
+.confirmation-trust svg { width: 20px; height: 20px; color: var(--royal); flex: none; }
 
-.confirmation-trust svg { width: 1.05rem; height: 1.05rem; }
-.confirmation-trust a { color: var(--trust-blue); text-decoration: underline; }
-
-@media (max-width: 759px) {
-  .confirmation-intro, .confirmation-next ol { grid-template-columns: 1fr; gap: 1rem; }
-  .confirmation-photo { aspect-ratio: 3; }
+@media (max-width: 639px) {
+  .confirmation-call .btn { width: 100%; }
   .confirmation-trust { flex-direction: column; align-items: flex-start; }
+}
+@media (min-width: 760px) {
+  .confirmation-next ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .confirmation-next li { padding: 42px 0 0; }
+  .confirmation-next li + li { margin: 0; }
+  .confirmation-next li:not(:last-child)::after {
+    inset: 10px -20px auto 40px;
+    border-top: 2px dashed var(--line);
+    border-left: 0;
+  }
+}
+@media (min-width: 760px) and (max-width: 1079px) {
+  .quote-confirmation .hero__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    column-gap: 32px;
+  }
+  .quote-confirmation .hero__panel { grid-column: 1 / -1; }
+  .quote-confirmation .hero h1 { font-size: 2.375rem; }
+  .quote-confirmation .crop--hero { aspect-ratio: 1; }
+}
+@media (min-width: 1080px) {
+  .quote-confirmation .hero__grid { padding-block: 48px 0; }
+  .quote-confirmation .hero__photo { margin-block: 0; }
+  .quote-confirmation .crop--hero { aspect-ratio: 1.32; }
+  .confirmation-next { margin-bottom: -100px; margin-top: 42px; padding-block: 30px; }
+  .confirmation-trust { padding-top: 138px; padding-bottom: 38px; }
 }

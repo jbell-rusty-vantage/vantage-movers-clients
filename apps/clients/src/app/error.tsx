@@ -21,20 +21,20 @@ export default function Error({
   }, [error]);
 
   return (
-    <div className="statepage">
+    <main className="statepage">
       <h1>Something went wrong</h1>
       <p>
         We hit an unexpected error loading this page. Please try again, or call us and a moving
         specialist will help you right away.
       </p>
       <div className="statepage__actions">
-        <button className="btn" onClick={reset}>
+        <button className="btn btn--outline" onClick={reset}>
           Try again
         </button>
-        <a className="btn btn--gold" href={telHref(phoneNumber)}>
+        <a className="btn btn--primary" href={telHref(phoneNumber)}>
           Call {phoneNumber}
         </a>
       </div>
-    </div>
+    </main>
   );
 }

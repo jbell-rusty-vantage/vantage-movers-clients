@@ -29,7 +29,7 @@ function Block({ block }: { block: LegalBlock }) {
 }
 
 function ContactAction({ action }: { action: LegalContactAction }) {
-  const cls = `p-btn p-btn--${action.variant}`;
+  const cls = action.variant === "gold" ? "btn btn--primary" : "btn btn--outline-light";
   const inner = (
     <>
       {action.label}
@@ -54,7 +54,7 @@ export function PolicyPage({ doc }: { doc: LegalDoc }) {
   return (
     <main>
       <section className="p-hero">
-        <div className="pwrap">
+        <div className="wrap section-head">
           <span className="p-hero__crumb">
             <Link href="/">Home</Link>
             <Icon name="chevronRight" />
@@ -71,7 +71,7 @@ export function PolicyPage({ doc }: { doc: LegalDoc }) {
       </section>
 
       <div className="p-main">
-        <div className="pwrap p-layout">
+        <div className="wrap p-layout">
           <nav className="p-toc" aria-label="Sections">
             <div className="p-toc__label">On this page</div>
             <ol>

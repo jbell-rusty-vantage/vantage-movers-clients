@@ -1,10 +1,12 @@
 @import "tailwindcss";
 @import "@vantage/styles/base.css";
-@import "../styles/primitives.css";
 @import "../styles/quote-form.css";
 @import "../styles/promo.css";
 @import "../styles/landing.css";
 @import "../styles/policy.css";
 
-.statepage .btn { background: var(--royal); color: white; }
-.statepage .btn--gold { background: var(--yellow); color: var(--midnight); }
+.statepage { background: var(--mist); color: var(--midnight); padding-inline: var(--gutter); }
+.statepage h1 { font-stretch: 112%; color: inherit; }
+.statepage p { color: var(--ink-soft); }
+.statepage .spinner { border-color: var(--line); border-top-color: var(--royal); }
+.statepage p a { color: var(--royal); text-decoration: underline; }

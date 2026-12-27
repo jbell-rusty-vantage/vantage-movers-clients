@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState, type Ref } from "react";
-import { trackZipNotRecognized } from "@/lib/analytics";
 
 interface ZipSuggestion {
   zip: string;
@@ -14,6 +13,7 @@ interface ZipCompletionFieldProps {
   fieldName: "pickup" | "dest";
   value: string;
   onChange: (value: string) => void;
+  onUnrecognized: () => void;
   onBlur: () => void;
   inputRef: Ref<HTMLInputElement>;
   error?: string;
@@ -22,7 +22,7 @@ interface ZipCompletionFieldProps {
 const prefixCache = new Map<string, ZipSuggestion[]>();
 
 export function ZipCompletionField({
-  id, label, fieldName, value, onChange, onBlur, inputRef, error,
+  id, label, fieldName, value, onChange, onUnrecognized, onBlur, inputRef, error,
 }: ZipCompletionFieldProps) {
   const prefix = value.slice(0, 3);
   const [result, setResult] = useState<{ prefix: string; rows: ZipSuggestion[] | null }>();
@@ -65,9 +65,9 @@ export function ZipCompletionField({
   useEffect(() => {
     if (unknown && lastUnrecognized.current !== value) {
       lastUnrecognized.current = value;
-      trackZipNotRecognized({ field_name: fieldName, zip: value, suggestion_count: 0 });
+      onUnrecognized();
     }
-  }, [fieldName, unknown, value]);
+  }, [onUnrecognized, unknown, value]);
 
   useEffect(() => {
     if (showList && activeIndex >= 0) {

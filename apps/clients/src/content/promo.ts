@@ -10,5 +10,4 @@ export const promo: PromoConfig = {
   amount: Number(process.env.NEXT_PUBLIC_PROMO_AMOUNT ?? 500),
   inactivitySec: Number(process.env.NEXT_PUBLIC_PROMO_INACTIVITY ?? 35),
   exitIntent: process.env.NEXT_PUBLIC_PROMO_EXIT_INTENT !== "false",
-  urgencyText: "20+ booked a move in the last hour",
 };

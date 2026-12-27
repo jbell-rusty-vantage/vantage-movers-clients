@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { CallLink } from "@/components/ui/CallLink";
-import { Button } from "@/components/ui/Button";
 
 export function Coverage({ phone }: { phone?: string }) {
   return (
@@ -19,7 +18,7 @@ export function Coverage({ phone }: { phone?: string }) {
           <figcaption className="coverage__caption">All 50 states</figcaption>
         </figure>
         <div className="coverage__actions">
-          <Button className="btn--primary" href="#quote">Get a Free Quote</Button>
+          <a className="btn btn--primary" href="#quote">Get a Free Quote</a>
           <CallLink phone={phone} location="coverage" className="coverage__call" />
         </div>
       </div>

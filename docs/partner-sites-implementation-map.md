@@ -31,9 +31,23 @@ Each entry point passes its [partner configuration](../apps/clients/src/content/
 
 ## Owner template V2
 
-The sections use the owner’s layout and photos. The responsive rules are in [landing.css](../apps/clients/src/styles/landing.css). The shared [quote panel](../apps/clients/src/components/quote-form/QuoteForm.tsx) supports both #quote and #quote-form. The previous offer dialog is available from the savings line and the existing inactivity and exit triggers. Native scrolling, IntersectionObserver and CSS transitions handle the review and discount interactions with reduced-motion support.
+The sections use the owner’s layout and photos. The responsive rules are in [landing.css](../apps/clients/src/styles/landing.css). The shared [quote panel](../apps/clients/src/components/quote-form/QuoteForm.tsx) supports both #quote and #quote-form. Landing and policy pages use the same [offer dialog](../apps/clients/src/components/promo/OfferDialog.tsx). The online option resumes the current form on landing pages and links to the root quote from policies. Native scrolling, IntersectionObserver and CSS transitions handle the review and discount interactions with reduced-motion support.
 
 Before promotion confirm the $500 offer, $1,899 qualifying price, tariff note, review verification, award badge and photo rights with the owner. The map routes are illustrative. Test number substitution and call attribution on the actual campaigns separately.
+
+## Vercel measurements
+
+[SiteAnalytics](../apps/clients/src/components/analytics/SiteAnalytics.tsx) uses Vercel Web Analytics and Speed Insights. [Measurement filtering](../apps/clients/src/lib/analytics.ts) strips the query and fragment from measurement URLs. It leaves the browser URL intact for Invoca and lead intake. Vercel supplies visitor counts, pageviews, device type and bounce metrics. Filter to the five entry paths above when reporting acquisition.
+
+| Event | Interpretation |
+| --- | --- |
+| form_started | First nonempty ZIP input per mounted form |
+| form_step_viewed | First arrival at move_details or contact_info per mounted form |
+| form_submit_attempted, form_submit_success, form_submit_failed | Each submission attempt and its outcome. Success requires leadCaptured. A thank-you page visit alone never counts. |
+| phone_clicked | Phone link interaction by location. Separate landing and confirmation using page_type. Use call records to verify actual calls. |
+| form_validation_error, zip_not_recognized | Field and error category only. No entered values. |
+
+Each custom event has source_company and landing_path. For an internal walkthrough, append ?qa=1 to the landing URL (or &qa=1 after existing parameters). This mutes Vercel measurements in that tab until ?qa=0 or tab close. If session storage is unavailable the flag only works on the current URL. The flag does not stop real lead capture, calls or Invoca. Use intercepted submissions for browser checks.
 
 ## Offline checks
 

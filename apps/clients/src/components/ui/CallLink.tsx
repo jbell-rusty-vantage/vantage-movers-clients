@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { trackEvent } from "@/lib/analytics";
+import { trackPhoneClick } from "@/lib/analytics";
 import { telHref } from "@/lib/format";
 import { site } from "@/content/site";
 
@@ -51,7 +51,7 @@ export function CallLink({ phone = site.phone, location, className, variant = "b
       className={className}
       href={telHref(phone)}
       aria-label={variant === "header" ? "Call " + phone : undefined}
-      onClick={() => trackEvent("phone_clicked", { link_location: location })}
+      onClick={() => trackPhoneClick(location)}
     >
       {content}
     </a>

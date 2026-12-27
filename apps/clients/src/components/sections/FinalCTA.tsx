@@ -1,5 +1,4 @@
 import { CallLink } from "@/components/ui/CallLink";
-import { Button } from "@/components/ui/Button";
 
 export function FinalCTA({ phone }: { phone?: string }) {
   return (
@@ -8,7 +7,7 @@ export function FinalCTA({ phone }: { phone?: string }) {
         <div className="close__panel">
           <h2 id="close-title">Ready to Make Your Move?</h2>
           <div className="close__actions">
-            <Button className="btn--primary" href="#quote">Get a Quote</Button>
+            <a className="btn btn--primary" href="#quote">Get a Quote</a>
             <CallLink phone={phone} location="close" className="close__call" />
           </div>
         </div>

@@ -125,7 +125,6 @@ export interface PromoConfig {
   amount: number;
   inactivitySec: number;
   exitIntent: boolean;
-  urgencyText: string;
 }
 
 export interface LegalSection {

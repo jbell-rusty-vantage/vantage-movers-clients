@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/ui/Icon";
-import { Phone } from "@/components/ui/Phone";
+import { CallLink } from "@/components/ui/CallLink";
 import { site } from "@/content/site";
 import "./confirmation.css";
 
@@ -11,47 +11,49 @@ export const confirmationMetadata = {
 };
 
 const nextSteps = [
-  ["Review your move", "Your coordinator reviews your pickup and destination ZIP codes, move date, and move size."],
-  ["Confirm the details", "We’ll call the number you provided to ask what you’re moving and whether you need packing or storage."],
-  ["Talk through your quote", "Your coordinator will explain your moving options and pricing. You decide how you’d like to proceed."],
+  ["Review your move", "We’ll review your route, move date and the size of your home or office."],
+  ["Confirm the details", "Your coordinator will call to ask about your belongings and any packing or storage needs."],
+  ["Talk through your quote", "We’ll explain the price and your options. You decide whether to book."],
 ];
 
 export function QuoteConfirmation({ phone = site.phone }: { phone?: string }) {
   return (
-    <main className="quote-confirmation">
-      <div className="wrap">
-        <section className="confirmation-intro" aria-labelledby="confirmation-title">
-          <div>
-            <p className="confirmation-received"><Icon name="check" size={18} /> Quote request received</p>
+    <main className="landing-page quote-confirmation">
+      <section className="hero" aria-labelledby="confirmation-title">
+        <div className="wrap hero__grid">
+          <div className="hero__text">
+            <p className="confirmation-received"><Icon name="check" /> Quote request received</p>
             <h1 id="confirmation-title">Thank you for choosing Vantage.</h1>
-            <p>A moving coordinator will call you to review your request. Keep your phone nearby so we can talk through the details together.</p>
+            <p className="hero__lede">A moving coordinator will call the number you provided to discuss your free quote.</p>
+            <div className="confirmation-call">
+              <h2>Have questions before we call?</h2>
+              <CallLink phone={phone} location="quote_result" className="btn btn--primary" />
+            </div>
           </div>
-          <div className="confirmation-photo">
-            <Image src="/top10/move-planning-call.webp" alt="" fill sizes="(min-width: 760px) 35vw, 100vw" />
-          </div>
-        </section>
-
-        <section className="confirmation-next" aria-labelledby="next-steps">
-          <h2 id="next-steps">What happens next?</h2>
-          <ol>
-            {nextSteps.map(([title, detail]) => (
-              <li key={title}><h3>{title}</h3><p>{detail}</p></li>
-            ))}
-          </ol>
-        </section>
-
-        <section className="confirmation-call" aria-labelledby="call-title">
-          <div>
-            <h2 id="call-title">Have questions before we call?</h2>
-            <p>Speak with a moving specialist now. Your quote is free, with no obligation to book.</p>
-          </div>
-          <Phone num={phone} label="Speak with a specialist" analyticsLocation="quote_result" />
-        </section>
-        <p className="confirmation-trust">
-          <span><Icon name="shield" /> Licensed moving broker</span>
-          <span><Icon name="truck" /> Coordination with licensed and insured carriers</span>
-          <Link href="/privacy">How we protect your information</Link>
-        </p>
+          <figure className="hero__photo">
+            <div className="crop crop--hero">
+              <Image unoptimized preload src="/landing/couple-with-boxes.jpg" alt="A couple relaxing in their new home."
+                width={743} height={845} />
+            </div>
+          </figure>
+          <section className="hero__panel quote confirmation-next" aria-labelledby="next-steps">
+            <header className="section-head"><h2 id="next-steps">What happens next?</h2></header>
+            <ol>
+              {nextSteps.map(([title, detail], index) => (
+                <li key={title}>
+                  <span className="steps__dot" aria-hidden="true">{index + 1}</span>
+                  <h3>{title}</h3>
+                  <p>{detail}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        </div>
+      </section>
+      <div className="wrap confirmation-trust">
+        <span><Icon name="shield" /> Licensed moving broker</span>
+        <span><Icon name="truck" /> Coordination with licensed and insured carriers</span>
+        <Link href="/privacy">How we protect your information</Link>
       </div>
     </main>
   );

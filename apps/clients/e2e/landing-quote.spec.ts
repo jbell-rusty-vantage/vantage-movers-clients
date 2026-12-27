@@ -86,7 +86,11 @@ for (const [path, width, phone, company, site, logo] of campaigns) {
       name: "Test Customer", email: "test@example.com", phone: "2025550123",
       source_company: company, source_company_site: site, sms_consent: true, ref_no: "campaign-check",
     }]);
-    await expect(page.locator(".confirmation-call a")).toHaveAttribute("href", dial);
+    await expect(page.locator("#confirmation-title")).toBeInViewport();
+    await expect(page.locator(".quote-confirmation .hero__photo img")).toHaveAttribute("src", "/landing/couple-with-boxes.jpg");
+    await expect(page.locator(".confirmation-call a.btn--primary")).toHaveAttribute("href", dial);
+    await expect(page.locator(".site-header__call")).toHaveAttribute("href", dial);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     await expect(page.locator(".confirmation-next li")).toHaveCount(3);
     await expect(page.getByRole("contentinfo").getByRole("link", { name: "Get a Quote" })).toHaveAttribute("href", path + "#quote");
   });
