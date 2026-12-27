@@ -1,33 +1,23 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, Suspense } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Controller, useForm, useWatch } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ChevronLeft } from "lucide-react";
-import { cn } from "@vantage/utils";
-import { telHref } from "@/lib/format";
 import { resolvePartnerReference } from "@/lib/partner-reference";
-import { PARTNERS } from "@/content/partners";
+import { PARTNERS, type PartnerConfig } from "@/content/partners";
 import { quoteFormAnalytics, trackEvent } from "@/lib/analytics";
-import { site } from "@/content/site";
 import {
   MOVE_SIZES,
   STEP_FIELDS,
   emptyQuote,
-  quoteFormSchema,
+  quoteFieldsSchema,
   type QuoteFormInput,
-  type QuoteFormValues,
   type QuoteResult,
 } from "@/schemas/quote-form.schema";
-import { Icon } from "@/components/ui/Icon";
-import { Button } from "@/components/ui/Button";
-import { Input } from "@/components/ui/Input";
-import { Select } from "@/components/ui/Select";
-import { Label } from "@/components/ui/Label";
-import { MoveDatePicker } from "@vantage/ui";
+import { promo } from "@/content/promo";
+import { CallLink } from "@/components/ui/CallLink";
 import { usePromo } from "@/components/promo/PromoProvider";
-import { StepIndicator } from "./StepIndicator";
 import { ZipCompletionField } from "./ZipCompletionField";
 
 type StepName = "locations" | "move_details" | "contact_info";
@@ -38,55 +28,35 @@ const STEP_ANALYTICS: Record<number, { step_name: StepName; step_number: number 
   2: { step_name: "contact_info", step_number: 3 },
 };
 
-function Field({
-  id,
-  label,
-  error,
-  children,
-}: {
-  id: string;
-  label: string;
-  error?: string;
-  children: ReactNode;
-}) {
-  return (
-    <div className={cn("qf__field", error && "has-error")}>
-      <Label htmlFor={id}>{label}</Label>
-      {children}
-      {error && <span className="qf__err">{error}</span>}
-    </div>
-  );
+const steps = ["Location", "Info", "Estimate"];
+const contactFields = [
+  { id: "firstName", label: "First Name", type: "text", autoComplete: "given-name" },
+  { id: "lastName", label: "Last Name", type: "text", autoComplete: "family-name" },
+  { id: "email", label: "Email", type: "email", autoComplete: "email", placeholder: "Email Address" },
+  { id: "phone", label: "Phone", type: "tel", autoComplete: "tel-national", placeholder: "Mobile Number" },
+] as const;
+
+function RememberTop10Reference() {
+  const params = useSearchParams();
+  useEffect(() => {
+    resolvePartnerReference(PARTNERS.top10.sourceCompany, params.get("ref_no"));
+  }, [params]);
+  return null;
 }
 
-export interface QuoteFormProps {
-  compact?: boolean;
-  heading?: string;
-  /** Lead source company sent to the API (from the landing-page URL segment). */
-  sourceCompany?: string;
-  /** Origin site recorded with the lead. */
-  sourceCompanySite?: string;
-  /** Source-specific public phone number for call CTAs. */
-  phone?: string;
-}
-
-export function QuoteForm({ compact, heading = "Receive your free moving quote", sourceCompany, sourceCompanySite, phone }: QuoteFormProps) {
+export function QuoteForm({ source }: { source: PartnerConfig }) {
+  const { sourceCompany, sourceCompanySite, phone } = source;
   const [step, setStep] = useState(0);
   const router = useRouter();
   const pathname = usePathname();
   const [loading, setLoading] = useState(false);
   const [submitError, setSubmitError] = useState("");
 
-  const searchParams = useSearchParams();
-  const { setPromoSuppressed } = usePromo();
+  const { openPromo, setPromoSuppressed } = usePromo();
   const formStarted = useRef(false);
   const submitting = useRef(false);
-  const phoneNumber = phone ?? site.phone;
-
-  useEffect(() => {
-    if (sourceCompany === PARTNERS.top10.sourceCompany) {
-      resolvePartnerReference(sourceCompany, searchParams.get("ref_no"));
-    }
-  }, [searchParams, sourceCompany]);
+  const legend = useRef<HTMLLegendElement>(null);
+  const previousStep = useRef(step);
 
   useEffect(() => () => setPromoSuppressed(false), [setPromoSuppressed]);
 
@@ -96,16 +66,26 @@ export function QuoteForm({ compact, heading = "Receive your free moving quote",
     trigger,
     getValues,
     getFieldState,
-    setValue,
     formState: { errors },
-  } = useForm<QuoteFormInput, unknown, QuoteFormValues>({
-    resolver: zodResolver(quoteFormSchema),
+  } = useForm<QuoteFormInput>({
+    resolver: zodResolver(quoteFieldsSchema),
     defaultValues: emptyQuote,
-    mode: "onTouched",
+    // Blur occurs between pointer-down and click. Removing an error on blur
+    // can shift the next button away from the pointer on narrow screens.
+    mode: "onSubmit",
   });
-  const moveDate = useWatch({ control, name: "date" });
+  const today = new Date();
+  const minDate = [today.getFullYear(), today.getMonth() + 1, today.getDate()]
+    .map(part => String(part).padStart(2, "0")).join("-");
 
   useEffect(() => {
+    if (previousStep.current !== step) {
+      previousStep.current = step;
+      legend.current?.focus({ preventScroll: true });
+      if (window.matchMedia("(max-width: 639px)").matches) {
+        legend.current?.closest(".quote")?.scrollIntoView({ block: "start" });
+      }
+    }
     const stepMeta = STEP_ANALYTICS[step];
     trackEvent("form_step_viewed", {
       ...quoteFormAnalytics,
@@ -150,11 +130,13 @@ export function QuoteForm({ compact, heading = "Receive your free moving quote",
     setSubmitError("");
     trackEvent("form_submit_attempted", safeQuoteMetadata());
     try {
+      const { firstName, lastName, ...quote } = getValues();
       const res = await fetch("/api/quote", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          ...getValues(),
+          ...quote,
+          name: firstName.trim() + " " + lastName.trim(),
           source_company: sourceCompany,
           source_company_site: sourceCompanySite,
           ref_no: resolvePartnerReference(sourceCompany, new URLSearchParams(window.location.search).get("ref_no")),
@@ -178,7 +160,7 @@ export function QuoteForm({ compact, heading = "Receive your free moving quote",
   async function handleNext(e: React.FormEvent) {
     e.preventDefault();
     if (loading) return;
-    const valid = await trigger(STEP_FIELDS[step]);
+    const valid = await trigger(STEP_FIELDS[step], { shouldFocus: true });
     if (!valid) {
       trackValidationErrors(step);
       return;
@@ -194,155 +176,130 @@ export function QuoteForm({ compact, heading = "Receive your free moving quote",
     }
   }
 
+  function fieldProps(id: keyof QuoteFormInput) {
+    return {
+      id,
+      required: true,
+      "aria-invalid": !!errors[id],
+      "aria-describedby": id + "-error",
+    };
+  }
+
   return (
-    <form
-      className={cn("qf", compact && "qf--compact")}
-      onSubmit={handleNext}
-      onFocusCapture={markFormStarted}
-      onChangeCapture={markFormStarted}
-      noValidate
-    >
-      <div className="qf__head">
-        <h2>INSTANT QUOTE</h2>
-        <p>{heading}</p>
+    <div className="quote" id="quote-form">
+      {sourceCompany === PARTNERS.top10.sourceCompany && (
+        <Suspense fallback={null}><RememberTop10Reference /></Suspense>
+      )}
+      <div className="quote__head">
+        <h2 className="quote__title" id="quote-title">Start Your Move</h2>
+        <ol className="steps" aria-label="Form steps">
+          {steps.map((name, index) => (
+            <li key={name} aria-current={step === index ? "step" : undefined}
+              className={"steps__item" + (index === step ? " is-current" : index < step ? " is-done" : "")}>
+              <span className="steps__dot" aria-hidden="true">{index + 1}</span>
+              <span className="steps__name">{name}</span>
+            </li>
+          ))}
+        </ol>
       </div>
 
-      <StepIndicator step={step} />
-
-      <div className={cn("qf__body", step < 2 && "qf__body--pair")}>
-        {step === 0 && (
-          <div className="qf__pane">
-            {(["pickup", "dest"] as const).map((fieldName) => (
-              <Controller
-                key={fieldName}
-                name={fieldName}
-                control={control}
-                render={({ field, fieldState }) => (
-                  <ZipCompletionField
-                    id={`${fieldName}-zip`}
-                    label={fieldName === "pickup" ? "Pickup ZIP code" : "Destination ZIP code"}
-                    fieldName={fieldName}
-                    value={field.value}
-                    onChange={field.onChange}
-                    onBlur={field.onBlur}
-                    inputRef={field.ref}
-                    error={fieldState.error?.message}
-                  />
-                )}
-              />
-            ))}
+      <form id="lead-form" method="post" className="quote__form" aria-labelledby="quote-title" noValidate
+        onSubmit={handleNext} onFocusCapture={markFormStarted} onChangeCapture={markFormStarted}
+        onChange={event => {
+          if (!(event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement)) return;
+          const name = event.target.name as keyof QuoteFormInput;
+          if (name !== "pickup" && name !== "dest" && errors[name]) void trigger(name);
+        }}>
+        <fieldset key={step} className="step" disabled={loading}>
+          <legend className="step__legend" tabIndex={-1} ref={legend}>
+            Step {step + 1} of 3: {steps[step]}
+          </legend>
+          {step === 0 && (
+            <div className="step__fields step__fields--route">
+              {(["pickup", "dest"] as const).map(fieldName => (
+                <Controller key={fieldName} name={fieldName} control={control}
+                  render={({ field, fieldState }) => (
+                    <ZipCompletionField
+                      id={fieldName + "-zip"}
+                      label={fieldName === "pickup" ? "Pickup ZIP Code" : "Destination ZIP Code"}
+                      fieldName={fieldName}
+                      value={field.value}
+                      onChange={zip => {
+                        field.onChange(zip);
+                        // Selecting a suggestion does not emit a native change event.
+                        if (fieldState.error) void trigger(fieldName);
+                      }}
+                      onBlur={field.onBlur}
+                      inputRef={field.ref}
+                      error={fieldState.error?.message}
+                    />
+                  )}
+                />
+              ))}
+            </div>
+          )}
+          {step === 1 && (
+            <div className="step__fields step__fields--two">
+              <div className="field">
+                <label htmlFor="date">Move Date</label>
+                <input type="date" min={minDate} {...fieldProps("date")} {...register("date")}
+                  onFocus={() => trackEvent("calendar_or_date_picker_opened", {
+                    ...quoteFormAnalytics, ...STEP_ANALYTICS[1],
+                  })} />
+                <p className="field__error" id="date-error" aria-live="polite">{errors.date?.message}</p>
+              </div>
+              <div className="field">
+                <label htmlFor="size">Move Size</label>
+                <select {...fieldProps("size")} {...register("size", {
+                  onChange: event => trackEvent("lead_quality_signal_selected", {
+                    ...quoteFormAnalytics, ...STEP_ANALYTICS[1], move_size: event.target.value,
+                  }),
+                })}>
+                  <option value="" disabled>- Select -</option>
+                  {MOVE_SIZES.map(size => <option key={size}>{size}</option>)}
+                </select>
+                <p className="field__error" id="size-error" aria-live="polite">{errors.size?.message}</p>
+              </div>
+            </div>
+          )}
+          {step === 2 && (
+            <div className="step__fields step__fields--four">
+              {contactFields.map(({ id, label, ...props }) => (
+                <div key={id} className="field">
+                  <label htmlFor={id}>{label}</label>
+                  <input {...props} {...fieldProps(id)} {...register(id)} />
+                  <p className="field__error" id={id + "-error"} aria-live="polite">{errors[id]?.message}</p>
+                </div>
+              ))}
+            </div>
+          )}
+          <div className={step ? "step__actions step__actions--split" : "step__actions"}>
+            {step > 0 && (
+              <button type="button" className="btn btn--quiet" onClick={() => {
+                setSubmitError("");
+                setStep(step - 1);
+              }}>Previous</button>
+            )}
+            <button type="submit" className={step ? "btn btn--primary" : "btn btn--primary btn--block"}
+              aria-describedby={step === 2 ? "quote-disclosure" : undefined}>
+              {loading ? "Submitting…" : ["Continue to Move Details", "Next", "Get Quote"][step]}
+            </button>
           </div>
-        )}
+        </fieldset>
+        {submitError && <p className="field__error" role="alert">{submitError}</p>}
+      </form>
 
-        {step === 1 && (
-          <div className="qf__pane">
-            <Field id="date" label="Move Date" error={errors.date?.message}>
-              <MoveDatePicker
-                id="date"
-                variant="clients"
-                value={moveDate}
-                hasError={!!errors.date}
-                placeholder="Select move date"
-                onOpen={() =>
-                  trackEvent("calendar_or_date_picker_opened", {
-                    ...quoteFormAnalytics,
-                    ...STEP_ANALYTICS[1],
-                  })
-                }
-                onChange={(nextDate) =>
-                  setValue("date", nextDate, {
-                    shouldDirty: true,
-                    shouldTouch: true,
-                    shouldValidate: true,
-                  })
-                }
-                onBlur={() => void trigger("date")}
-              />
-            </Field>
-            <Field id="size" label="Move Size" error={errors.size?.message}>
-              <Select
-                id="size"
-                {...register("size", {
-                  onChange: (event) =>
-                    trackEvent("lead_quality_signal_selected", {
-                      ...quoteFormAnalytics,
-                      ...STEP_ANALYTICS[1],
-                      move_size: event.target.value,
-                    }),
-                })}
-              >
-                <option value="" disabled>
-                  Select…
-                </option>
-                {MOVE_SIZES.map((s) => (
-                  <option key={s} value={s}>
-                    {s}
-                  </option>
-                ))}
-              </Select>
-            </Field>
-          </div>
-        )}
-
-        {step === 2 && (
-          <div className="qf__pane">
-            <Field id="name" label="Full name" error={errors.name?.message}>
-              <Input id="name" autoComplete="name" placeholder="Jane Doe" {...register("name")} />
-            </Field>
-            <Field id="phone" label="Phone number" error={errors.phone?.message}>
-              <Input
-                id="phone"
-                type="tel"
-                inputMode="tel"
-                autoComplete="tel"
-                placeholder="(555) 123-4567"
-                {...register("phone")}
-              />
-            </Field>
-            <Field id="email" label="Email address" error={errors.email?.message}>
-              <Input id="email" type="email" autoComplete="email" placeholder="jane@email.com" {...register("email")} />
-            </Field>
-            <p id="quote-disclosure" className="qf__legal">
-              By submitting, you agree to our{" "}
-              <a href="/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a> and allow
-              Vantage Movers to contact you with moving updates, offers, and related information.
-            </p>
-            {submitError && <p className="qf__err" role="alert">{submitError}</p>}
-          </div>
-        )}
+      <div className="quote__foot">
+        <p className="quote__call">
+          {promo.enabled && <><button type="button" aria-haspopup="dialog" disabled={loading} onClick={openPromo}>Save ${promo.amount} Now</button>: </>}
+          <CallLink location="quote_form" phone={phone} variant="inline" />
+        </p>
+        <p className="quote__consent" id="quote-disclosure">
+          By submitting this form, you acknowledge that Vantage Movers may contact you with updates, offers,
+          and information relevant to your moving process. You also agree to our{" "}
+          <a href="/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a>.
+        </p>
       </div>
-      <div className="qf__foot">
-        {step > 0 && (
-          <button
-            type="button"
-            className="qf__back"
-            aria-label="Previous step"
-            onClick={() => setStep(step - 1)}
-            disabled={loading}
-          >
-            <ChevronLeft size={20} aria-hidden="true" />
-          </button>
-        )}
-        <Button
-          type="submit"
-          variant="gold"
-          block
-          disabled={loading}
-          arrow={!loading}
-          aria-describedby={step === 2 ? "quote-disclosure" : undefined}
-        >
-          {loading ? "Submitting…" : step === 2 ? "Get Free Quote" : "Continue"}
-        </Button>
-      </div>
-
-      <p className="qf__help">Or speak to a moving expert directly:</p>
-      <a
-        href={telHref(phoneNumber)}
-        className="qf__phone"
-        onClick={() => trackEvent("phone_clicked", { link_location: "quote_form" })}
-      >
-        <Icon name="phone" /> {phoneNumber}
-      </a>
-    </form>
+    </div>
   );
 }

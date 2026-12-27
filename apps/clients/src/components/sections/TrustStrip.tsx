@@ -1,41 +1,19 @@
 import Image from "next/image";
-import { trustStrip } from "@/content/sections";
-
-export function TrustLogos() {
-  return (
-    <>
-      {trustStrip.logos.map((l) => (
-        <span
-          key={l.src}
-          className={`trustlogo${l.imgClass ? ` trustlogo--${l.imgClass}` : ""}`}
-        >
-          <Image
-            className={`trustlogo__img${l.imgClass ? ` trustlogo__img--${l.imgClass}` : ""}`}
-            src={l.src}
-            alt={l.alt}
-            width={l.width}
-            height={l.height}
-          />
-        </span>
-      ))}
-    </>
-  );
-}
+import type { CSSProperties } from "react";
 
 export function TrustStrip() {
   return (
-    <div className="truststrip">
-      <div className="wrap truststrip__in reveal">
-        <span className="truststrip__label">{trustStrip.label}</span>
-        <div className="truststrip__viewport">
-          {/* Track rendered 3x for a seamless loop. */}
-          <div className="truststrip__track">
-            <TrustLogos />
-            <TrustLogos />
-            <TrustLogos />
-          </div>
-        </div>
+    <section className="featured" aria-labelledby="featured-title">
+      <div className="wrap featured__row">
+        <h2 className="featured__title" id="featured-title">Trusted and featured on:</h2>
+        <ul className="featured__logos">
+          <li><Image unoptimized src="/Top10-New-Logo.svg" width={300} height={54} alt="Top 10 Movers" style={{ "--h": 0.86 } as CSSProperties} /></li>
+          <li><Image unoptimized src="/partnerlogos/tbm_leads.svg" width={190} height={50} alt="Best Moving" style={{ "--h": 1.12 } as CSSProperties} /></li>
+          <li><Image unoptimized src="/partnerlogos/convoice.svg" width={99} height={30} alt="Consumer Voice" style={{ "--h": 1 } as CSSProperties} /></li>
+          <li><Image unoptimized src="/partnerlogos/getmovers.svg" width={456} height={44} alt="Get Movers" style={{ "--h": 0.72 } as CSSProperties} /></li>
+          <li><Image unoptimized src="/landing/best-relocation.png" width={189} height={51} alt="Best Relocation" style={{ "--h": 1.2 } as CSSProperties} /></li>
+        </ul>
       </div>
-    </div>
+    </section>
   );
 }

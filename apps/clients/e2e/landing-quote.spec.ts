@@ -1,125 +1,94 @@
 import { expect, test } from "playwright/test";
 
 test.use({
-  baseURL: "http://127.0.0.1:3000",
+  baseURL: "http://127.0.0.1:" + (process.env.CLIENTS_TEST_PORT || "3000"),
   channel: process.env.PLAYWRIGHT_CHANNEL,
   contextOptions: { reducedMotion: "reduce" },
 });
 
-for (const width of [320, 390, 1280]) {
-  test(`quote fields stay centered on Location and Details and fit on the final step at ${width}px`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto("/#quote", { waitUntil: "networkidle" });
-    await page.evaluate(() => document.fonts.ready.then(() => undefined));
-    await expect(page.locator("#quote").getByRole("heading", { name: "INSTANT QUOTE", exact: true })).toBeVisible();
-    const subtitle = page.locator(".qf__head p");
-    await expect(subtitle).toHaveText("Receive your free moving quote");
-    expect(await subtitle.evaluate(el => {
-      const range = document.createRange();
-      range.selectNodeContents(el);
-      return range.getClientRects().length;
-    })).toBe(1);
-    const forward = page.locator("#quote button[type=submit]");
-    const back = page.getByRole("button", { name: "Previous step" });
-    const checkFieldSpacing = async () => {
-      const gaps = await page.locator("#quote form").evaluate(form => {
-        const pane = form.querySelector(".qf__pane")!.getBoundingClientRect();
-        const progress = form.querySelector(".qf__steps")!.getBoundingClientRect();
-        const actions = form.querySelector(".qf__foot")!.getBoundingClientRect();
-        return [pane.top - progress.bottom, actions.top - pane.bottom];
-      });
-      expect(Math.min(...gaps)).toBeGreaterThan(12);
-      expect(Math.abs(gaps[0] - gaps[1])).toBeLessThan(10);
-    };
-    const geometry = () => forward.evaluate(button => {
-      const form = button.closest("form")!;
-      const back = form.querySelector(".qf__back")?.getBoundingClientRect();
-      const rect = button.getBoundingClientRect();
-      return {
-        top: Math.round(rect.top - form.getBoundingClientRect().top),
-        rowOffset: back ? Math.round(rect.top - back.top) : null,
-        left: Math.round(rect.left),
-        width: Math.round(rect.width),
-      };
-    });
-    await expect(back).toHaveCount(0);
-    const initial = await geometry();
-    await checkFieldSpacing();
-    expect(initial.width).toBe(Math.round((await page.locator(".qf__foot").boundingBox())!.width));
-    await page.getByLabel("Pickup ZIP code").fill("33401");
-    await page.getByLabel("Destination ZIP code").fill("02108");
-    await forward.click();
-    await expect(page.locator('[aria-current="step"]')).toContainText("Details");
-    const date = (await page.getByRole("button", { name: "Select move date" }).boundingBox())!;
-    const size = (await page.locator("#size").boundingBox())!;
-    expect(size.x).toBeCloseTo(date.x, 0);
-    expect(size.y).toBeGreaterThan(date.y + date.height);
-    const details = await geometry();
-    await checkFieldSpacing();
-    expect(details.top).toBe(initial.top);
-    expect(details.rowOffset).toBe(0);
-    await page.getByRole("button", { name: "Select move date" }).click();
-    await page.locator(".vdp__day-btn:enabled").first().click();
-    await page.locator("#size").selectOption("Studio");
-    await forward.click();
-    await expect(forward).toHaveText("Get Free Quote");
-    const body = page.locator("#quote .qf__body");
-    expect(await body.evaluate(el => el.scrollHeight - el.clientHeight)).toBe(0);
-    if (width > 800) {
-      const trust = (await page.locator(".arrival__trust").boundingBox())!;
-      const quote = (await page.locator("#quote").boundingBox())!;
-      const intro = (await page.locator(".arrival__intro").boundingBox())!;
-      const gap = trust.y - intro.y - intro.height;
-      expect(intro.x + intro.width).toBeLessThan(quote.x);
-      expect(gap).toBeGreaterThan(0);
-      expect(gap).toBeLessThanOrEqual(60);
-      expect(Math.abs(trust.y + trust.height - quote.y - quote.height)).toBeLessThan(1);
-    }
-    await back.click();
-    await expect(page.locator("#size")).toHaveValue("Studio");
-    expect(await geometry()).toEqual(details);
-    await back.click();
-    await expect(page.getByLabel("Pickup ZIP code")).toHaveValue("33401");
-    await expect(back).toHaveCount(0);
-    expect(await geometry()).toEqual(initial);
-  });
-}
+const campaigns = [
+  ["/", 1440, "(888) 397-1005", "main_site", "vantagequotes.com", null],
+  ["/top10", 320, "(888) 724-0625", "top10_leads", "vantagemoves.com/top10", "/Top10-New-Logo.svg"],
+  ["/tbm", 390, "(888) 316-4387", "tbm_leads", "vantagequotes.com/tbm", "/partnerlogos/tbm_leads.svg"],
+  ["/tbm-primes", 820, "(888) 308-3612", "tbm_prime_leads", "vantagequotes.com/tbm-primes", "/partnerlogos/tbm_leads.svg"],
+  ["/getmovers", 1080, "(888) 397-1005", "get_movers_leads", "vantagequotes.com/getmovers", "/partnerlogos/getmovers.svg"],
+] as const;
 
-for (const [path, width] of [
-  ["/top10", 320], ["/tbm", 390], ["/tbm-primes", 820], ["/getmovers", 1280], ["/", 1440],
-] as const) {
-  test(`form and hero stay in place through every step on ${path} at ${width}px`, async ({ page }) => {
+for (const [path, width, phone, company, site, logo] of campaigns) {
+  test(path + " keeps the campaign through validation, back, submit and confirmation", async ({ page }) => {
+    const posts: unknown[] = [];
+    await page.route("**/api/quote", route => {
+      posts.push(route.request().postDataJSON());
+      return route.fulfill({ json: { leadCaptured: true } });
+    });
     await page.setViewportSize({ width, height: 900 });
-    await page.goto(`${path}#quote`, { waitUntil: "networkidle" });
-    await page.evaluate(() => document.fonts.ready.then(() => undefined));
-    const form = page.locator("#quote form");
-    const submit = form.locator("button[type=submit]");
-    const bounds = () => page.locator(".arrival, .arrival__intro, #quote form").evaluateAll(elements =>
-      elements.map(el => {
-        const rect = el.getBoundingClientRect();
-        return [rect.left + scrollX, rect.top + scrollY, rect.width, rect.height].map(Math.round);
-      }),
-    );
-    const initial = await bounds();
+    await page.goto(path + "?ref_no=campaign-check", { waitUntil: "networkidle" });
+    const dial = "tel:" + phone.replace(/\D/g, "");
+    const mark = page.locator(".partner-slot");
+    if (logo) await expect(mark).toHaveAttribute("src", logo);
+    else await expect(mark).toHaveCount(0);
+    const calls = page.locator('a[href^="tel:"]');
+    expect(await calls.count()).toBeGreaterThanOrEqual(9);
+    for (const link of await calls.all()) {
+      await expect(link).toHaveAttribute("href", dial);
+      await expect(link).toContainText(phone);
+    }
+    await expect(page.locator('script[src*="invocacdn"]')).toHaveCount(0);
+    const form = page.locator("#lead-form");
+    const submit = form.locator("[type=submit]");
+    const back = form.getByRole("button", { name: "Previous" });
+    const assertFits = async () => {
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+      const box = (await page.locator("#quote").boundingBox())!;
+      for (const control of await form.locator("input, select, button").all()) {
+        const rect = (await control.boundingBox())!;
+        expect(rect.x).toBeGreaterThanOrEqual(box.x);
+        expect(rect.x + rect.width).toBeLessThanOrEqual(box.x + box.width + 1);
+      }
+    };
     await submit.click();
-    await expect(form.locator(".has-error")).toHaveCount(2);
-    expect(await bounds()).toEqual(initial);
-    await page.getByLabel("Pickup ZIP code").fill("33401");
-    await page.getByLabel("Destination ZIP code").fill("02108");
+    await expect(form.locator('[aria-invalid="true"]')).toHaveCount(2);
+    await expect(page.locator("#pickup-zip")).toBeFocused();
+    await assertFits();
+    await page.locator("#pickup-zip").fill("33401");
+    await page.locator("#dest-zip").fill("02108");
     await submit.click();
-    await page.getByRole("button", { name: "Select move date" }).click();
-    expect(await bounds()).toEqual(initial);
-    await page.locator(".vdp__day-btn:enabled").first().click();
+    await expect(page.locator(".step__legend")).toBeFocused();
+    await page.locator("#date").fill("2000-01-01");
+    await submit.click();
+    await expect(page.getByText("Move date can't be in the past")).toBeVisible();
+    await expect(page.getByText("Select a move size")).toBeVisible();
+    await assertFits();
+    await page.locator("#date").fill("2030-11-01");
     await page.locator("#size").selectOption("Studio");
     await submit.click();
-    await expect(submit).toHaveText("Get Free Quote");
-    expect(await bounds()).toEqual(initial);
+    await expect(submit).toHaveText("Get Quote");
     await submit.click();
-    await expect(form.locator(".has-error")).toHaveCount(3);
-    expect(await bounds()).toEqual(initial);
-    await page.getByRole("button", { name: "Previous step" }).click();
+    await expect(form.locator('[aria-invalid="true"]')).toHaveCount(4);
+    await assertFits();
+    await page.locator("#firstName").fill("Test");
+    await back.click();
     await expect(page.locator("#size")).toHaveValue("Studio");
-    expect(await bounds()).toEqual(initial);
+    await expect(page.locator("#date")).toHaveValue("2030-11-01");
+    await back.click();
+    await expect(page.locator("#pickup-zip")).toHaveValue("33401");
+    await submit.click();
+    await expect(submit).toHaveText("Next");
+    await submit.click();
+    await expect(page.locator("#firstName")).toHaveValue("Test");
+    await page.locator("#lastName").fill("Customer");
+    await page.locator("#email").fill("test@example.com");
+    await page.locator("#phone").fill("2025550123");
+    await submit.click();
+    await expect(page).toHaveURL((path === "/" ? "" : path) + "/thank-you");
+    expect(posts).toEqual([{
+      pickup: "33401", dest: "02108", size: "Studio", date: "2030-11-01",
+      name: "Test Customer", email: "test@example.com", phone: "2025550123",
+      source_company: company, source_company_site: site, sms_consent: true, ref_no: "campaign-check",
+    }]);
+    await expect(page.locator(".confirmation-call a")).toHaveAttribute("href", dial);
+    await expect(page.locator(".confirmation-next li")).toHaveCount(3);
+    await expect(page.getByRole("contentinfo").getByRole("link", { name: "Get a Quote" })).toHaveAttribute("href", path + "#quote");
   });
 }
 
@@ -131,6 +100,8 @@ test("pickup and destination share one lookup and accept keyboard and pointer se
   await page.goto("/top10", { waitUntil: "networkidle" });
   const pickup = page.getByRole("combobox", { name: "Pickup ZIP code" });
   const destination = page.getByRole("combobox", { name: "Destination ZIP code" });
+  await page.locator("#lead-form [type=submit]").click();
+  await expect(pickup).toHaveAttribute("aria-invalid", "true");
   await pickup.fill("334");
   const options = page.getByRole("option");
   await expect(options).toHaveCount(5);
@@ -140,37 +111,39 @@ test("pickup and destination share one lookup and accept keyboard and pointer se
   await pickup.press("ArrowDown");
   await pickup.press("Enter");
   await expect(pickup).toHaveValue(/^3342\d$/);
+  await expect(pickup).toHaveAttribute("aria-invalid", "false");
   await destination.fill("334");
   await options.first().click();
   await expect(destination).toHaveValue("33401");
+  await expect(destination).toHaveAttribute("aria-invalid", "false");
   expect(lookups).toHaveLength(1);
   await destination.fill("02108");
   await expect(page.locator("#dest-zip-status")).toHaveText("Boston, MA");
-  await page.getByRole("button", { name: "Continue", exact: true }).click();
-  await expect(page.locator('[aria-current="step"]')).toContainText("Details");
-  await expect(page.getByLabel("Full name")).toBeHidden();
-  await page.getByRole("button", { name: "Continue", exact: true }).click();
+  await page.getByRole("button", { name: "Continue to Move Details", exact: true }).click();
+  await expect(page.locator('[aria-current="step"]')).toContainText("Info");
+  await expect(page.getByLabel("First Name")).toBeHidden();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
   await expect(page.getByText("Pick a move date")).toBeVisible();
-  await page.getByRole("button", { name: "Select move date" }).click();
-  await page.locator(".vdp__day-btn:enabled").first().click();
+  await page.locator("#date").fill("2030-01-01");
   await page.locator("#size").selectOption("Studio");
-  await page.getByRole("button", { name: "Continue", exact: true }).click();
-  await expect(page.locator('[aria-current="step"]')).toContainText("Quote");
-  await expect(page.getByLabel("Full name")).toBeVisible();
-  await page.getByRole("button", { name: "Previous step", exact: true }).click();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await expect(page.locator('[aria-current="step"]')).toContainText("Estimate");
+  await expect(page.getByLabel("First Name")).toBeVisible();
+  await page.getByRole("button", { name: "Previous", exact: true }).click();
   await expect(page.locator("#size")).toHaveValue("Studio");
-  await page.getByRole("button", { name: "Continue", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Get Free Quote" })).toBeVisible();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Get Quote" })).toBeVisible();
   await expect(page.locator("#quote-disclosure a")).toHaveAttribute("href", "/privacy");
   await expect(page.locator("#quote input[type=checkbox]")).toHaveCount(0);
   await page.route("**/api/quote", route => route.fulfill({ json: { leadCaptured: false } }));
-  await page.getByLabel("Full name").fill("Test Customer");
-  await page.getByLabel("Phone number").fill("2025550123");
-  await page.getByLabel("Email address").fill("test@example.com");
-  await page.getByRole("button", { name: "Get Free Quote" }).click();
+  await page.getByLabel("First Name").fill("Test");
+  await page.getByLabel("Last Name").fill("Customer");
+  await page.getByLabel("Phone").fill("2025550123");
+  await page.getByLabel("Email").fill("test@example.com");
+  await page.getByRole("button", { name: "Get Quote" }).click();
   await expect(page.getByRole("alert").filter({ hasText: "Please try again" })).toBeVisible();
-  await expect(page.getByLabel("Email address")).toHaveValue("test@example.com");
-  await expect(page.getByRole("button", { name: "Get Free Quote" })).toBeEnabled();
+  await expect(page.getByLabel("Email")).toHaveValue("test@example.com");
+  await expect(page.getByRole("button", { name: "Get Quote" })).toBeEnabled();
 });
 
 test("mobile landing pages show the intro and quote before the features", async ({ page }) => {
@@ -179,39 +152,41 @@ test("mobile landing pages show the intro and quote before the features", async 
     await page.goto(path);
     const quote = page.locator("#quote");
     await expect(quote.getByLabel("Pickup ZIP code")).toBeInViewport();
-    const intro = (await page.locator(".arrival__intro").boundingBox())!;
+    const intro = (await page.locator(".hero__text").boundingBox())!;
     const form = (await quote.boundingBox())!;
-    const features = (await page.locator(".arrival__trust").boundingBox())!;
+    const features = (await page.locator(".hero__photo").boundingBox())!;
     expect(intro.y + intro.height).toBeLessThan(form.y);
     expect(form.y + form.height).toBeLessThan(features.y);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   }
 });
 
-test("the header and form show the configured phone at mobile width", async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 720 });
-  for (const [path, number] of [
-    ["/", "(888) 397-1005"],
-    ["/top10", "(888) 397-1005"],
-    ["/tbm", "(888) 477-9232"],
-  ]) {
-    await page.goto(path);
-    const header = page.locator(".header .phone");
-    const form = page.locator(".qf__phone");
-    for (const phone of [header, form]) {
-      await expect(phone).toContainText(number);
-      await expect(phone).toHaveAttribute("href", "tel:" + number.replace(/\D/g, ""));
-      const iconColor = path === "/top10" && phone === header ? "rgb(6, 43, 85)" : "rgb(244, 180, 0)";
-      await expect(phone.locator("svg")).toHaveCSS("color", iconColor);
-    }
-    const bounds = await header.boundingBox();
-    expect(bounds).toBeTruthy();
-    expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(320);
-    const confirmationPath = path === "/" ? "/thank-you" : path + "/thank-you";
-    await page.goto(confirmationPath);
-    await expect(page.locator(".confirmation-call a")).toHaveAttribute("href", "tel:" + number.replace(/\D/g, ""));
-    await expect(page.locator(".confirmation-next li")).toHaveCount(3);
-    await expect(page.getByRole("contentinfo").getByRole("link", { name: "Get a Quote" })).toHaveAttribute("href", path + "#quote");
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
-  }
+
+test("Top10 decodes the first ref_no, keeps it across a return, and sends it once", async ({ page }) => {
+  const ref = "Mob_00042+/ab=&%";
+  await page.goto("/top10?utm_source=test&ref_no=" + encodeURIComponent(ref) + "&ref_no=ignore#quote");
+  await expect.poll(async () => {
+    const cookies = await page.context().cookies();
+    return cookies.find(cookie => cookie.name === "vantage_top10_ref")?.value;
+  }).toBe(encodeURIComponent(ref));
+  await page.goto("/top10#quote", { waitUntil: "networkidle" });
+  const posts: string[] = [];
+  await page.route("**/api/quote", route => {
+    posts.push(route.request().postDataJSON().ref_no);
+    return route.fulfill({ json: { leadCaptured: true } });
+  });
+  const submit = page.locator("#lead-form [type=submit]");
+  await page.locator("#pickup-zip").fill("10001");
+  await page.locator("#dest-zip").fill("33101");
+  await submit.click();
+  await page.locator("#date").fill("2030-02-20");
+  await page.locator("#size").selectOption("2 Bedrooms");
+  await submit.click();
+  await page.locator("#firstName").fill("Test");
+  await page.locator("#lastName").fill("Customer");
+  await page.locator("#phone").fill("2025550123");
+  await page.locator("#email").fill("test@example.com");
+  await submit.click();
+  await expect(page).toHaveURL("/top10/thank-you");
+  expect(posts).toEqual([ref]);
 });

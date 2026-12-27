@@ -73,8 +73,8 @@ export function usePromoTrigger({
       if (fired.current || !isForeground()) return;
       if (
         shouldSuppress?.() ||
-        document.activeElement?.closest(".qf, input, textarea, select") ||
-        document.querySelector('.qf [aria-expanded="true"]')
+        document.activeElement?.closest("#quote, input, textarea, select") ||
+        document.querySelector('#quote [aria-expanded="true"]')
       ) {
         schedule();
         return;

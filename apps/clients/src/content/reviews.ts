@@ -1,59 +1,53 @@
 import type { Review } from "@/types";
 
-export const reviewsIntro = {
-  eyebrow: "REAL CUSTOMERS. REAL EXPERIENCES.",
-  title: "Trusted to Move What Matters.",
-};
-
+// Fallback reviews supplied with the owner's V2 template.
 export const reviews: Review[] = [
   {
-    // Published BBB testimonial and star rating from https://vantagemoves.com/top10#reviews
-    name: "Benz B",
-    detail: "Jun 2026",
-    text: "Amazing team! Amazing job well done! Quick and seamless! Thank you! We will for sure hire you all again!",
+    name: "Ava F",
+    text: "Daniel and Camilo were great! Very nice and careful with my items.",
     rating: 5,
-    bbbReview: true,
+    detail: "Verified Review",
   },
   {
-    name: "Marcus T.",
-    detail: "Austin → Denver",
+    name: "Kevin W",
+    text: "We moved out of state, and it was good with their rep that assisted us. The move was a large van line, and the moving crew was nice.",
     rating: 5,
-    text: "I had a great experience. I paid close attention to the contract and there were no surprises. All parties were professional, communicative, and I was able to schedule exactly when I needed.",
+    detail: "Verified Review",
   },
   {
-    name: "Priya N.",
-    detail: "Seattle → Boston",
+    name: "Mckenna J",
+    text: "Thank you vantage for helping me move across county. They were amazing and helped make my move very easy",
     rating: 5,
-    text: "The staff were friendly, responsive, and efficient. They helped make a complicated long-distance move feel much more manageable.",
+    detail: "Verified Review",
   },
   {
-    name: "Devon & Alyssa",
-    detail: "Tampa → Nashville",
+    name: "Hadeel B",
+    text: "Thank you for sending the best moving service, they did a great job",
     rating: 5,
-    text: "From the first person I spoke to through customer service follow-up, Vantage kept communication clear from the first call to delivery day.",
+    detail: "Verified Review",
   },
   {
-    name: "Renee K.",
-    detail: "Chicago → Phoenix",
+    name: "Porsche A",
+    text: "Best movers and Vantage was very professional and nice. They were quick and reliable.",
     rating: 5,
-    text: "They helped coordinate a packed schedule across two time zones and kept me informed as the move details came together. Genuinely impressed.",
+    detail: "Verified Review",
   },
   {
-    name: "Hassan M.",
-    detail: "Atlanta → Dallas",
+    name: "Loretta E",
+    text: "Early arrival great job with packing up only thing was payment option we we cleared up would recommend them 100%",
     rating: 5,
-    text: "Clear pricing up front and a specialist who actually picked up the phone every time I called. That kind of communication made a stressful move feel manageable.",
+    detail: "Verified Review",
   },
   {
-    name: "The Okafor Family",
-    detail: "Newark → Charlotte",
+    name: "Nicholas A",
+    text: "They were quick, professional and thorough. Highly recommended! We could not be happier.",
     rating: 5,
-    text: "Moving three kids and a house full of furniture sounded impossible. The crew was careful, fast, and kind. We'd absolutely use Vantage again.",
+    detail: "Verified Review",
   },
   {
-    name: "Lena V.",
-    detail: "Portland → Salt Lake City",
+    name: "Bryant S",
+    text: "Leo’s and team do an excellent job and also have wonderful customer service. I was very pleased with what they did",
     rating: 5,
-    text: "From the first quote to delivery day, the process was clear and easy to follow. I appreciated having someone available when questions came up.",
+    detail: "Verified Review",
   },
 ];

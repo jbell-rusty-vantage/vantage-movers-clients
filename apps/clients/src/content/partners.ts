@@ -1,5 +1,3 @@
-import type { CSSProperties } from "react";
-
 /**
  * Lead-source / partner configuration.
  *
@@ -36,8 +34,8 @@ export interface PartnerConfig {
   logoWidth?: number;
   /** Intrinsic logo height (px) for next/image. */
   logoHeight?: number;
-  /** Optional header-only sizing tweaks for unusually shaped partner logos. */
-  logoStyle?: CSSProperties;
+  /** Public Invoca tag, loaded only on the campaign landing page. */
+  invocaTagId?: string;
   /** Accessible label for the partner logo. */
   alt?: string;
 }
@@ -50,12 +48,12 @@ export const MAIN_SITE: PartnerConfig = {
   phone: "(888) 397-1005",
 };
 
-const top10Logo = {
-  logo: "/Top10-New-Logo.svg",
-  logoWidth: 300,
-  logoHeight: 54,
-  logoStyle: { width: "clamp(5rem, 16vw, 8rem)", maxWidth: "100%" },
-  alt: "Top 10 Movers",
+const tbmBrand = {
+  logo: "/partnerlogos/tbm_leads.svg",
+  logoWidth: 190,
+  logoHeight: 50,
+  alt: "Best Moving",
+  invocaTagId: "2054/1311993143",
 };
 
 export const PARTNERS: Record<string, PartnerConfig> = {
@@ -64,25 +62,28 @@ export const PARTNERS: Record<string, PartnerConfig> = {
     name: "TBM",
     sourceCompany: "tbm_leads",
     sourceCompanySite: "vantagequotes.com/tbm",
-    logo: "/partnerlogos/tbm_leads.svg",
-    logoWidth: 190,
-    logoHeight: 50,
-    alt: "TBM",
+    phone: "(888) 316-4387",
+    ...tbmBrand,
   },
   "tbm-primes": {
     slug: "tbm-primes",
     name: "TBM Prime",
     sourceCompany: "tbm_prime_leads",
     sourceCompanySite: "vantagequotes.com/tbm-primes",
-    ...top10Logo,
+    phone: "(888) 308-3612",
+    ...tbmBrand,
   },
   top10: {
     slug: "top10",
     name: "Top 10",
     sourceCompany: "top10_leads",
     sourceCompanySite: "vantagemoves.com/top10",
-    phone: "(888) 397-1005",
-    ...top10Logo,
+    phone: "(888) 724-0625",
+    invocaTagId: "1666/0059077809",
+    logo: "/Top10-New-Logo.svg",
+    logoWidth: 300,
+    logoHeight: 54,
+    alt: "Top 10 Movers",
   },
   getmovers: {
     slug: "getmovers",
@@ -91,9 +92,9 @@ export const PARTNERS: Record<string, PartnerConfig> = {
     sourceCompanySite: "vantagequotes.com/getmovers",
     logo: "/partnerlogos/getmovers.svg",
     phone: "(888) 397-1005",
-    logoWidth: 207,
-    logoHeight: 20,
-    logoStyle: { height: "auto", width: "190px" },
+    logoWidth: 456,
+    logoHeight: 44,
+    invocaTagId: "2009/2140176962",
     alt: "GetMovers",
   },
 };
