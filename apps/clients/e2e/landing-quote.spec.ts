@@ -100,6 +100,8 @@ test("pickup and destination share one lookup and accept keyboard and pointer se
   await page.goto("/top10", { waitUntil: "networkidle" });
   const pickup = page.getByRole("combobox", { name: "Pickup ZIP code" });
   const destination = page.getByRole("combobox", { name: "Destination ZIP code" });
+  await page.locator("#lead-form [type=submit]").click();
+  await expect(pickup).toHaveAttribute("aria-invalid", "true");
   await pickup.fill("334");
   const options = page.getByRole("option");
   await expect(options).toHaveCount(5);
@@ -109,9 +111,11 @@ test("pickup and destination share one lookup and accept keyboard and pointer se
   await pickup.press("ArrowDown");
   await pickup.press("Enter");
   await expect(pickup).toHaveValue(/^3342\d$/);
+  await expect(pickup).toHaveAttribute("aria-invalid", "false");
   await destination.fill("334");
   await options.first().click();
   await expect(destination).toHaveValue("33401");
+  await expect(destination).toHaveAttribute("aria-invalid", "false");
   expect(lookups).toHaveLength(1);
   await destination.fill("02108");
   await expect(page.locator("#dest-zip-status")).toHaveText("Boston, MA");
@@ -155,4 +159,34 @@ test("mobile landing pages show the intro and quote before the features", async 
     expect(form.y + form.height).toBeLessThan(features.y);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   }
+});
+
+
+test("Top10 decodes the first ref_no, keeps it across a return, and sends it once", async ({ page }) => {
+  const ref = "Mob_00042+/ab=&%";
+  await page.goto("/top10?utm_source=test&ref_no=" + encodeURIComponent(ref) + "&ref_no=ignore#quote");
+  await expect.poll(async () => {
+    const cookies = await page.context().cookies();
+    return cookies.find(cookie => cookie.name === "vantage_top10_ref")?.value;
+  }).toBe(encodeURIComponent(ref));
+  await page.goto("/top10#quote", { waitUntil: "networkidle" });
+  const posts: string[] = [];
+  await page.route("**/api/quote", route => {
+    posts.push(route.request().postDataJSON().ref_no);
+    return route.fulfill({ json: { leadCaptured: true } });
+  });
+  const submit = page.locator("#lead-form [type=submit]");
+  await page.locator("#pickup-zip").fill("10001");
+  await page.locator("#dest-zip").fill("33101");
+  await submit.click();
+  await page.locator("#date").fill("2030-02-20");
+  await page.locator("#size").selectOption("2 Bedrooms");
+  await submit.click();
+  await page.locator("#firstName").fill("Test");
+  await page.locator("#lastName").fill("Customer");
+  await page.locator("#phone").fill("2025550123");
+  await page.locator("#email").fill("test@example.com");
+  await submit.click();
+  await expect(page).toHaveURL("/top10/thank-you");
+  expect(posts).toEqual([ref]);
 });

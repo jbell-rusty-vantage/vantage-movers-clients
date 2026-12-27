@@ -69,6 +69,12 @@ export function ZipCompletionField({
     }
   }, [fieldName, unknown, value]);
 
+  useEffect(() => {
+    if (showList && activeIndex >= 0) {
+      document.getElementById(id + "-option-" + activeIndex)?.scrollIntoView({ block: "nearest" });
+    }
+  }, [activeIndex, id, showList]);
+
   function select(zip: string) {
     onChange(zip);
     setActiveIndex(-1);

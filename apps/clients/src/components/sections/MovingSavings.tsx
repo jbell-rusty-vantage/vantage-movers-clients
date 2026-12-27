@@ -10,8 +10,14 @@ export function MovingSavings({ phone }: { phone?: string }) {
     if (!element || !("IntersectionObserver" in window)) return;
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
-      element.classList.add("is-visible");
       observer.disconnect();
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      Array.from(element.children).forEach((tag, index) => {
+        tag.animate(
+          [{ opacity: 0, translate: "0 12px" }, { opacity: 1, translate: "0 0" }],
+          { duration: 400, delay: index * 80, easing: "ease-out", fill: "backwards" },
+        );
+      });
     }, { rootMargin: "0px 0px -4% 0px" });
     observer.observe(element);
     return () => observer.disconnect();
@@ -25,9 +31,22 @@ export function MovingSavings({ phone }: { phone?: string }) {
           <h2 id="discounts-title">More Reasons to Move <span className="nowrap">With Vantage.</span></h2>
         </header>
         <ul ref={list} className="discounts__list">
-          <li className="tag"><span className="tag__eyelet" aria-hidden="true"></span><span className="tag__name">Senior</span> <span className="tag__kind">Discount</span></li>
-          <li className="tag"><span className="tag__eyelet" aria-hidden="true"></span><span className="tag__name">Military &amp; Veteran</span> <span className="tag__kind">Discount</span></li>
-          <li className="tag"><span className="tag__eyelet" aria-hidden="true"></span><span className="tag__name">New Customer</span> <span className="tag__kind">Discount</span></li>
+          {["Senior", "Military & Veteran", "New Customer"].map(name => (
+            <li key={name} className="tag"
+              onPointerUp={event => {
+                // Touch scrolling cancels the pointer before release. Only animate taps.
+                if (event.pointerType === "touch" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                  event.currentTarget.classList.add("is-tapped");
+                }
+              }}
+              onAnimationEnd={event => {
+                if (event.animationName === "tag-wobble") event.currentTarget.classList.remove("is-tapped");
+              }}>
+              <span className="tag__eyelet" aria-hidden="true" />
+              <span className="tag__name">{name}</span>{" "}
+              <span className="tag__kind">Discount</span>
+            </li>
+          ))}
         </ul>
         <div className="discounts__call">
           <p className="discounts__offer">Speak with a move coordinator about the savings available for your move.</p>

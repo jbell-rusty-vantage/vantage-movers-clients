@@ -81,7 +81,10 @@ export function QuoteForm({ source }: { source: PartnerConfig }) {
   useEffect(() => {
     if (previousStep.current !== step) {
       previousStep.current = step;
-      legend.current?.focus();
+      legend.current?.focus({ preventScroll: true });
+      if (window.matchMedia("(max-width: 639px)").matches) {
+        legend.current?.closest(".quote")?.scrollIntoView({ block: "start" });
+      }
     }
     const stepMeta = STEP_ANALYTICS[step];
     trackEvent("form_step_viewed", {
@@ -200,12 +203,12 @@ export function QuoteForm({ source }: { source: PartnerConfig }) {
         </ol>
       </div>
 
-      <form id="lead-form" className="quote__form" aria-labelledby="quote-title" noValidate
+      <form id="lead-form" method="post" className="quote__form" aria-labelledby="quote-title" noValidate
         onSubmit={handleNext} onFocusCapture={markFormStarted} onChangeCapture={markFormStarted}
         onChange={event => {
           if (!(event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement)) return;
           const name = event.target.name as keyof QuoteFormInput;
-          if (errors[name]) void trigger(name);
+          if (name !== "pickup" && name !== "dest" && errors[name]) void trigger(name);
         }}>
         <fieldset key={step} className="step" disabled={loading}>
           <legend className="step__legend" tabIndex={-1} ref={legend}>
@@ -221,7 +224,11 @@ export function QuoteForm({ source }: { source: PartnerConfig }) {
                       label={fieldName === "pickup" ? "Pickup ZIP Code" : "Destination ZIP Code"}
                       fieldName={fieldName}
                       value={field.value}
-                      onChange={field.onChange}
+                      onChange={zip => {
+                        field.onChange(zip);
+                        // Selecting a suggestion does not emit a native change event.
+                        if (fieldState.error) void trigger(fieldName);
+                      }}
                       onBlur={field.onBlur}
                       inputRef={field.ref}
                       error={fieldState.error?.message}

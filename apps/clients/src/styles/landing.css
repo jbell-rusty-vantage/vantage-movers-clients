@@ -241,6 +241,13 @@ fieldset { border: 0; min-width: 0; }
 }
 .site-header__call-word { display: none; } /* phones: the icon and the number */
 
+@media (max-width: 479px) {
+  .site-header__row { padding-block: 7px; gap: 6px; }
+  .site-header__brand { gap: 6px; }
+  .site-header__logo { padding-right: 6px; }
+  .site-header__call { padding-inline: 8px; }
+  .partner-slot { width: clamp(70px, 21vw, 94px); }
+}
 @media (max-width: 359px) {
   .site-header__call-word { display: inline; }
   .site-header__call-number { display: none; }
@@ -492,6 +499,8 @@ fieldset { border: 0; min-width: 0; }
 .steps__item.is-current .steps__dot { border-color: var(--midnight); background: var(--yellow); color: var(--midnight); }
 
 @media (max-width: 639px) {
+  /* The tracker already names the current step. Keep the legend for screen readers. */
+  .step__legend,
   .steps__item:not(.is-current) .steps__name {
     position: absolute;
     width: 1px;
@@ -1347,7 +1356,14 @@ fieldset { border: 0; min-width: 0; }
 
 /* Narrow phones: keep the first-step button on one line. */
 @media (max-width: 379px) {
+  :root { --gutter: 14px; }
+  .quote { padding: 15px 14px; }
   .quote .btn--block { padding-inline: 10px; font-size: 1rem; }
+  .step__actions--split .btn--primary { padding-inline: 14px; }
+  .service { grid-template-columns: 82px minmax(0, 1fr); gap: 12px; padding: 12px; }
+  .service img { width: 82px; height: 88px; }
+  .service p { line-height: 1.4; }
+  .tag { font-size: 1rem; padding-right: 12px; font-stretch: 100%; }
 }
 
 
@@ -1373,17 +1389,46 @@ fieldset { border: 0; min-width: 0; }
 .hero__call-note { font-size: 1rem; font-weight: 500; line-height: 1.35; color: var(--ink-soft); }
 
 .hero__panel { scroll-margin-top: 14px; }
+@media (max-width: 639px) {
+  .quote__call { font-size: clamp(.9375rem, 4.2vw, 1.0625rem); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; }
+  .quote__call a, .quote__call button { display: inline-flex; align-items: center; min-height: 44px; }
+  .quote__call a { margin-left: .3em; gap: .25em; }
+  .quote__foot { margin-top: 8px; }
+  .quote__consent { margin-top: 4px; }
+  .site-footer__links a { padding-block: 11px; }
+  .field input, .field select { scroll-margin-block: 20px; }
+}
+@media (min-width: 900px) and (max-width: 1099px) {
+  .discounts__grid { column-gap: 40px; }
+  .discounts__list .tag { min-width: 340px; }
+  .tag:nth-child(2) { margin-left: 32px; }
+  .tag:nth-child(3) { margin-left: 64px; }
+}
 @media (prefers-reduced-motion: no-preference) {
-  .discounts__list.is-visible .tag { animation: tag-entrance .4s ease-out backwards; }
-  .discounts__list.is-visible .tag:nth-child(2) { animation-delay: .08s; }
-  .discounts__list.is-visible .tag:nth-child(3) { animation-delay: .16s; }
-  @keyframes tag-entrance {
-    from { opacity: 0; transform: translateY(12px); }
+  .tag {
+    transition: scale .2s ease-out, translate .2s ease-out;
+    --tag-zoom: 1.035;
+  }
+  .tag__eyelet { transition: transform .2s, border-color .2s; }
+  .discounts__list .tag.is-tapped {
+    animation: tag-wobble .48s ease-in-out;
+    scale: var(--tag-zoom);
+    translate: 0 -3px;
+  }
+  .tag.is-tapped .tag__eyelet { transform: scale(1.18); border-color: var(--eyelet-hot); }
+  @keyframes tag-wobble {
+    0%, 100% { transform: rotate(0); }
+    24% { transform: rotate(-1.55deg); }
+    49% { transform: rotate(1.2deg); }
+    71% { transform: rotate(-.65deg); }
+    88% { transform: rotate(.3deg); }
   }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .tag { transition: transform .6s cubic-bezier(.22, 1.65, .42, 1); }
-  .tag:hover { transform: translateY(-5px) rotate(1.8deg); transition-duration: .22s; }
-  .tag__eyelet { transition: transform .22s, border-color .22s; }
-  .tag:hover .tag__eyelet { transform: scale(1.22); border-color: var(--eyelet-hot, #ffd45c); }
+  .discounts__list .tag:hover {
+    animation: tag-wobble .48s ease-in-out;
+    scale: var(--tag-zoom);
+    translate: 0 -3px;
+  }
+  .tag:hover .tag__eyelet { transform: scale(1.18); border-color: var(--eyelet-hot); }
 }
