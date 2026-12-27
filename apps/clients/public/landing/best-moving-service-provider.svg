@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" width="260" height="260" font-family="Archivo, Arial, Helvetica, sans-serif" role="img" aria-label="Best Moving Service Provider">
+  <defs>
+    <clipPath id="seal-inner"><circle cx="122" cy="138" r="80"/></clipPath>
+    <clipPath id="seal-ring"><path clip-rule="evenodd" d="M18 138a104 104 0 1 0 208 0a104 104 0 1 0-208 0zM42 138a80 80 0 1 0 160 0a80 80 0 1 0-160 0z"/></clipPath>
+    <clipPath id="seal-outside"><path clip-rule="evenodd" d="M0 0h260v260H0zM6 138a116 116 0 1 0 232 0a116 116 0 1 0-232 0z"/></clipPath>
+  </defs>
+  <circle cx="122" cy="138" r="116" fill="#fff"/>
+  <circle cx="122" cy="138" r="104" fill="#bcdcf2"/>
+  <circle cx="122" cy="138" r="80" fill="#fff"/>
+  <g fill="none" stroke-width="30" stroke-linejoin="miter">
+    <path d="M66 112l44 52L236 14" stroke="#cfe6f6" clip-path="url(#seal-inner)"/>
+    <path d="M66 112l44 52L236 14" stroke="#fff" clip-path="url(#seal-ring)"/>
+    <path d="M66 112l44 52L236 14" stroke="#bcdcf2" opacity="0.85" clip-path="url(#seal-outside)"/>
+  </g>
+  <text x="122" y="143" text-anchor="middle" textLength="170" lengthAdjust="spacingAndGlyphs" fill="#06204a" font-size="68" font-weight="900" style="font-stretch:100%">BEST</text>
+  <text x="122" y="169" text-anchor="middle" textLength="166" lengthAdjust="spacingAndGlyphs" fill="#024799" font-size="21" font-weight="800" style="font-stretch:88%">MOVING SERVICE</text>
+  <text x="122" y="192" text-anchor="middle" textLength="100" lengthAdjust="spacingAndGlyphs" fill="#024799" font-size="21" font-weight="800" style="font-stretch:88%">PROVIDER</text>
+</svg>

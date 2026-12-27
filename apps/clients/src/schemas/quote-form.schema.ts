@@ -50,15 +50,22 @@ export const quoteFormSchema = z.object({
   email: z.string().trim().regex(EMAIL_RE, "Enter a valid email"),
 });
 
-export type QuoteFormInput = z.input<typeof quoteFormSchema>;
+// The website collects separate names. The intake API still accepts a single name.
+export const quoteFieldsSchema = quoteFormSchema.omit({ name: true }).extend({
+  firstName: z.string().trim().min(1, "Enter your first name"),
+  lastName: z.string().trim().min(1, "Enter your last name"),
+});
+
+export type QuoteFormInput = z.input<typeof quoteFieldsSchema>;
 export type QuoteFormValues = z.output<typeof quoteFormSchema>;
 
-export const emptyQuote: QuoteFormValues = {
+export const emptyQuote: QuoteFormInput = {
   pickup: "",
   dest: "",
   date: "",
   size: "" as QuoteFormValues["size"],
-  name: "",
+  firstName: "",
+  lastName: "",
   phone: "",
   email: "",
 };
@@ -67,7 +74,7 @@ export const emptyQuote: QuoteFormValues = {
 export const STEP_FIELDS: Record<number, (keyof QuoteFormInput)[]> = {
   0: ["pickup", "dest"],
   1: ["date", "size"],
-  2: ["name", "phone", "email"],
+  2: ["firstName", "lastName", "email", "phone"],
 };
 
 export interface QuoteResult {

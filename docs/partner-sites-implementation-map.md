@@ -1,32 +1,39 @@
 # Partner landing pages and quote capture
 
-Source baseline `f603587` on local `main`. The partner app is `@vantage/clients` in [apps/clients](../apps/clients/AGENTS.md), with local port 3000. Its root is another landing page in this app. The organic site lives in the monorepo's separate `@vantage/main-site` app.
+The partner app is `@vantage/clients` in [apps/clients](../apps/clients/AGENTS.md), with local port 3000. Its root is another landing page in this app. The organic site lives in the monorepo's separate `@vantage/main-site` app.
 
 ## Landing pages, phone and attribution
 
-Each entry point passes its [partner configuration](../apps/clients/src/content/partners.ts) and server-fetched testimonials to [LandingPage](../apps/clients/src/components/LandingPage.tsx). That component owns the shared hero, trust strip, offers, reviews, service sections, FAQ and final CTA. [Hero](../apps/clients/src/components/sections/Hero.tsx) supplies the selected source and phone to QuoteForm.
+Each entry point passes its [partner configuration](../apps/clients/src/content/partners.ts) and server-fetched testimonials to [LandingPage](../apps/clients/src/components/LandingPage.tsx). That component owns the shared hero, featured logos, services, reviews, differentiators, coverage map, savings, FAQ and final CTA. [Hero](../apps/clients/src/components/sections/Hero.tsx) supplies the selected source and phone to QuoteForm.
 
 | Entry point | `source_company` | `source_company_site` | Configured sales phone |
 | --- | --- | --- | --- |
 | [`/`](../apps/clients/src/app/page.tsx) | `main_site` | `vantagequotes.com` | (888) 397-1005 |
-| [`/top10`](../apps/clients/src/app/top10/page.tsx) | `top10_leads` | `vantagemoves.com/top10` | (888) 397-1005 |
-| [`/tbm`](../apps/clients/src/app/tbm/page.tsx) | `tbm_leads` | `vantagequotes.com/tbm` | (888) 477-9232 via site default |
-| [`/tbm-primes`](../apps/clients/src/app/tbm-primes/page.tsx) | `tbm_prime_leads` | `vantagequotes.com/tbm-primes` | (888) 477-9232 via site default |
+| [`/top10`](../apps/clients/src/app/top10/page.tsx) | `top10_leads` | `vantagemoves.com/top10` | (888) 724-0625 |
+| [`/tbm`](../apps/clients/src/app/tbm/page.tsx) | `tbm_leads` | `vantagequotes.com/tbm` | (888) 316-4387 |
+| [`/tbm-primes`](../apps/clients/src/app/tbm-primes/page.tsx) | `tbm_prime_leads` | `vantagequotes.com/tbm-primes` | (888) 308-3612 |
 | [`/getmovers`](../apps/clients/src/app/getmovers/page.tsx) | `get_movers_leads` | `vantagequotes.com/getmovers` | (888) 397-1005 |
 
-- [Header](../apps/clients/src/components/layout/Header.tsx), [Footer](../apps/clients/src/components/layout/Footer.tsx) and [PromoProvider](../apps/clients/src/components/promo/PromoProvider.tsx) independently resolve the route for branding and phone links. The root has no partner logo, and TBM Prime uses the Top10 logo. [Phone](../apps/clients/src/components/ui/Phone.tsx) formats the dial target and records phone-click analytics. Top10 uses the `call-now` header variant and injects its Invoca loader only on `vantagemoves.com/top10` with an optional trailing slash. The checked-in number is the fallback. Matching a live call in Invoca and RingCentral requires separate provider evidence.
+- [Header](../apps/clients/src/components/layout/Header.tsx), [Footer](../apps/clients/src/components/layout/Footer.tsx) and [PromoProvider](../apps/clients/src/components/promo/PromoProvider.tsx) independently resolve the route for branding and phone links. The root has no partner logo. TBM Main and Prime use Best Moving, and Top10 uses the supplied wordmark. [CallLink](../apps/clients/src/components/ui/CallLink.tsx) formats dial targets and records click locations. Confirmation uses the same partner phone.
+- [Invoca](../apps/clients/src/components/analytics/Invoca.tsx) loads one asynchronous provider script per campaign document. TBM Main and Prime share tag 2054/1311993143 and have different fallback phones. Top10 keeps 1666/0059077809 on vantagemoves.com only. GetMovers keeps 2009/2140176962. The other campaigns allow both vantagequotes.com and vantagemoves.com. Local and preview hosts do not load Invoca. The server maps the three existing source IDs to TBM Forms, TBM Prime Forms and Top10 Forms. Matching a live call requires separate provider evidence.
 - [Partner reference](../apps/clients/src/lib/partner-reference.ts) trims Top10's `ref_no`, accepts up to 256 UTF-8 bytes, and rejects controls and unpaired surrogates. A valid current query value updates the host-scoped `vantage_top10_ref` session cookie on arrival and takes precedence at submit. With no valid current value, the form tries the saved value. Storage errors are tolerated. Other sources only use their current trimmed query value. Lead source comes from the route's config, independently of the reference.
-- The shared API client reads published testimonials from the main server. [Testimonials](../apps/clients/src/components/sections/Testimonials.tsx) fills the carousel with up to six distinct reviews, preferring API results and filling remaining slots from [local reviews](../apps/clients/src/content/reviews.ts).
-- The [offer trigger](../apps/clients/src/hooks/usePromoTrigger.ts) tracks inactivity, eligible exit intent and the per-tab automatic display. PromoProvider gives the root and Top10 a 10-second inactivity limit, disables root exit intent, and uses [the configured duration](../apps/clients/src/content/promo.ts) elsewhere. Manual offer buttons use the same provider. Focus in the form, the calendar and a pending submission affect suppression.
+- The shared API client reads published testimonials from the main server. [Testimonials](../apps/clients/src/components/sections/Testimonials.tsx) fills the carousel with up to eight distinct reviews, preferring API results and filling remaining slots from [local reviews](../apps/clients/src/content/reviews.ts).
+- The [offer trigger](../apps/clients/src/hooks/usePromoTrigger.ts) tracks inactivity, eligible exit intent and the per-tab automatic display. PromoProvider gives the root and Top10 a 10-second inactivity limit, disables root exit intent, and uses [the configured duration](../apps/clients/src/content/promo.ts) elsewhere. The savings button in the quote panel uses the same provider. Focus in the form, the date input and a pending submission affect suppression.
 
 ## ZIP entry, submission and confirmation
 
-1. [QuoteForm](../apps/clients/src/components/quote-form/QuoteForm.tsx) advances through Location (pickup and destination ZIPs), Details (move date and size), and Quote (name, phone and email). React Hook Form keeps values across steps and validates each step against the [shared schema](../apps/clients/src/schemas/quote-form.schema.ts). The final step links to Privacy and explains contact for moving updates, offers and related information. The current form sends `sms_consent: true` on submission.
+1. [QuoteForm](../apps/clients/src/components/quote-form/QuoteForm.tsx) advances through Location (pickup and destination ZIPs), Info (native date and move size), and Estimate (first name, last name, email and phone). React Hook Form keeps values across steps and validates each step against the [shared schema](../apps/clients/src/schemas/quote-form.schema.ts). The client joins the two trimmed names for the existing intake name field. Every step links to Privacy and explains contact for moving updates, offers and related information. The current form sends `sms_consent: true` on submission.
 2. [ZipCompletionField](../apps/clients/src/components/quote-form/ZipCompletionField.tsx) debounces a three-digit prefix by 250 ms. Both fields reuse cached results from [GET /api/zip-suggestions](../apps/clients/src/app/api/zip-suggestions/route.ts), which uses the bundled U.S. ZIP directory. The field filters to five suggestions and supports keyboard or pointer selection. A manually entered five-digit ZIP can pass even when lookup cannot verify it. The form uses this route for its autocomplete. The separately implemented [Places endpoints](../apps/clients/src/app/api/places) are outside this form journey.
 3. The browser posts the validated fields, attribution and consent to the partner app's [POST /api/quote](../apps/clients/src/app/api/quote/route.ts). It revalidates, maps the fields to the Lead contract and falls back to `main_site` for an unknown source. Top10 forces `vantagemoves.com/top10`, normalizes or omits the reference, sets `post_to_granot: true` and explicitly selects `api/v1/form-leads` on the [server-only client](../packages/api-client/src/index.ts). Other partners use the configured intake route or the v1 default. The route accepts older `smsConsent` callers when `sms_consent` is absent.
 4. The main server owns Lead creation and downstream work. The website client treats any successful upstream HTTP status as capture, including a `202` from the [website-intake recovery path](website-implementation-map.md#where-a-quote-becomes-a-form-lead). Clients returns `leadCaptured: true` in that case and discards the upstream receipt and capture status. The page can advance while durable Lead creation is pending. The response's [estimate fields](../apps/clients/src/lib/estimate.ts) are placeholder arithmetic. Confirmation promises a coordinator callback. Verify Lead persistence, Granot delivery and SMS separately in the owning system.
 5. On a Top10 upstream error the website handler returns `502` with `leadCaptured: false`. Other partners can receive HTTP 200 with `leadCaptured: false` and the estimate fields. The browser also handles errors in the request or response. It displays a retry or call message, retains entered values while the form stays mounted, and clears the in-progress and promo suppression state. A guard blocks simultaneous submissions from the same form. There is no automatic retry or browser idempotency token. If an earlier result is uncertain, the form's retry is a new request.
 6. With a successful response and `leadCaptured: true`, the form replaces the current history entry with [`/thank-you`](../apps/clients/src/app/thank-you/page.tsx) at the root or [`/<partner>/thank-you`](../apps/clients/src/app/%5Bpartner%5D/thank-you/page.tsx) for configured partners. These are directly accessible pages. [QuoteConfirmation](../apps/clients/src/components/quote-form/QuoteConfirmation.tsx) shows the callback steps and the partner's sales phone, and PromoProvider suppresses automatic offers there.
+
+## Owner template V2
+
+The sections use the owner’s layout and photos. The responsive rules are in [landing.css](../apps/clients/src/styles/landing.css). The shared [quote panel](../apps/clients/src/components/quote-form/QuoteForm.tsx) supports both #quote and #quote-form. The previous offer dialog is available from the savings line and the existing inactivity and exit triggers. Native scrolling, IntersectionObserver and CSS transitions handle the review and discount interactions with reduced-motion support.
+
+Before promotion confirm the $500 offer, $1,899 qualifying price, tariff note, review verification, award badge and photo rights with the owner. The map routes are illustrative. Test number substitution and call attribution on the actual campaigns separately.
 
 ## Offline checks
 
@@ -39,7 +46,7 @@ pnpm --filter @vantage/clients exec vitest run --config vitest.unit.config.mts
 
 The [Vitest config](../apps/clients/vitest.unit.config.mts) selects `src/**/*.test.ts`. The [quote handler tests](../apps/clients/src/app/api/quote/route.test.ts) mock the shared client and check attribution, Top10 failure, optional reference and consent forwarding. [Reference tests](../apps/clients/src/lib/partner-reference.test.ts) cover cookie behavior, validation and cross-partner isolation.
 
-The fixtures use Playwright with a fixed base URL of `http://127.0.0.1:3000`. From `apps/clients`, start the local app with a loopback API and dummy credential. The app uses bundled reviews when the API port is closed. If using a loopback mock, return an empty testimonial list for the fallback review fixture.
+The fixtures use Playwright with a default base URL of `http://127.0.0.1:3000`. From `apps/clients`, start the local app with a loopback API and dummy credential. The app uses bundled reviews when the API port is closed. If using a loopback mock, return an empty testimonial list for the fallback review fixture.
 
 ```powershell
 $env:VERCEL_ENV = 'preview'
@@ -49,7 +56,7 @@ $env:VANTAGE_API_PROTECTION_BYPASS = 'offline-fixture-dummy'
 node node_modules/next/dist/bin/next dev --webpack --hostname 127.0.0.1 --port 3000
 ```
 
-Run Playwright in another shell from `apps/clients` with installed Chrome. The quote fixtures intercept POSTs at the browser boundary. For a network-isolated Next development run, set `NEXT_FONT_GOOGLE_MOCKED_RESPONSES` to a local CSS-response fixture for the two Google Fonts declared in [fonts.ts](../apps/clients/src/lib/fonts.ts).
+Run Playwright in another shell from `apps/clients` with installed Chrome. The quote fixtures intercept POSTs at the browser boundary. [Archivo](../apps/clients/src/lib/fonts.ts) is bundled with the supplied V2 artwork. Set CLIENTS_TEST_PORT for another local port.
 
 ```powershell
 $env:PLAYWRIGHT_CHANNEL = 'chrome'
@@ -58,4 +65,5 @@ node node_modules/playwright/cli.js test e2e --workers=1 --reporter=line --outpu
 
 - [Landing and ZIP fixture](../apps/clients/e2e/landing-quote.spec.ts) exercises the local ZIP lookup, manual continuation, disclosure, and the retry control and retained fields after a mocked failed capture. It also compares the displayed phone and dial target across example routes.
 - [Offer and successful capture fixture](../apps/clients/e2e/top10-offer.spec.ts) holds a mocked successful POST pending, checks `sms_consent: true` and promo suppression, then verifies the Top10 thank-you page and its call link.
+- [Campaign fixture](../apps/clients/e2e/invoca.spec.ts) serves local HTML and assets under intercepted campaign URLs. It checks the script request and tag without loading the provider.
 - [Reviews fixture](../apps/clients/e2e/testimonials.spec.ts) exercises the carousel at four widths. See [Top10 release notes](top10-production-release.md) for historical deployment and provider observations.

@@ -2,16 +2,14 @@
 
 import { useEffect, useState } from "react";
 
-/** Returns true once the page is scrolled past `threshold` px. */
-export function useStickyHeader(threshold = 90) {
+export function useStickyHeader() {
   const [stuck, setStuck] = useState(false);
-
   useEffect(() => {
-    const onScroll = () => setStuck(window.scrollY > threshold);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [threshold]);
-
+    const bar = document.querySelector(".broker-bar");
+    if (!bar || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(([entry]) => setStuck(!entry.isIntersecting));
+    observer.observe(bar);
+    return () => observer.disconnect();
+  }, []);
   return stuck;
 }
