@@ -13,7 +13,7 @@ export const confirmationMetadata = {
 const nextSteps = [
   ["Review your move", "We’ll review your route, move date and the size of your home or office."],
   ["Confirm the details", "Your coordinator will call to ask about your belongings and any packing or storage needs."],
-  ["Talk through your quote", "We’ll explain the price and your options. You decide whether to book."],
+  ["Reserve Your Move", "Review your quote, choose your pickup window, and get your move on the schedule."],
 ];
 
 export function QuoteConfirmation({ source }: { source: PartnerConfig }) {
@@ -25,7 +25,7 @@ export function QuoteConfirmation({ source }: { source: PartnerConfig }) {
             <p className="confirmation-received"><Icon name="check" /> Quote request received</p>
             <h1 id="confirmation-title">Thank you for choosing Vantage.</h1>
             <div className="confirmation-call">
-              <h2>To speak with a moving coordinator now and receive $500 off your move:</h2>
+              <h2>To speak with a dedicated coordinator now and receive <strong>$500 off</strong> your move:</h2>
               <CallLink phone={source.phone} location="quote_result" className="btn btn--primary" />
             </div>
           </div>

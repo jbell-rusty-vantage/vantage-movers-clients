@@ -20,7 +20,15 @@
 }
 
 .confirmation-call { margin-top: 24px; }
-.confirmation-call h2 { margin-bottom: 12px; font-size: 1.0625rem; font-stretch: normal; line-height: 1.35; text-wrap: balance; }
+.confirmation-call h2 {
+  margin-bottom: 16px;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 750;
+  font-stretch: normal;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.confirmation-call strong { color: var(--royal); font-weight: 900; white-space: nowrap; }
 .confirmation-call .btn { min-height: 64px; padding-inline: 28px; font-size: 1.25rem; }
 .confirmation-next { margin-top: 28px; }
 .confirmation-next h2 { font-size: clamp(1.4rem, 3vw, 2rem); }
@@ -84,5 +92,4 @@
 }
 @media (min-width: 1200px) {
   .quote-confirmation .hero__grid { grid-template-columns: 55% 1fr; column-gap: 32px; }
-  .confirmation-call h2 { font-size: 1rem; font-weight: 600; letter-spacing: -.01em; }
 }

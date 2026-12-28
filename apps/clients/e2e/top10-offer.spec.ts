@@ -194,8 +194,14 @@ for (const [path, phone] of [
     await page.clock.resume();
     await expect(page).toHaveURL(`${path}/thank-you`);
     await expect(page.getByRole("heading", {
-      name: "To speak with a moving coordinator now and receive $500 off your move:",
+      name: "To speak with a dedicated coordinator now and receive $500 off your move:",
+      exact: true,
     })).toBeVisible();
+    const stepThree = page.locator(".confirmation-next li").nth(2);
+    await expect(stepThree.locator("h3")).toHaveText("Reserve Your Move");
+    await expect(stepThree.locator("p")).toHaveText(
+      "Review your quote, choose your pickup window, and get your move on the schedule.",
+    );
     await expect(page.getByRole("link", { name: "How we protect your information" })).toHaveAttribute("href", `${path}/privacy`);
     await expect(page.locator(".confirmation-call a")).toHaveAttribute("href", `tel:${phone}`);
     await page.clock.fastForward(40_000);
