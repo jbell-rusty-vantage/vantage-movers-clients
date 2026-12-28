@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MAIN_SITE, PARTNERS } from "@/content/partners";
 
 const { createFormLead } = vi.hoisted(() => ({ createFormLead: vi.fn() }));
@@ -29,10 +29,25 @@ describe("partner source attribution", () => {
     expect(createFormLead.mock.calls[0][0]).toMatchObject({
       source_company: partner.sourceCompany, source_company_site: expectedSite, ref_no: "partner-test",
     });
-    if (partner === PARTNERS.top10) {
-      expect(createFormLead.mock.calls[0][0].post_to_granot).toBe(true);
-      expect(createFormLead.mock.calls[0][1]).toBe("api/v1/form-leads");
-    }
+    // The shared client falls back to FORM_LEAD_ROUTE when no route is given.
+    expect(createFormLead.mock.calls[0][0].post_to_granot).toBe(true);
+    expect(createFormLead.mock.calls[0][1]).toBe("api/v1/form-leads");
+  });
+
+  it.each([MAIN_SITE, ...Object.values(PARTNERS)])("reports a failed capture for $sourceCompany", async (partner) => {
+    const { POST } = await import("./route");
+    vi.spyOn(console, "error").mockImplementationOnce(() => {});
+    createFormLead.mockResolvedValueOnce({ ok: false, status: 400, error: "Source attribution was not found." });
+    const response = await POST(new Request("https://vantagemoves.com/api/quote", {
+      method: "POST",
+      body: JSON.stringify({
+        pickup: "10001", dest: "94105", date: "2099-01-15", size: "Studio",
+        name: "Synthetic Test", phone: "2025550100", email: "test@example.com",
+        source_company: partner.sourceCompany, source_company_site: partner.sourceCompanySite,
+      }),
+    }));
+    expect(response.status).toBe(502);
+    expect(await response.json()).toEqual({ leadCaptured: false });
   });
 
   it("omits a missing Top 10 reference and reports an unsuccessful capture", async () => {
@@ -75,5 +90,30 @@ describe("partner source attribution", () => {
       post_to_granot: true, sms_consent: smsConsent,
     }), "api/v1/form-leads");
     expect(createFormLead.mock.calls[0][0]).not.toHaveProperty("ref_no");
+  });
+});
+
+describe("move date", () => {
+  beforeEach(() => createFormLead.mockReset().mockResolvedValue({ ok: true, status: 201 }));
+  afterEach(() => vi.useRealTimers());
+
+  // 9:30 PM on June 10 in New York, 3:30 PM in Honolulu, already June 11 in UTC.
+  it.each([
+    { date: "2027-06-10", status: 200 },
+    { date: "2027-06-11", status: 200 },
+    { date: "2027-06-09", status: 400 },
+    { date: "June 12, 2027", status: 400 },
+  ])("answers $status for $date during a U.S. evening", async ({ date, status }) => {
+    vi.useFakeTimers({ now: new Date("2027-06-11T01:30:00Z"), toFake: ["Date"] });
+    const { POST } = await import("./route");
+    const response = await POST(new Request("https://vantagemoves.com/api/quote", {
+      method: "POST",
+      body: JSON.stringify({
+        pickup: "10001", dest: "94105", date, size: "Studio", name: "Synthetic Test",
+        phone: "2025550100", email: "test@example.com", source_company: "tbm_leads",
+      }),
+    }));
+    expect(response.status).toBe(status);
+    expect(createFormLead).toHaveBeenCalledTimes(status === 200 ? 1 : 0);
   });
 });
