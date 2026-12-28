@@ -1,10 +1,9 @@
 /* Reuse the landing hero and route markers, with the call action ahead of the photo. */
 .quote-confirmation .hero__grid { padding-block: 28px 36px; }
-.quote-confirmation .hero__lede { display: block; }
 .quote-confirmation .crop--hero { aspect-ratio: 2; }
 .quote-confirmation .crop--hero img { object-position: 50% 60%; }
 .quote-confirmation .hero__photo { margin-block: 28px 12px; }
-.confirmation-received, .confirmation-trust span {
+.confirmation-received {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -21,8 +20,8 @@
 }
 
 .confirmation-call { margin-top: 24px; }
-.confirmation-call h2 { margin-bottom: 12px; font-size: 1.0625rem; font-stretch: normal; }
-.confirmation-call .btn { padding-inline: 20px; }
+.confirmation-call h2 { margin-bottom: 12px; font-size: 1.0625rem; font-stretch: normal; line-height: 1.35; text-wrap: balance; }
+.confirmation-call .btn { min-height: 64px; padding-inline: 28px; font-size: 1.25rem; }
 .confirmation-next { margin-top: 28px; }
 .confirmation-next h2 { font-size: clamp(1.4rem, 3vw, 2rem); }
 .confirmation-next ol { margin-top: 22px; }
@@ -45,21 +44,15 @@
 }
 .confirmation-next p { color: var(--ink-soft); font-size: 1rem; line-height: 1.45; margin-top: 6px; }
 .confirmation-trust {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px 32px;
+  text-align: center;
   padding-block: 24px;
   font-size: .9375rem;
   color: var(--ink-soft);
   border-bottom: 1px solid var(--line);
 }
-.confirmation-trust svg { width: 20px; height: 20px; color: var(--royal); flex: none; }
 
 @media (max-width: 639px) {
-  .confirmation-call .btn { width: 100%; }
-  .confirmation-trust { flex-direction: column; align-items: flex-start; }
+  .confirmation-call .btn { width: 100%; padding-inline: 12px; }
 }
 @media (min-width: 760px) {
   .confirmation-next ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }

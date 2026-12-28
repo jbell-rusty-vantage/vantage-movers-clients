@@ -24,9 +24,8 @@ export function QuoteConfirmation({ source }: { source: PartnerConfig }) {
           <div className="hero__text">
             <p className="confirmation-received"><Icon name="check" /> Quote request received</p>
             <h1 id="confirmation-title">Thank you for choosing Vantage.</h1>
-            <p className="hero__lede">A moving coordinator will call the number you provided to discuss your free quote.</p>
             <div className="confirmation-call">
-              <h2>Have questions before we call?</h2>
+              <h2>To speak with a moving coordinator now and receive $500 off your move:</h2>
               <CallLink phone={source.phone} location="quote_result" className="btn btn--primary" />
             </div>
           </div>
@@ -51,8 +50,6 @@ export function QuoteConfirmation({ source }: { source: PartnerConfig }) {
         </div>
       </section>
       <div className="wrap confirmation-trust">
-        <span><Icon name="shield" /> Licensed moving broker</span>
-        <span><Icon name="truck" /> Coordination with licensed and insured carriers</span>
         <LandingLink href={partnerPath(source, "/privacy")}>How we protect your information</LandingLink>
       </div>
     </main>

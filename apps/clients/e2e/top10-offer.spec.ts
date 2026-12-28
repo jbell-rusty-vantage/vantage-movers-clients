@@ -155,43 +155,53 @@ test("policy pages keep their configured idle timer", async ({ page }) => {
   await expect(dialog.getByRole("link", { name: "Get a free online quote" })).toHaveAttribute("href", "/#quote");
 });
 
-test("the calendar, pending submission and completed quote suppress automatic offers", async ({ page }) => {
-  let releaseResponse!: () => void;
-  const pending = new Promise<void>(resolve => { releaseResponse = resolve; });
-  await page.route("**/api/quote", async route => {
-    expect(route.request().postDataJSON().sms_consent).toBe(true);
-    await pending;
-    await route.fulfill({ json: { miles: 100, leadCaptured: true } });
+for (const [path, phone] of [
+  ["", "8884779232"],
+  ["/tbm", "8883164387"],
+  ["/tbm-primes", "8883083612"],
+  ["/top10", "8887240625"],
+]) {
+  test(`${path || "/"} suppresses automatic offers during submission and shows $500 off on the completed quote`, async ({ page }) => {
+    let releaseResponse!: () => void;
+    const pending = new Promise<void>(resolve => { releaseResponse = resolve; });
+    await page.route("**/api/quote", async route => {
+      expect(route.request().postDataJSON().sms_consent).toBe(true);
+      await pending;
+      await route.fulfill({ json: { miles: 100, leadCaptured: true } });
+    });
+    await visit(page, path || "/");
+    await page.locator("#pickup-zip").fill("33426");
+    await page.locator("#dest-zip").fill("10001");
+    await page.locator("#quote [type=submit]").press("Enter");
+    const day = page.locator("#date");
+    await day.focus();
+    const offer = page.getByRole("dialog", { name: "$500 off" });
+    await page.clock.fastForward(11_000);
+    await expect(offer).toHaveCount(0);
+    await day.fill("2030-11-01");
+    await page.locator("#size").selectOption({ index: 1 });
+    await page.getByRole("button", { name: "Next", exact: true }).press("Enter");
+    await page.locator("#firstName").fill("Test");
+    await page.locator("#lastName").fill("Customer");
+    await page.locator("#phone").fill("2025550123");
+    await page.locator("#email").fill("offer-test@example.com");
+    await page.locator("#quote [type=submit]").press("Enter");
+    await expect(page.locator("#quote [type=submit]")).toBeDisabled();
+    await page.locator(".site-header__call").focus();
+    await page.clock.fastForward(11_000);
+    await expect(offer).toHaveCount(0);
+    releaseResponse();
+    await page.clock.resume();
+    await expect(page).toHaveURL(`${path}/thank-you`);
+    await expect(page.getByRole("heading", {
+      name: "To speak with a moving coordinator now and receive $500 off your move:",
+    })).toBeVisible();
+    await expect(page.getByRole("link", { name: "How we protect your information" })).toHaveAttribute("href", `${path}/privacy`);
+    await expect(page.locator(".confirmation-call a")).toHaveAttribute("href", `tel:${phone}`);
+    await page.clock.fastForward(40_000);
+    await expect(page.getByRole("dialog")).toHaveCount(0);
   });
-  await visit(page, "/top10");
-  await page.locator("#pickup-zip").fill("33426");
-  await page.locator("#dest-zip").fill("10001");
-  await page.locator("#quote [type=submit]").press("Enter");
-  const day = page.locator("#date");
-  await day.focus();
-  const offer = page.getByRole("dialog", { name: "$500 off" });
-  await page.clock.fastForward(11_000);
-  await expect(offer).toHaveCount(0);
-  await day.fill("2030-11-01");
-  await page.locator("#size").selectOption({ index: 1 });
-  await page.getByRole("button", { name: "Next", exact: true }).press("Enter");
-  await page.locator("#firstName").fill("Test");
-  await page.locator("#lastName").fill("Customer");
-  await page.locator("#phone").fill("2025550123");
-  await page.locator("#email").fill("offer-test@example.com");
-  await page.locator("#quote [type=submit]").press("Enter");
-  await expect(page.locator("#quote [type=submit]")).toBeDisabled();
-  await page.locator(".site-header__call").focus();
-  await page.clock.fastForward(11_000);
-  await expect(offer).toHaveCount(0);
-  releaseResponse();
-  await page.clock.resume();
-  await expect(page).toHaveURL(/\/top10\/thank-you$/);
-  await expect(page.getByRole("heading", { name: "Have questions before we call?" })).toBeVisible();
-  await expect(page.locator(".confirmation-call a")).toHaveAttribute("href", "tel:8887240625");
-  await page.clock.fastForward(40_000);
-  await expect(page.getByRole("dialog")).toHaveCount(0);
-});
+}
 
 test.describe("touch", () => {
   test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
