@@ -39,7 +39,7 @@ vantage-movers-clients/
 | Dev port | `3000` (`pnpm dev:clients`) | `3001` (`pnpm dev:main-site`) |
 | Vercel root | `apps/clients` | `apps/main-site` |
 | GitHub secret | `VERCEL_PROJECT_ID_MOVERS_CLIENTS` | `VERCEL_PROJECT_ID_MOVERS_MAIN_SITE` |
-| Production domain | `vantagemoves.com` for the Top10 release. Other partner payloads use `vantagequotes.com` attribution. | `vantagehomemovers.com` |
+| Production domain | `vantagemoves.com` for all four landing pages. Some payloads still report a `vantagequotes.com` site value. | `vantagehomemovers.com` |
 | CI workflows | `.github/workflows/vercel-movers-clients-*.yml` | `.github/workflows/vercel-movers-main-site-*.yml` |
 
 Each app has its own `vercel.json` with `git.deploymentEnabled: false` — deploys run via GitHub Actions (prebuilt `vercel build` + `vercel deploy` from the **repo root**, not from inside the app folder).
@@ -121,7 +121,7 @@ Both apps list `@vantage/api-client`, `@vantage/ui` and `@vantage/utils` in `nex
 
 **Legal pages** — thin `page.tsx` + `PolicyPage` + metadata from `content/legal/*`:
 
-- `/privacy`, `/terms`, `/sms-privacy`, `/sms-terms`, `/cancellation`
+- `/privacy`, `/terms`, `/sms-privacy`, `/sms-terms`, `/cancellation`, `/consumer-information`, each with a copy per partner such as `/top10/privacy`
 
 **PDF shortcuts** (route handlers redirect to `/public/pdfs/`):
 
@@ -129,7 +129,7 @@ Both apps list `@vantage/api-client`, `@vantage/ui` and `@vantage/utils` in `nex
 
 **API route handlers**:
 
-- `POST /api/quote` — validate with `quoteFormSchema` and call `createFormLead()`. On failure Top10 returns 502 and other partners return the estimate with `leadCaptured: false`.
+- `POST /api/quote` — validate with `quoteFormSchema` and call `createFormLead()`. On failure every partner returns 502 with `leadCaptured: false`.
 - `GET /api/zip-suggestions` — local ZIP directory used by the current quote form. The separate `/api/places/*` handlers still exist.
 
 ### Partner / lead source model
@@ -138,7 +138,7 @@ Both apps list `@vantage/api-client`, `@vantage/ui` and `@vantage/utils` in `nex
 
 - `sourceCompany` must match the API's registered source and the quote handler's allowlist (`main_site`, `tbm_leads`, `tbm_prime_leads`, `top10_leads`).
 - `Header` calls `resolvePartner(pathname)`; `QuoteForm` sends `source_company` + `source_company_site` on submit.
-- Adding a partner: entry in `PARTNERS`, new `src/app/<slug>/page.tsx`, logo under `public/partnerlogos/`.
+- Adding a partner: entry in `PARTNERS`, new `src/app/<slug>/page.tsx`, logo under `public/partnerlogos/`, the source in the `api/quote/route.ts` allowlist, and its site in the main server's `websiteGranotRecovery.ts`.
 
 ### Styling (clients)
 
@@ -146,7 +146,7 @@ Hybrid CSS — do **not** convert existing sections to utility-only Tailwind.
 
 - `globals.css` imports: `@vantage/styles/base.css`, `primitives.css`, `sections.css`, `quote-form.css`, `promo.css`, `policy.css`.
 - Semantic BEM-like classes: `.hero__*`, `.qf__*` (quote form), `.p-*` (policy), `.btn`, `.wrap`.
-- Fonts: Red Hat Display (headings) and Manrope (body) from `src/lib/fonts.ts`.
+- Font: Archivo from `src/lib/fonts.ts`.
 
 ---
 
@@ -208,7 +208,7 @@ Set in `apps/clients/.env` and/or `apps/main-site/.env` (and matching Vercel pro
 |----------|-------|---------|
 | `VANTAGE_API_SECRET` | server | Backend auth |
 | `VANTAGE_API_BASE_URL` | server | API host (defaults to `https://vantage-movers-main-server.vercel.app`) |
-| `FORM_LEAD_ROUTE` | server | Override form-lead path |
+| `FORM_LEAD_ROUTE` | server | Override form-lead path (Main Site only; partner quotes pin `api/v1/form-leads`) |
 | `VANTAGE_API_PROTECTION_BYPASS` | server | Preview API automation bypass; never sent to browser |
 | `VERCEL_ENV` | server/platform | Preview mode rejects missing/invalid/live API origins |
 | `GOOGLE_SERVICE_ACCOUNT_JSON` | server | Places autocomplete/details |

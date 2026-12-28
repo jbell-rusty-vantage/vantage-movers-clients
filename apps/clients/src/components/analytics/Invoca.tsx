@@ -17,8 +17,8 @@ export function Invoca({ source }: { source: PartnerConfig }) {
     const { hostname, pathname } = window.location;
     // The landing page and its policy pages, e.g. /top10 and /top10/privacy.
     if (pathname.split("/")[1] !== source.slug) return;
-    // The reporting site for TBM is still vantagequotes.com. The shared
-    // Clients deployment also serves both TBM campaigns on vantagemoves.com.
+    // vantagemoves.com is the live host. vantagequotes.com stays allowed for TBM,
+    // whose leads still report that site, but it no longer serves these pages.
     if (hostname !== "vantagemoves.com" &&
         !(hostname === "vantagequotes.com" && source.slug !== "top10")) return;
 

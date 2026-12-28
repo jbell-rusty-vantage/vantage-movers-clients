@@ -35,7 +35,7 @@ export interface PartnerConfig {
   logoWidth?: number;
   /** Intrinsic logo height (px) for next/image. */
   logoHeight?: number;
-  /** Public Invoca tag, loaded only on the campaign landing page. */
+  /** Public Invoca tag for this page's own number, loaded on its landing and policy pages. */
   invocaTagId?: string;
   /** Accessible label for the partner logo. */
   alt?: string;

@@ -1,5 +1,7 @@
 # Partner landing page production release · December 3, 2026
 
+> **Historical release record.** `/getmovers` has since been retired. Current behavior: [partner sites map](partner-sites-implementation-map.md).
+
 The shared landing page serves `/`, `/top10`, `/tbm`, `/tbm-primes` and `/getmovers` on the partner app's production host. Top 10 retains its own phone, lead source and campaign behavior. [Production landing page](https://vantagemoves.com/top10) · [Implementation specification](top10-implementation-spec.md)
 
 | Release | Application commit | Evidence |

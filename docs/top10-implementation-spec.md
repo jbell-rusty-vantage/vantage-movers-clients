@@ -1,5 +1,7 @@
 # Top 10 landing page implementation specification
 
+> **Historical.** The page has shipped. (888) 397-1005 is retired, the offer is $500 and there is no SMS checkbox. Current behavior: [partner sites map](partner-sites-implementation-map.md).
+
 **Handoff date:** December 3, 2026. **Target:** the partner Next.js app, `apps/clients`, beginning with `agent/top10-owner-preview`. Source inspected at `9742048`. Start from the latest UI work on that branch and record the commit actually tested. The Top 10 partner controls its A/B split. This work concerns the Vantage-hosted page at `vantagemoves.com/top10`. Use the [owner preview](https://vantage-top10-preview.vercel.app/top10), [owner board](https://miro.com/app/board/uXjVHJNbCY8=/) and [preview operations guide](cloud-site-variations.md).
 
 **Completion condition.** A visitor can submit a quote with or without a partner reference. An eligible Top 10 lead follows the existing Granot delivery path in either case. The visitor can call the route's number, see the offer without losing form progress, read the disclosure, find the cancellation contact, and open the two federal publications and BBB reviews. Proceed with the decisions below without waiting for Top 10 or asking the owner to identify their click parameters.

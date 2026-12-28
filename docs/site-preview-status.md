@@ -55,6 +55,8 @@ The code/deployment evidence above does not qualify analytics dashboard delivery
 | Browser verification | Fresh Chrome sessions at 1440 and 390 CSS pixels loaded the owner link. Both reached quote details, displayed the configured $750 offer and linked to (888) 397-1005. Verified exit intent, explicit opening, Escape, return to quote, no horizontal overflow and noindex metadata. |
 | Intake | Verified the Preview API resolved to `testvantagemovers_sitepreview` through `/db` at `https://vantage-sites-preview-api.vercel.app` (deployment `dpl_ES2aEb4pNMWcdH6WBy8nRUetBCYj`). The deployed form returned HTTP 200 with `leadCaptured: true` for synthetic reference `PREVIEW-TOP10-20261201-D41B15B`. Separate stored-record readback and analytics dashboard counts were not verified. |
 
+> **Dated evidence.** Phones and offer amounts below may be old; (888) 397-1005 is retired and the offer is $500. Current partner page behavior: [partner sites map](partner-sites-implementation-map.md).
+
 Header revision: the owner alias now serves [deployment 4c33ace](https://vantage-movers-clients-1ejny4otv-vantage-4d3db9ef.vercel.app/top10) from [preview run 46762755877](https://github.com/jbell-rusty-vantage/vantage-movers-clients/actions/runs/46762755877). Browser checks at 320, 390, 768 and 1440 pixels confirmed both marks fit beside the Top 10 phone link. The revised desktop widths are 104 and 68 pixels, respectively. At both phone widths they are 72 and 48 pixels. The phone link has a 44-pixel-high tap target at all four widths.
 
 ### December 3, 2026 · Shared partner landing preview

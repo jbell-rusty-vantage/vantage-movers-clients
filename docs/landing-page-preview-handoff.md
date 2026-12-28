@@ -1,5 +1,7 @@
 # Partner landing page handoff
 
+> **Superseded (December 28, 2026).** These pages are live. For current phones, tags and behavior use the [partner sites map](partner-sites-implementation-map.md).
+
 This handoff records the design and the preview state **before production promotion**. See the [production release record](top10-production-release.md) for the deployed version, verification, and outstanding external checks.
 
 [Owner preview](https://vantage-top10-preview.vercel.app/top10) · [Local hot reload](http://127.0.0.1:3000/top10) · [Owner’s Miro board](https://miro.com/app/board/uXjVHJNbCY8=/)
