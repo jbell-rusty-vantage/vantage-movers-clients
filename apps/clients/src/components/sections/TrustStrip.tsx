@@ -11,7 +11,7 @@ export function TrustStrip() {
           <li><Image unoptimized src="/partnerlogos/tbm_leads.svg" width={190} height={50} alt="Best Moving" style={{ "--h": 1.12 } as CSSProperties} /></li>
           <li><Image unoptimized src="/partnerlogos/convoice.svg" width={99} height={30} alt="Consumer Voice" style={{ "--h": 1 } as CSSProperties} /></li>
           <li><Image unoptimized src="/partnerlogos/getmovers.svg" width={456} height={44} alt="Get Movers" style={{ "--h": 0.72 } as CSSProperties} /></li>
-          <li><Image unoptimized src="/landing/best-relocation.png" width={189} height={51} alt="Best Relocation" style={{ "--h": 1.2 } as CSSProperties} /></li>
+          <li><Image unoptimized src="/partnerlogos/prime_moving_experts.svg" width={175} height={30} alt="Moving Experts" style={{ "--h": 1 } as CSSProperties} /></li>
         </ul>
       </div>
     </section>

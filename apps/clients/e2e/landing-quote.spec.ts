@@ -122,7 +122,7 @@ test("pickup and destination share one lookup and accept keyboard and pointer se
   expect(lookups).toHaveLength(1);
   await destination.fill("02108");
   await expect(page.locator("#dest-zip-status")).toHaveText("Boston, MA");
-  await page.getByRole("button", { name: "Continue to Move Details", exact: true }).click();
+  await page.getByRole("button", { name: "Get Quote", exact: true }).click();
   await expect(page.locator('[aria-current="step"]')).toContainText("Info");
   await expect(page.getByLabel("First Name")).toBeHidden();
   await page.getByRole("button", { name: "Next", exact: true }).click();

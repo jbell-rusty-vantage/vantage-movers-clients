@@ -255,7 +255,7 @@ export function QuoteForm({ source }: { source: PartnerConfig }) {
             )}
             <button type="submit" className={step ? "btn btn--primary" : "btn btn--primary btn--block"}
               aria-describedby={step === 2 ? "quote-disclosure" : undefined}>
-              {loading ? "Submitting…" : ["Continue to Move Details", "Next", "Get Quote"][step]}
+              {loading ? "Submitting…" : ["Get Quote", "Next", "Get Quote"][step]}
             </button>
           </div>
         </fieldset>
