@@ -54,7 +54,6 @@ const tbmBrand = {
   logoWidth: 190,
   logoHeight: 50,
   alt: "Best Moving",
-  invocaTagId: "2054/1311993143",
 };
 
 export const PARTNERS: Record<string, PartnerConfig> = {
@@ -64,6 +63,7 @@ export const PARTNERS: Record<string, PartnerConfig> = {
     sourceCompany: "tbm_leads",
     sourceCompanySite: "vantagequotes.com/tbm",
     phone: "(888) 316-4387",
+    invocaTagId: "2054/1311993143",
     ...tbmBrand,
   },
   "tbm-primes": {
@@ -72,6 +72,7 @@ export const PARTNERS: Record<string, PartnerConfig> = {
     sourceCompany: "tbm_prime_leads",
     sourceCompanySite: "vantagequotes.com/tbm-primes",
     phone: "(888) 308-3612",
+    invocaTagId: "2054/1745759082",
     ...tbmBrand,
   },
   top10: {
