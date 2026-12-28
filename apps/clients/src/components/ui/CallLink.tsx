@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { trackPhoneClick } from "@/lib/analytics";
 import { telHref } from "@/lib/format";
 import { site } from "@/content/site";
@@ -21,6 +21,15 @@ type CallProps = {
 };
 
 export function CallLink({ phone = site.phone, location, className, variant = "button" }: CallProps) {
+  // Invoca replaces numbers once, when its script loads. Links added later (the
+  // offer and the confirmation page) would keep the untracked number without this.
+  useEffect(() => {
+    try {
+      window.Invoca?.PNAPI?.run?.();
+    } catch {
+      // Call tracking must never break a working phone link.
+    }
+  }, [phone]);
   const number = <span data-phone-text="">{phone}</span>;
   let content: ReactNode;
   switch (variant) {

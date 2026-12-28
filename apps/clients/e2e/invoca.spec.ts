@@ -40,3 +40,33 @@ for (const [url, tag] of [
     expect(tags).toEqual(tag ? [tag] : []);
   });
 }
+
+test("Invoca runs again for numbers added by the offer and the confirmation", async ({ page }) => {
+  await page.addInitScript(() => {
+    const calls = window as unknown as { invocaRuns: number };
+    calls.invocaRuns = 0;
+    window.Invoca = { PNAPI: { run: () => { calls.invocaRuns++; } } };
+  });
+  const runs = () => page.evaluate(() => (window as unknown as { invocaRuns: number }).invocaRuns);
+  await page.route("**/api/quote", route => route.fulfill({ json: { leadCaptured: true } }));
+  await page.goto("/top10", { waitUntil: "networkidle" });
+  const loaded = await runs();
+  await page.getByRole("button", { name: "Save $500 Now" }).click();
+  await expect(page.locator("dialog.offer a[href^='tel:']")).toBeVisible();
+  await expect.poll(runs).toBe(loaded + 1);
+  await page.getByRole("button", { name: "Close offer" }).click();
+  const submit = page.locator("#lead-form [type=submit]");
+  await page.fill("#pickup-zip", "10001");
+  await page.fill("#dest-zip", "33101");
+  await submit.click();
+  await page.fill("#date", "2030-02-20");
+  await page.selectOption("#size", "Studio");
+  await submit.click();
+  await page.fill("#firstName", "Test");
+  await page.fill("#lastName", "Customer");
+  await page.fill("#email", "test@example.com");
+  await page.fill("#phone", "2025550123");
+  await submit.click();
+  await expect(page).toHaveURL("/top10/thank-you");
+  await expect.poll(runs).toBe(loaded + 2);
+});

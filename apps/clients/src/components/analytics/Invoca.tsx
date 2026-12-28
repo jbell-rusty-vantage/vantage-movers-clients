@@ -6,6 +6,7 @@ import type { PartnerConfig } from "@/content/partners";
 declare global {
   interface Window {
     InvocaTagId?: string;
+    Invoca?: { PNAPI?: { run?: () => void } };
   }
 }
 
