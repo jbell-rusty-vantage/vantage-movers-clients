@@ -3,7 +3,7 @@
 | Start with | Source and focused proof |
 | --- | --- |
 | Organic site, its quote, testimonials or preview CMS | [Main Site implementation map](main-site-implementation-map.md). Package `@vantage/main-site`, local port 3001. |
-| Top10, TBM, TBM Prime, GetMovers, or the shared landing quote | [Partner sites implementation map](partner-sites-implementation-map.md). Package `@vantage/clients`, local port 3000. |
+| Top10, TBM, TBM Prime, or the shared landing quote | [Partner sites implementation map](partner-sites-implementation-map.md). Package `@vantage/clients`, local port 3000. |
 | Form Lead capture, API origin or deployment isolation | Follow the shared boundary below. Use [cloud variation guidance](cloud-site-variations.md) for promotion and [preview status](site-preview-status.md) for dated evidence. |
 
 ## Where a quote becomes a Form Lead

@@ -14,7 +14,6 @@ export type SourceCompany =
   | "tbm_leads"
   | "tbm_prime_leads"
   | "top10_leads"
-  | "get_movers_leads"
   | "main_site";
 
 export interface PartnerConfig {
@@ -84,18 +83,6 @@ export const PARTNERS: Record<string, PartnerConfig> = {
     logoWidth: 300,
     logoHeight: 54,
     alt: "Top 10 Movers",
-  },
-  getmovers: {
-    slug: "getmovers",
-    name: "GetMovers",
-    sourceCompany: "get_movers_leads",
-    sourceCompanySite: "vantagequotes.com/getmovers",
-    logo: "/partnerlogos/getmovers.svg",
-    phone: "(888) 397-1005",
-    logoWidth: 456,
-    logoHeight: 44,
-    invocaTagId: "2009/2140176962",
-    alt: "GetMovers",
   },
 };
 

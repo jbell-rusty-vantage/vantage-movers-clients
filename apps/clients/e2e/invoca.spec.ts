@@ -13,7 +13,6 @@ for (const [url, tag] of [
   ["https://vantagequotes.com/tbm-primes", "2054/1311993143"],
   ["https://vantagemoves.com/tbm", "2054/1311993143"],
   ["https://vantagemoves.com/tbm-primes", "2054/1311993143"],
-  ["https://vantagemoves.com/getmovers", "2009/2140176962"],
   ["https://vantagemoves.com/top10/privacy", "1666/0059077809"],
   ["https://vantagemoves.com/tbm-primes/cancellation", "2054/1311993143"],
   ["https://vantagemoves.com/", null],

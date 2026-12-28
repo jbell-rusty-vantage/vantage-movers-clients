@@ -12,7 +12,6 @@ for (const [path, phone, logo] of [
   ["/top10", "(888) 724-0625", "/Top10-New-Logo.svg"],
   ["/tbm", "(888) 316-4387", "/partnerlogos/tbm_leads.svg"],
   ["/tbm-primes", "(888) 308-3612", "/partnerlogos/tbm_leads.svg"],
-  ["/getmovers", "(888) 397-1005", "/partnerlogos/getmovers.svg"],
 ] as const) {
   test(path + " policies keep the partner header, number and links", async ({ page }) => {
     const dial = phone.replace(/\D/g, "");
@@ -42,7 +41,7 @@ test("the canonical policies stay unbranded and unknown policy paths are not fou
   await expect(page.locator(".partner-slot")).toHaveCount(0);
   await expect(page.getByRole("contentinfo").getByRole("link", { name: "Cancellation Policy" })).toHaveAttribute("href", "/cancellation");
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
-  for (const path of ["/top10/unknown", "/unknown/privacy"]) expect((await request.get(path)).status()).toBe(404);
+  for (const path of ["/top10/unknown", "/unknown/privacy", "/getmovers", "/getmovers/privacy", "/getmovers/thank-you"]) expect((await request.get(path)).status()).toBe(404);
 });
 
 test("consumer information lists carriers with their federal records", async ({ page }) => {

@@ -11,7 +11,6 @@ describe("partner source attribution", () => {
       host: "vantagequotes.com", partner, expectedSite: partner.sourceCompanySite,
     })),
     { host: "vantagemoves.com", partner: PARTNERS.top10, expectedSite: "vantagemoves.com/top10" },
-    { host: "vantagemoves.com", partner: PARTNERS.getmovers, expectedSite: PARTNERS.getmovers.sourceCompanySite },
   ])("records $partner.sourceCompany from $host", async ({ host, partner, expectedSite }) => {
     const { POST } = await import("./route");
     const response = await POST(new Request(`https://${host}/api/quote`, {

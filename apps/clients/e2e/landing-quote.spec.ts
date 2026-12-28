@@ -11,7 +11,6 @@ const campaigns = [
   ["/top10", 320, "(888) 724-0625", "top10_leads", "vantagemoves.com/top10", "/Top10-New-Logo.svg"],
   ["/tbm", 390, "(888) 316-4387", "tbm_leads", "vantagequotes.com/tbm", "/partnerlogos/tbm_leads.svg"],
   ["/tbm-primes", 820, "(888) 308-3612", "tbm_prime_leads", "vantagequotes.com/tbm-primes", "/partnerlogos/tbm_leads.svg"],
-  ["/getmovers", 1080, "(888) 397-1005", "get_movers_leads", "vantagequotes.com/getmovers", "/partnerlogos/getmovers.svg"],
 ] as const;
 
 for (const [path, width, phone, company, site, logo] of campaigns) {
@@ -152,7 +151,7 @@ test("pickup and destination share one lookup and accept keyboard and pointer se
 
 test("mobile landing pages show the intro and quote before the features", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
-  for (const path of ["/top10", "/", "/tbm", "/tbm-primes", "/getmovers"]) {
+  for (const path of ["/top10", "/", "/tbm", "/tbm-primes"]) {
     await page.goto(path);
     const quote = page.locator("#quote");
     await expect(quote.getByLabel("Pickup ZIP code")).toBeInViewport();

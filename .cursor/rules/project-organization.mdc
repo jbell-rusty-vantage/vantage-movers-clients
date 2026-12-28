@@ -117,7 +117,7 @@ Both apps list `@vantage/api-client`, `@vantage/ui` and `@vantage/utils` in `nex
 **Landing pages** (async Server Components → fetch testimonials → `<LandingPage />`):
 
 - `/` — canonical Vantage landing (`MAIN_SITE` from `content/partners.ts`)
-- `/tbm`, `/tbm-primes`, `/top10`, `/getmovers` — shared landing sections with route-specific attribution, phone and branding
+- `/tbm`, `/tbm-primes`, `/top10` — shared landing sections with route-specific attribution, phone and branding
 
 **Legal pages** — thin `page.tsx` + `PolicyPage` + metadata from `content/legal/*`:
 
@@ -136,7 +136,7 @@ Both apps list `@vantage/api-client`, `@vantage/ui` and `@vantage/utils` in `nex
 
 `content/partners.ts` maps URL slug → API payload:
 
-- `sourceCompany` must match the API's registered source and the quote handler's allowlist (`main_site`, `tbm_leads`, `tbm_prime_leads`, `top10_leads`, `get_movers_leads`).
+- `sourceCompany` must match the API's registered source and the quote handler's allowlist (`main_site`, `tbm_leads`, `tbm_prime_leads`, `top10_leads`).
 - `Header` calls `resolvePartner(pathname)`; `QuoteForm` sends `source_company` + `source_company_site` on submit.
 - Adding a partner: entry in `PARTNERS`, new `src/app/<slug>/page.tsx`, logo under `public/partnerlogos/`.
 

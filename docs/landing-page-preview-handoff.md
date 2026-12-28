@@ -33,7 +33,6 @@ Phone numbers, partner marks and lead attribution come from [partners.ts](../app
 | `/top10` | (888) 724-0625 | `top10_leads` |
 | `/tbm` | (888) 477-9232 | `tbm_leads` |
 | `/tbm-primes` | (888) 477-9232 | `tbm_prime_leads` |
-| `/getmovers` | (888) 397-1005 | `get_movers_leads` |
 
 Use the current route’s phone for new call buttons and `#quote` for estimate links. Top 10 retains its production-host Invoca guard and its dedicated lead-posting behavior. Each route still supplies its own `sourceCompanySite`.
 

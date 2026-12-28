@@ -11,7 +11,7 @@ const SOURCE_COMPANIES = [
   "tbm_leads",
   "tbm_prime_leads",
   "top10_leads",
-  "get_movers_leads",
+  "get_movers_leads", // /getmovers is retired; pages opened before that can still submit.
   "main_site",
 ] as const;
 
