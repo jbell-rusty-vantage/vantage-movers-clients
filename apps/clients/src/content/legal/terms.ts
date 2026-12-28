@@ -1,11 +1,10 @@
-import type { LegalDoc } from "@/types";
+import type { LegalDoc, PolicyContext } from "@/types";
 import { site, telHref } from "@/content/site";
 
 const email = site.email;
 const mailto = `mailto:${email}`;
-const tel = telHref();
 
-export const termsConditions: LegalDoc = {
+export const termsConditions = ({ base, phone }: PolicyContext): LegalDoc => ({
   slug: "terms",
   title: "Terms & Conditions",
   description: `${site.name} Terms & Conditions for use of the website and moving quote services.`,
@@ -53,7 +52,7 @@ export const termsConditions: LegalDoc = {
       blocks: [
         {
           type: "p",
-          html: `By submitting a quote request, you ask ${site.name} to contact you about your request by phone, email, or other contact details you provide. Submitting the quote form includes consent to receive text messages about your move. These messages are governed by our <a href="/sms-terms">SMS Terms & Conditions</a>.`,
+          html: `By submitting a quote request, you ask ${site.name} to contact you about your request by phone, email, or other contact details you provide. Submitting the quote form includes consent to receive text messages about your move. These messages are governed by our <a href="${base}/sms-terms">SMS Terms & Conditions</a>.`,
         },
       ],
     },
@@ -101,17 +100,17 @@ export const termsConditions: LegalDoc = {
       blocks: [
         {
           type: "p",
-          html: `Questions about these Terms & Conditions may be directed to ${site.name} at <a href="${tel}">${site.phone}</a>, <a href="${mailto}">${email}</a>, or ${site.address.line1}, ${site.address.line2}.`,
+          html: `Questions about these Terms & Conditions may be directed to ${site.name} at <a href="${telHref(phone)}">${phone}</a>, <a href="${mailto}">${email}</a>, or ${site.address.line1}, ${site.address.line2}.`,
         },
       ],
     },
   ],
   contact: {
     heading: `Contact ${site.name}`,
-    bodyHtml: `Phone: <a href="${tel}">${site.phone}</a><br />Email: <a href="${mailto}">${email}</a><br />Address: ${site.address.line1}, ${site.address.line2}`,
+    bodyHtml: `Phone: <a href="${telHref(phone)}">${phone}</a><br />Email: <a href="${mailto}">${email}</a><br />Address: ${site.address.line1}, ${site.address.line2}`,
     actions: [
-      { label: "Get a Free Quote", href: "/#quote", variant: "gold", icon: "arrowRight" },
-      { label: "Privacy Policy", href: "/privacy", variant: "ghost" },
+      { label: "Get a Free Quote", href: (base || "/") + "#quote", variant: "gold", icon: "arrowRight" },
+      { label: "Privacy Policy", href: base + "/privacy", variant: "ghost" },
     ],
   },
-};
+});

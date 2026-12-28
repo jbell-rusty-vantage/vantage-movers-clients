@@ -11,7 +11,7 @@ import {
 } from "react";
 import { usePathname } from "next/navigation";
 import { promo } from "@/content/promo";
-import { isLandingPath, resolvePartner } from "@/content/partners";
+import { isLandingPath, partnerPath, resolvePartner } from "@/content/partners";
 import { usePromoTrigger } from "@/hooks/usePromoTrigger";
 import { OfferDialog } from "./OfferDialog";
 
@@ -65,7 +65,8 @@ export function PromoProvider({ children }: { children: ReactNode }) {
     <PromoContext.Provider value={contextValue}>
       {children}
       {promoEnabled && open && (
-        <OfferDialog phone={phoneNumber} onClose={close} isLanding={isLanding} />
+        <OfferDialog phone={phoneNumber} onClose={close} isLanding={isLanding}
+          quoteHref={(partnerPath(partner, "") || "/") + "#quote"} />
       )}
     </PromoContext.Provider>
   );

@@ -1,11 +1,10 @@
-import type { LegalDoc } from "@/types";
+import type { LegalDoc, PolicyContext } from "@/types";
 import { site, telHref } from "@/content/site";
 
 const email = site.email;
 const mailto = `mailto:${email}`;
-const tel = telHref();
 
-export const smsPrivacyPolicy: LegalDoc = {
+export const smsPrivacyPolicy = ({ base, phone }: PolicyContext): LegalDoc => ({
   slug: "sms-privacy",
   title: "SMS Privacy Policy",
   description: `${site.name} SMS Privacy Policy — how we collect, use, and protect information for our SMS program.`,
@@ -20,7 +19,7 @@ export const smsPrivacyPolicy: LegalDoc = {
       blocks: [
         {
           type: "p",
-          html: `This SMS Privacy Policy applies to the ${site.name} SMS Program. It supplements our general <a href="/privacy">Privacy Policy</a> and is intended to describe the privacy practices that apply to text messaging consent and communications.`,
+          html: `This SMS Privacy Policy applies to the ${site.name} SMS Program. It supplements our general <a href="${base}/privacy">Privacy Policy</a> and is intended to describe the privacy practices that apply to text messaging consent and communications.`,
         },
       ],
     },
@@ -68,7 +67,7 @@ export const smsPrivacyPolicy: LegalDoc = {
         },
         {
           type: "p",
-          html: `You can reply <strong>STOP</strong> to unsubscribe from SMS messages at any time. You can reply <strong>HELP</strong> for assistance or contact us at <a href="${tel}">${site.phone}</a> or <a href="${mailto}">${email}</a>.`,
+          html: `You can reply <strong>STOP</strong> to unsubscribe from SMS messages at any time. You can reply <strong>HELP</strong> for assistance or contact us at <a href="${telHref(phone)}">${phone}</a> or <a href="${mailto}">${email}</a>.`,
         },
       ],
     },
@@ -121,17 +120,17 @@ export const smsPrivacyPolicy: LegalDoc = {
       blocks: [
         {
           type: "p",
-          html: `For questions about this SMS Privacy Policy or our SMS program, contact ${site.name} at <a href="${tel}">${site.phone}</a>, <a href="${mailto}">${email}</a>, or ${site.address.line1}, ${site.address.line2}.`,
+          html: `For questions about this SMS Privacy Policy or our SMS program, contact ${site.name} at <a href="${telHref(phone)}">${phone}</a>, <a href="${mailto}">${email}</a>, or ${site.address.line1}, ${site.address.line2}.`,
         },
       ],
     },
   ],
   contact: {
     heading: `${site.name} SMS Support`,
-    bodyHtml: `Phone: <a href="${tel}">${site.phone}</a><br />Email: <a href="${mailto}">${email}</a><br />Address: ${site.address.line1}, ${site.address.line2}`,
+    bodyHtml: `Phone: <a href="${telHref(phone)}">${phone}</a><br />Email: <a href="${mailto}">${email}</a><br />Address: ${site.address.line1}, ${site.address.line2}`,
     actions: [
-      { label: "Get a Free Quote", href: "/#quote", variant: "gold", icon: "arrowRight" },
-      { label: "SMS Terms", href: "/sms-terms", variant: "ghost" },
+      { label: "Get a Free Quote", href: (base || "/") + "#quote", variant: "gold", icon: "arrowRight" },
+      { label: "SMS Terms", href: base + "/sms-terms", variant: "ghost" },
     ],
   },
-};
+});

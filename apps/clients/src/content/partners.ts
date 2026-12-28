@@ -102,6 +102,11 @@ export const PARTNERS: Record<string, PartnerConfig> = {
 /** All partner slugs that have a dedicated landing route. */
 export const PARTNER_SLUGS = Object.keys(PARTNERS);
 
+/** Keep a visitor inside the landing page they came from, e.g. "/top10/privacy". */
+export function partnerPath(partner: PartnerConfig, path: string) {
+  return (partner.slug && "/" + partner.slug) + path;
+}
+
 export function isLandingPath(pathname: string) {
   const slug = pathname.replace(/^\/+|\/+$/g, "");
   return slug === "" || PARTNER_SLUGS.includes(slug);

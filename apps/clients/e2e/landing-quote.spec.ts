@@ -137,7 +137,7 @@ test("pickup and destination share one lookup and accept keyboard and pointer se
   await expect(page.locator("#size")).toHaveValue("Studio");
   await page.getByRole("button", { name: "Next", exact: true }).click();
   await expect(page.getByRole("button", { name: "Get Quote" })).toBeVisible();
-  await expect(page.locator("#quote-disclosure a")).toHaveAttribute("href", "/privacy");
+  await expect(page.locator("#quote-disclosure a")).toHaveAttribute("href", "/top10/privacy");
   await expect(page.locator("#quote input[type=checkbox]")).toHaveCount(0);
   await page.route("**/api/quote", route => route.fulfill({ json: { leadCaptured: false } }));
   await page.getByLabel("First Name").fill("Test");

@@ -15,7 +15,8 @@ export function Invoca({ source }: { source: PartnerConfig }) {
     const tag = source.invocaTagId;
     if (!tag || window.InvocaTagId === tag) return;
     const { hostname, pathname } = window.location;
-    if (pathname.replace(/\/$/, "") !== "/" + source.slug) return;
+    // The landing page and its policy pages, e.g. /top10 and /top10/privacy.
+    if (pathname.split("/")[1] !== source.slug) return;
     // The reporting site for TBM is still vantagequotes.com. The shared
     // Clients deployment also serves both TBM campaigns on vantagemoves.com.
     if (hostname !== "vantagemoves.com" &&

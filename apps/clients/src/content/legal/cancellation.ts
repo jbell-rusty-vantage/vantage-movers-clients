@@ -1,12 +1,13 @@
-import type { LegalDoc } from "@/types";
+import type { LegalDoc, PolicyContext } from "@/types";
 import { site } from "@/content/site";
 
 const email = site.email;
 const mailto = `mailto:${email}`;
+// Existing customers cancel here. Partner numbers are only for new moving calls.
 const phone = "(954) 839-6936";
 const tel = "tel:+19548396936";
 
-export const cancellationPolicy: LegalDoc = {
+export const cancellationPolicy = ({ base }: PolicyContext): LegalDoc => ({
   slug: "cancellation",
   title: "Cancellation Policy",
   description:
@@ -91,7 +92,7 @@ export const cancellationPolicy: LegalDoc = {
     bodyHtml: `Email <a href="${mailto}">${email}</a><br />Call <a href="${tel}">${phone}</a> · ${site.hours}`,
     actions: [
       { label: "Email Support", href: mailto, variant: "gold", icon: "arrowRight" },
-      { label: "Privacy Policy", href: "/privacy", variant: "ghost" },
+      { label: "Privacy Policy", href: base + "/privacy", variant: "ghost" },
     ],
   },
-};
+});

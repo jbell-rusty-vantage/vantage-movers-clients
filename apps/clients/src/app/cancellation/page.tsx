@@ -1,13 +1,7 @@
-import type { Metadata } from "next";
-import { site } from "@/content/site";
-import { cancellationPolicy } from "@/content/legal/cancellation";
-import { PolicyPage } from "@/components/policy/PolicyPage";
+import { PolicyRoute, policyMetadata } from "@/components/policy/PolicyRoute";
 
-export const metadata: Metadata = {
-  title: `${cancellationPolicy.title} — ${site.name}`,
-  description: cancellationPolicy.description,
-};
+export const generateMetadata = () => policyMetadata("cancellation");
 
 export default function Cancellation() {
-  return <PolicyPage doc={cancellationPolicy} />;
+  return <PolicyRoute slug="cancellation" />;
 }

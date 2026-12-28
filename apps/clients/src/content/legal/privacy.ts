@@ -1,11 +1,10 @@
-import type { LegalDoc } from "@/types";
+import type { LegalDoc, PolicyContext } from "@/types";
 import { site, telHref } from "@/content/site";
 
 const email = site.email;
 const mailto = `mailto:${email}`;
-const tel = telHref();
 
-export const privacyPolicy: LegalDoc = {
+export const privacyPolicy = ({ base, phone }: PolicyContext): LegalDoc => ({
   slug: "privacy",
   title: "Privacy Policy",
   description:
@@ -166,7 +165,7 @@ export const privacyPolicy: LegalDoc = {
       blocks: [
         {
           type: "p",
-          html: `We do not sell your personal information for money. Certain sharing of information with our marketing or carrier partners may be considered a "sale" or "sharing" for targeted advertising under some state laws. You may opt out of such sharing at any time by emailing us at <a href="${mailto}">${email}</a> with the subject line "Do Not Sell My Personal Information," or by calling <a href="${tel}">${site.phone}</a>.`,
+          html: `We do not sell your personal information for money. Certain sharing of information with our marketing or carrier partners may be considered a "sale" or "sharing" for targeted advertising under some state laws. You may opt out of such sharing at any time by emailing us at <a href="${mailto}">${email}</a> with the subject line "Do Not Sell My Personal Information," or by calling <a href="${telHref(phone)}">${phone}</a>.`,
         },
       ],
     },
@@ -217,10 +216,10 @@ export const privacyPolicy: LegalDoc = {
   ],
   contact: {
     heading: "Vantage Movers — Privacy Team",
-    bodyHtml: `Email <a href="${mailto}">${email}</a><br />Call <a href="${tel}">${site.phone}</a> · ${site.hours}<br />${site.address.line1}, ${site.address.line2}`,
+    bodyHtml: `Email <a href="${mailto}">${email}</a><br />Call <a href="${telHref(phone)}">${phone}</a> · ${site.hours}<br />${site.address.line1}, ${site.address.line2}`,
     actions: [
-      { label: "Get a Free Quote", href: "/#quote", variant: "gold", icon: "arrowRight" },
-      { label: "Cancellation Policy", href: "/cancellation", variant: "ghost" },
+      { label: "Get a Free Quote", href: (base || "/") + "#quote", variant: "gold", icon: "arrowRight" },
+      { label: "Cancellation Policy", href: base + "/cancellation", variant: "ghost" },
     ],
   },
-};
+});

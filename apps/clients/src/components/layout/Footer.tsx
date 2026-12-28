@@ -4,7 +4,7 @@ import { LandingLink } from "./LandingLink";
 import { usePathname } from "next/navigation";
 import { site } from "@/content/site";
 import { quickLinks } from "@/content/navigation";
-import { isLandingPath, resolvePartner } from "@/content/partners";
+import { isLandingPath, partnerPath, resolvePartner } from "@/content/partners";
 import { CallLink } from "@/components/ui/CallLink";
 import Image from "next/image";
 
@@ -57,7 +57,11 @@ export function Footer() {
           <p>© {site.copyrightYear} Vantage Movers</p>
           <nav aria-label="Policies and consumer resources">
             <ul className="site-footer__links">
-              {quickLinks.map(link => <li key={link.href}><FooterLink {...link} /></li>)}
+              {quickLinks.map(link => (
+                <li key={link.href}>
+                  <FooterLink {...link} href={link.newTab ? link.href : partnerPath(partner, link.href)} />
+                </li>
+              ))}
               {!isLandingPath(pathname) && <li><FooterLink href={quoteHref} label="Get a Quote" /></li>}
             </ul>
           </nav>

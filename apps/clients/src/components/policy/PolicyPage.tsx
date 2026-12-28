@@ -1,5 +1,5 @@
-import Link from "next/link";
 import type { LegalBlock, LegalDoc, LegalContactAction } from "@/types";
+import { LandingLink } from "@/components/layout/LandingLink";
 import { Icon } from "@/components/ui/Icon";
 
 function Block({ block }: { block: LegalBlock }) {
@@ -13,6 +13,17 @@ function Block({ block }: { block: LegalBlock }) {
         <ul>
           {block.items.map((item, i) => (
             <li key={i} dangerouslySetInnerHTML={{ __html: item }} />
+          ))}
+        </ul>
+      );
+    case "links":
+      return (
+        <ul className="p-links">
+          {block.items.map((item) => (
+            <li key={item.href}>
+              <a href={item.href} target="_blank" rel="noopener noreferrer">{item.label}</a>
+              <span>{item.detail}</span>
+            </li>
           ))}
         </ul>
       );
@@ -38,9 +49,9 @@ function ContactAction({ action }: { action: LegalContactAction }) {
   );
   if (action.href.startsWith("/") && !action.href.startsWith("//")) {
     return (
-      <Link className={cls} href={action.href}>
+      <LandingLink className={cls} href={action.href}>
         {inner}
-      </Link>
+      </LandingLink>
     );
   }
   return (
@@ -50,13 +61,13 @@ function ContactAction({ action }: { action: LegalContactAction }) {
   );
 }
 
-export function PolicyPage({ doc }: { doc: LegalDoc }) {
+export function PolicyPage({ doc, homeHref }: { doc: LegalDoc; homeHref: string }) {
   return (
     <main>
       <section className="p-hero">
         <div className="wrap section-head">
           <span className="p-hero__crumb">
-            <Link href="/">Home</Link>
+            <LandingLink href={homeHref}>Home</LandingLink>
             <Icon name="chevronRight" />
             {doc.title}
           </span>

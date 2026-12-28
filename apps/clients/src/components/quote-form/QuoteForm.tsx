@@ -5,7 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { resolvePartnerReference } from "@/lib/partner-reference";
-import { PARTNERS, type PartnerConfig } from "@/content/partners";
+import { PARTNERS, partnerPath, type PartnerConfig } from "@/content/partners";
 import { trackQuote } from "@/lib/analytics";
 import {
   MOVE_SIZES,
@@ -270,7 +270,7 @@ export function QuoteForm({ source }: { source: PartnerConfig }) {
         <p className="quote__consent" id="quote-disclosure">
           By submitting this form, you acknowledge that Vantage Movers may contact you with updates, offers,
           and information relevant to your moving process. You also agree to our{" "}
-          <a href="/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a>.
+          <a href={partnerPath(source, "/privacy")} target="_blank" rel="noopener noreferrer">privacy policy</a>.
         </p>
       </div>
     </div>

@@ -1,8 +1,8 @@
 import Image from "next/image";
-import Link from "next/link";
 import { Icon } from "@/components/ui/Icon";
 import { CallLink } from "@/components/ui/CallLink";
-import { site } from "@/content/site";
+import { LandingLink } from "@/components/layout/LandingLink";
+import { partnerPath, type PartnerConfig } from "@/content/partners";
 import "./confirmation.css";
 
 export const confirmationMetadata = {
@@ -16,7 +16,7 @@ const nextSteps = [
   ["Talk through your quote", "We’ll explain the price and your options. You decide whether to book."],
 ];
 
-export function QuoteConfirmation({ phone = site.phone }: { phone?: string }) {
+export function QuoteConfirmation({ source }: { source: PartnerConfig }) {
   return (
     <main className="landing-page quote-confirmation">
       <section className="hero" aria-labelledby="confirmation-title">
@@ -27,7 +27,7 @@ export function QuoteConfirmation({ phone = site.phone }: { phone?: string }) {
             <p className="hero__lede">A moving coordinator will call the number you provided to discuss your free quote.</p>
             <div className="confirmation-call">
               <h2>Have questions before we call?</h2>
-              <CallLink phone={phone} location="quote_result" className="btn btn--primary" />
+              <CallLink phone={source.phone} location="quote_result" className="btn btn--primary" />
             </div>
           </div>
           <figure className="hero__photo">
@@ -53,7 +53,7 @@ export function QuoteConfirmation({ phone = site.phone }: { phone?: string }) {
       <div className="wrap confirmation-trust">
         <span><Icon name="shield" /> Licensed moving broker</span>
         <span><Icon name="truck" /> Coordination with licensed and insured carriers</span>
-        <Link href="/privacy">How we protect your information</Link>
+        <LandingLink href={partnerPath(source, "/privacy")}>How we protect your information</LandingLink>
       </div>
     </main>
   );

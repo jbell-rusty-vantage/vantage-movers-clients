@@ -1,13 +1,7 @@
-import type { Metadata } from "next";
-import { site } from "@/content/site";
-import { smsPrivacyPolicy } from "@/content/legal/sms-privacy";
-import { PolicyPage } from "@/components/policy/PolicyPage";
+import { PolicyRoute, policyMetadata } from "@/components/policy/PolicyRoute";
 
-export const metadata: Metadata = {
-  title: `${smsPrivacyPolicy.title} — ${site.name}`,
-  description: smsPrivacyPolicy.description,
-};
+export const generateMetadata = () => policyMetadata("sms-privacy");
 
 export default function SmsPrivacy() {
-  return <PolicyPage doc={smsPrivacyPolicy} />;
+  return <PolicyRoute slug="sms-privacy" />;
 }

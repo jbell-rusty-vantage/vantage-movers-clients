@@ -1,0 +1,57 @@
+import { expect, test } from "playwright/test";
+
+test.use({
+  baseURL: "http://127.0.0.1:" + (process.env.CLIENTS_TEST_PORT || "3000"),
+  channel: process.env.PLAYWRIGHT_CHANNEL,
+});
+
+const policies = ["Privacy Policy", "Terms & Conditions", "SMS Privacy Policy", "SMS Terms", "Cancellation Policy", "Consumer Information"];
+const cancellationLine = "tel:+19548396936";
+
+for (const [path, phone, logo] of [
+  ["/top10", "(888) 724-0625", "/Top10-New-Logo.svg"],
+  ["/tbm", "(888) 316-4387", "/partnerlogos/tbm_leads.svg"],
+  ["/tbm-primes", "(888) 308-3612", "/partnerlogos/tbm_leads.svg"],
+  ["/getmovers", "(888) 397-1005", "/partnerlogos/getmovers.svg"],
+] as const) {
+  test(path + " policies keep the partner header, number and links", async ({ page }) => {
+    const dial = phone.replace(/\D/g, "");
+    await page.goto(path);
+    for (const name of policies) {
+      await page.getByRole("contentinfo").getByRole("link", { name, exact: true }).click();
+      await expect(page).toHaveURL(new RegExp(path + "/[a-z-]+$"));
+      await expect(page.locator(".partner-slot")).toHaveAttribute("src", logo);
+      await expect(page.locator(".site-header__call")).toHaveAttribute("href", "tel:" + dial);
+      for (const link of await page.locator('a[href^="tel:"]').all()) {
+        const href = (await link.getAttribute("href"))!;
+        if (name === "Cancellation Policy" && href === cancellationLine) continue;
+        expect(href.replace(/\D/g, "")).toMatch(new RegExp("^1?" + dial + "$"));
+      }
+      // Nothing on the page may lead back out to the unbranded copy or home page.
+      const internal = await page.locator('main a[href^="/"], footer a[href^="/"]')
+        .evaluateAll(links => links.map(link => link.getAttribute("href")!));
+      expect(internal.filter(href => !href.startsWith(path) && !["/your-rights", "/ready-to-move"].includes(href))).toEqual([]);
+    }
+    await page.locator(".p-hero__crumb a").click();
+    await expect(page).toHaveURL(path);
+  });
+}
+
+test("the canonical policies stay unbranded and unknown policy paths are not found", async ({ page, request }) => {
+  await page.goto("/privacy");
+  await expect(page.locator(".partner-slot")).toHaveCount(0);
+  await expect(page.getByRole("contentinfo").getByRole("link", { name: "Cancellation Policy" })).toHaveAttribute("href", "/cancellation");
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  for (const path of ["/top10/unknown", "/unknown/privacy"]) expect((await request.get(path)).status()).toBe(404);
+});
+
+test("consumer information lists carriers with their federal records", async ({ page }) => {
+  await page.goto("/top10/consumer-information");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Consumer Information");
+  const carriers = page.locator(".p-links a");
+  if (await carriers.count()) {
+    await expect(carriers.first()).toHaveAttribute("href", /safer\.fmcsa\.dot\.gov.*query_string=\d+/);
+  } else {
+    await expect(page.locator("#carriers")).toContainText("(888) 724-0625");
+  }
+});

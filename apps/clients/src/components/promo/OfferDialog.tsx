@@ -1,15 +1,15 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { promo } from "@/content/promo";
 import { CallLink } from "@/components/ui/CallLink";
+import { LandingLink } from "@/components/layout/LandingLink";
 import { Icon } from "@/components/ui/Icon";
 import { useLockBodyScroll } from "@/hooks/useLockBodyScroll";
 
-type OfferProps = { onClose: () => void; phone?: string; isLanding: boolean };
+type OfferProps = { onClose: () => void; phone?: string; isLanding: boolean; quoteHref: string };
 
-export function OfferDialog({ onClose, phone, isLanding }: OfferProps) {
+export function OfferDialog({ onClose, phone, isLanding, quoteHref }: OfferProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   useLockBodyScroll(true);
   useEffect(() => {
@@ -52,7 +52,7 @@ export function OfferDialog({ onClose, phone, isLanding }: OfferProps) {
           {isLanding ? (
             <button className="btn btn--quiet" type="button" onClick={resumeQuote}>Continue with my online quote</button>
           ) : (
-            <Link className="btn btn--quiet" href="/#quote" onClick={onClose}>Get a free online quote</Link>
+            <LandingLink className="btn btn--quiet" href={quoteHref} onClick={onClose}>Get a free online quote</LandingLink>
           )}
         </div>
       </div>

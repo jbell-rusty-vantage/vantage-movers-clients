@@ -1,11 +1,10 @@
-import type { LegalDoc } from "@/types";
+import type { LegalDoc, PolicyContext } from "@/types";
 import { site, telHref } from "@/content/site";
 
 const email = site.email;
 const mailto = `mailto:${email}`;
-const tel = telHref();
 
-export const smsTerms: LegalDoc = {
+export const smsTerms = ({ base, phone }: PolicyContext): LegalDoc => ({
   slug: "sms-terms",
   title: "SMS Terms & Conditions",
   description: `${site.name} SMS Terms & Conditions for the Vantage Home Movers SMS Program.`,
@@ -65,7 +64,7 @@ export const smsTerms: LegalDoc = {
       blocks: [
         {
           type: "p",
-          html: `Reply <strong>HELP</strong> for assistance or contact us at <a href="${tel}">${site.phone}</a> or <a href="${mailto}">${email}</a>.`,
+          html: `Reply <strong>HELP</strong> for assistance or contact us at <a href="${telHref(phone)}">${phone}</a> or <a href="${mailto}">${email}</a>.`,
         },
       ],
     },
@@ -84,7 +83,7 @@ export const smsTerms: LegalDoc = {
       id: "privacy",
       index: "08",
       title: "Privacy",
-      blocks: [{ type: "p", html: 'See our <a href="/sms-privacy">SMS Privacy Policy</a>.' }],
+      blocks: [{ type: "p", html: `See our <a href="${base}/sms-privacy">SMS Privacy Policy</a>.` }],
     },
     {
       id: "carrier",
@@ -101,17 +100,17 @@ export const smsTerms: LegalDoc = {
       blocks: [
         {
           type: "p",
-          html: `${site.name}<br />Phone: <a href="${tel}">${site.phone}</a><br />Email: <a href="${mailto}">${email}</a><br />Address: ${site.address.line1}, ${site.address.line2}`,
+          html: `${site.name}<br />Phone: <a href="${telHref(phone)}">${phone}</a><br />Email: <a href="${mailto}">${email}</a><br />Address: ${site.address.line1}, ${site.address.line2}`,
         },
       ],
     },
   ],
   contact: {
     heading: `${site.name} SMS Support`,
-    bodyHtml: `Phone: <a href="${tel}">${site.phone}</a><br />Email: <a href="${mailto}">${email}</a><br />Address: ${site.address.line1}, ${site.address.line2}`,
+    bodyHtml: `Phone: <a href="${telHref(phone)}">${phone}</a><br />Email: <a href="${mailto}">${email}</a><br />Address: ${site.address.line1}, ${site.address.line2}`,
     actions: [
-      { label: "SMS Privacy Policy", href: "/sms-privacy", variant: "gold", icon: "arrowRight" },
-      { label: "Get a Free Quote", href: "/#quote", variant: "ghost" },
+      { label: "SMS Privacy Policy", href: base + "/sms-privacy", variant: "gold", icon: "arrowRight" },
+      { label: "Get a Free Quote", href: (base || "/") + "#quote", variant: "ghost" },
     ],
   },
-};
+});
