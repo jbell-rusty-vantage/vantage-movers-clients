@@ -25,9 +25,7 @@ export type PolicySlug = keyof typeof policies;
 export const POLICY_SLUGS = Object.keys(policies) as PolicySlug[];
 
 function getPolicy(slug: PolicySlug, source: PartnerConfig) {
-  // Policies opened from a partner page show that partner's number.
-  const phone = source.slug ? source.phone ?? site.phone : site.phone;
-  return policies[slug]({ base: partnerPath(source, ""), phone });
+  return policies[slug]({ base: partnerPath(source, ""), phone: source.phone ?? site.phone });
 }
 
 export async function policyMetadata(slug: PolicySlug, source = MAIN_SITE): Promise<Metadata> {

@@ -8,7 +8,7 @@ Each entry point passes its [partner configuration](../apps/clients/src/content/
 
 | Entry point | `source_company` | `source_company_site` | Configured sales phone |
 | --- | --- | --- | --- |
-| [`/`](../apps/clients/src/app/page.tsx) | `main_site` | `vantagequotes.com` | (888) 397-1005 |
+| [`/`](../apps/clients/src/app/page.tsx) | `main_site` | `vantagequotes.com` | (888) 477-9232 |
 | [`/top10`](../apps/clients/src/app/top10/page.tsx) | `top10_leads` | `vantagemoves.com/top10` | (888) 724-0625 |
 | [`/tbm`](../apps/clients/src/app/tbm/page.tsx) | `tbm_leads` | `vantagequotes.com/tbm` | (888) 316-4387 |
 | [`/tbm-primes`](../apps/clients/src/app/tbm-primes/page.tsx) | `tbm_prime_leads` | `vantagequotes.com/tbm-primes` | (888) 308-3612 |

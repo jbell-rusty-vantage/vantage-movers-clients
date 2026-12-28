@@ -1,3 +1,5 @@
+import { site } from "@/content/site";
+
 /**
  * Lead-source / partner configuration.
  *
@@ -44,7 +46,7 @@ export const MAIN_SITE: PartnerConfig = {
   name: "Vantage Home Movers",
   sourceCompany: "main_site",
   sourceCompanySite: "vantagequotes.com",
-  phone: "(888) 397-1005",
+  phone: site.phone,
 };
 
 const tbmBrand = {

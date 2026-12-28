@@ -7,7 +7,7 @@ test.use({
 });
 
 const campaigns = [
-  ["/", 1440, "(888) 397-1005", "main_site", "vantagequotes.com", null],
+  ["/", 1440, "(888) 477-9232", "main_site", "vantagequotes.com", null],
   ["/top10", 320, "(888) 724-0625", "top10_leads", "vantagemoves.com/top10", "/Top10-New-Logo.svg"],
   ["/tbm", 390, "(888) 316-4387", "tbm_leads", "vantagequotes.com/tbm", "/partnerlogos/tbm_leads.svg"],
   ["/tbm-primes", 820, "(888) 308-3612", "tbm_prime_leads", "vantagequotes.com/tbm-primes", "/partnerlogos/tbm_leads.svg"],
