@@ -32,12 +32,6 @@
     "**/*.mts"
   ],
   "exclude": [
-    "node_modules",
-    "src/stories",
-    "**/*.stories.tsx",
-    "**/*.stories.ts",
-    ".storybook",
-    "vitest.config.ts",
-    "vitest.shims.d.ts"
+    "node_modules"
   ]
 }
