@@ -4,7 +4,7 @@ import type { NextConfig } from "next";
 const monorepoRoot = path.join(__dirname, "../..");
 
 const nextConfig: NextConfig = {
-  transpilePackages: ["@vantage/api-client", "@vantage/ui", "@vantage/utils"],
+  transpilePackages: ["@vantage/api-client"],
   outputFileTracingRoot: monorepoRoot,
   reactCompiler: true,
   // Some redirect tools encode the "#" of "/tbm#quote", which asks for a page named

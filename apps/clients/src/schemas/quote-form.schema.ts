@@ -21,8 +21,6 @@ export const MOVE_SIZES = [
   "Office",
 ] as const;
 
-export type MoveSize = (typeof MOVE_SIZES)[number];
-
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const ZIP_RE = /^\d{5}$/;
 /** A dialable U.S. number: area code and exchange never start with 0 or 1. */
@@ -79,9 +77,7 @@ export const STEP_FIELDS: Record<number, (keyof QuoteFormInput)[]> = {
   2: ["firstName", "lastName", "email", "phone"],
 };
 
+/** Answer from POST /api/quote. */
 export interface QuoteResult {
-  low: number; // USD, rounded to nearest 50
-  high: number; // USD, ~1.34 x low
-  miles: number; // estimated route distance
   leadCaptured?: boolean; // true when the backend accepted the lead
 }

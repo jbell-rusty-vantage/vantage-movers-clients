@@ -1,49 +1,27 @@
 /* ============================================================
-   Vantage Movers - Design tokens, theme, base element styles
+   Base element styles. landing.css loads later and overrides
+   most of these; its tokens are the ones to edit.
    ============================================================ */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-navy: var(--navy);
-  --color-trust-blue: var(--trust-blue);
-  --color-bright-blue: var(--bright-blue);
-  --color-gold: var(--gold);
-  --color-pale-gold: var(--pale-gold);
-  --color-cool-white: var(--cool-white);
-  --color-steel: var(--steel);
-  --color-steel-100: var(--steel-100);
-  --color-steel-200: var(--steel-200);
   --font-sans: var(--font-body);
-  --font-head: var(--font-head);
 }
 
 :root {
   --navy: #062b55;
   --trust-blue: #145da0;
-  --bright-blue: #2e86de;
-  --gold: #f4b400;
-  --pale-gold: #fff3d1;
   --white: #ffffff;
   --cool-white: #f5f8fb;
   --near-black: #111827;
   --steel: #64748b;
   --steel-200: #e2e8f0;
   --steel-100: #eef2f7;
-  --cta: var(--trust-blue);
-  --cta-hover: var(--navy);
-  --cta-text: #ffffff;
-  --accent: var(--gold);
   --radius: 12px;
   --radius-sm: 8px;
   --radius-lg: 20px;
   --font-head: var(--font-display), system-ui, sans-serif;
-  --shadow-sm: 0 1px 2px rgba(6, 43, 85, 0.06), 0 1px 3px rgba(6, 43, 85, 0.08);
-  --shadow-md: 0 4px 14px rgba(6, 43, 85, 0.08), 0 2px 6px rgba(6, 43, 85, 0.06);
   --shadow-lg: 0 18px 50px rgba(6, 43, 85, 0.16), 0 8px 20px rgba(6, 43, 85, 0.1);
-  --shadow-xl: 0 30px 80px rgba(6, 43, 85, 0.28);
   --maxw: 1200px;
-  --hero-overlay: 0.62;
   --background: var(--cool-white);
   --foreground: var(--near-black);
 }
@@ -108,85 +86,15 @@ button {
   width: 100%;
 }
 
-.section {
-  padding: 96px 0;
-}
-
-.section--tight {
-  padding: 72px 0;
-}
-
-.section__head {
-  margin: 0 auto 56px;
-  max-width: 720px;
-  text-align: center;
-}
-
-.section__head h2 {
-  font-size: clamp(30px, 4vw, 46px);
-  margin-bottom: 18px;
-}
-
-.section__head p {
-  color: var(--steel);
-  font-size: 18px;
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(26px);
-  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.reveal.in {
-  opacity: 1;
-  transform: none;
-}
-
-.reveal[data-d="1"] {
-  transition-delay: 0.08s;
-}
-
-.reveal[data-d="2"] {
-  transition-delay: 0.16s;
-}
-
-.reveal[data-d="3"] {
-  transition-delay: 0.24s;
-}
-
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.4;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .reveal,
-  .truststrip__track,
-  .testi__track {
-    animation: none;
-    opacity: 1;
-    transform: none;
-    transition: none;
   }
 }
 
 @media (max-width: 600px) {
   .wrap {
     padding: 0 18px;
-  }
-
-  .section {
-    padding: 64px 0;
   }
 }
 
@@ -197,14 +105,6 @@ button {
 
   .wrap {
     padding: 0 14px;
-  }
-
-  .section {
-    padding: 52px 0;
-  }
-
-  .section__head {
-    margin-bottom: 34px;
   }
 }
 
