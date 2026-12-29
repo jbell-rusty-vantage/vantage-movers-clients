@@ -1,5 +1,7 @@
 # Partner landing page handoff
 
+> **Superseded (December 28, 2026).** These pages are live. For current phones, tags and behavior use the [partner sites map](partner-sites-implementation-map.md).
+
 This handoff records the design and the preview state **before production promotion**. See the [production release record](top10-production-release.md) for the deployed version, verification, and outstanding external checks.
 
 [Owner preview](https://vantage-top10-preview.vercel.app/top10) · [Local hot reload](http://127.0.0.1:3000/top10) · [Owner’s Miro board](https://miro.com/app/board/uXjVHJNbCY8=/)
@@ -33,7 +35,6 @@ Phone numbers, partner marks and lead attribution come from [partners.ts](../app
 | `/top10` | (888) 724-0625 | `top10_leads` |
 | `/tbm` | (888) 477-9232 | `tbm_leads` |
 | `/tbm-primes` | (888) 477-9232 | `tbm_prime_leads` |
-| `/getmovers` | (888) 397-1005 | `get_movers_leads` |
 
 Use the current route’s phone for new call buttons and `#quote` for estimate links. Top 10 retains its production-host Invoca guard and its dedicated lead-posting behavior. Each route still supplies its own `sourceCompanySite`.
 

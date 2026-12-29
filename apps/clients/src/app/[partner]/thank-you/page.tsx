@@ -12,5 +12,5 @@ export function generateStaticParams() {
 export default async function PartnerThankYouPage({ params }: { params: Promise<{ partner: string }> }) {
   const { partner } = await params;
   if (!Object.hasOwn(PARTNERS, partner)) notFound();
-  return <QuoteConfirmation phone={PARTNERS[partner].phone} />;
+  return <QuoteConfirmation source={PARTNERS[partner]} />;
 }

@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { site } from "@/content/site";
 
 /**
  * Lead-source / partner configuration.
@@ -16,7 +16,6 @@ export type SourceCompany =
   | "tbm_leads"
   | "tbm_prime_leads"
   | "top10_leads"
-  | "get_movers_leads"
   | "main_site";
 
 export interface PartnerConfig {
@@ -36,8 +35,8 @@ export interface PartnerConfig {
   logoWidth?: number;
   /** Intrinsic logo height (px) for next/image. */
   logoHeight?: number;
-  /** Optional header-only sizing tweaks for unusually shaped partner logos. */
-  logoStyle?: CSSProperties;
+  /** Public Invoca tag for this page's own number, loaded on its landing and policy pages. */
+  invocaTagId?: string;
   /** Accessible label for the partner logo. */
   alt?: string;
 }
@@ -47,15 +46,7 @@ export const MAIN_SITE: PartnerConfig = {
   name: "Vantage Home Movers",
   sourceCompany: "main_site",
   sourceCompanySite: "vantagequotes.com",
-  phone: "(888) 397-1005",
-};
-
-const top10Logo = {
-  logo: "/Top10-New-Logo.svg",
-  logoWidth: 300,
-  logoHeight: 54,
-  logoStyle: { width: "clamp(5rem, 16vw, 8rem)", maxWidth: "100%" },
-  alt: "Top 10 Movers",
+  phone: site.phone,
 };
 
 export const PARTNERS: Record<string, PartnerConfig> = {
@@ -64,46 +55,52 @@ export const PARTNERS: Record<string, PartnerConfig> = {
     name: "TBM",
     sourceCompany: "tbm_leads",
     sourceCompanySite: "vantagequotes.com/tbm",
+    phone: "(888) 316-4387",
+    invocaTagId: "2054/1311993143",
     logo: "/partnerlogos/tbm_leads.svg",
     logoWidth: 190,
     logoHeight: 50,
-    alt: "TBM",
+    alt: "Best Moving",
   },
   "tbm-primes": {
     slug: "tbm-primes",
     name: "TBM Prime",
     sourceCompany: "tbm_prime_leads",
     sourceCompanySite: "vantagequotes.com/tbm-primes",
-    ...top10Logo,
+    phone: "(888) 308-3612",
+    invocaTagId: "2054/1745759082",
+    logo: "/partnerlogos/prime_moving_experts.svg",
+    logoWidth: 175,
+    logoHeight: 30,
+    alt: "Prime Moving Experts",
   },
   top10: {
     slug: "top10",
     name: "Top 10",
     sourceCompany: "top10_leads",
     sourceCompanySite: "vantagemoves.com/top10",
-    phone: "(888) 397-1005",
-    ...top10Logo,
-  },
-  getmovers: {
-    slug: "getmovers",
-    name: "GetMovers",
-    sourceCompany: "get_movers_leads",
-    sourceCompanySite: "vantagequotes.com/getmovers",
-    logo: "/partnerlogos/getmovers.svg",
-    phone: "(888) 397-1005",
-    logoWidth: 207,
-    logoHeight: 20,
-    logoStyle: { height: "auto", width: "190px" },
-    alt: "GetMovers",
+    phone: "(888) 724-0625",
+    invocaTagId: "1666/0059077809",
+    logo: "/Top10-New-Logo.svg",
+    logoWidth: 300,
+    logoHeight: 54,
+    alt: "Top 10 Movers",
   },
 };
 
 /** All partner slugs that have a dedicated landing route. */
 export const PARTNER_SLUGS = Object.keys(PARTNERS);
 
+/** Keep a visitor inside the landing page they came from, e.g. "/top10/privacy". */
+export function partnerPath(partner: PartnerConfig, path: string) {
+  return (partner.slug && "/" + partner.slug) + path;
+}
+
 export function isLandingPath(pathname: string) {
   const slug = pathname.replace(/^\/+|\/+$/g, "");
-  return slug === "" || PARTNER_SLUGS.includes(slug);
+  // Vercel renders "/" as "/index" when it refreshes the cached page. Treating that as
+  // another page made the server HTML differ from the browser's and broke hydration.
+  return slug === "" || slug === "index" || PARTNER_SLUGS.includes(slug);
 }
 
 /**

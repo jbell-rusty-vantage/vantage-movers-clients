@@ -25,6 +25,8 @@ export type MoveSize = (typeof MOVE_SIZES)[number];
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const ZIP_RE = /^\d{5}$/;
+/** A dialable U.S. number: area code and exchange never start with 0 or 1. */
+const US_PHONE_RE = /^1?[2-9]\d{2}[2-9]\d{6}$/;
 
 export const quoteFormSchema = z.object({
   // --- Step 1: Location --- (5-digit ZIPs => pickup_zip / destination_zip)
@@ -46,19 +48,26 @@ export const quoteFormSchema = z.object({
   phone: z
     .string()
     .trim()
-    .refine((v) => v.replace(/\D/g, "").length >= 10, "Enter a valid phone number"),
+    .refine((v) => US_PHONE_RE.test(v.replace(/\D/g, "")), "Enter a 10-digit U.S. phone number"),
   email: z.string().trim().regex(EMAIL_RE, "Enter a valid email"),
 });
 
-export type QuoteFormInput = z.input<typeof quoteFormSchema>;
+// The website collects separate names. The intake API still accepts a single name.
+export const quoteFieldsSchema = quoteFormSchema.omit({ name: true }).extend({
+  firstName: z.string().trim().min(1, "Enter your first name"),
+  lastName: z.string().trim().min(1, "Enter your last name"),
+});
+
+export type QuoteFormInput = z.input<typeof quoteFieldsSchema>;
 export type QuoteFormValues = z.output<typeof quoteFormSchema>;
 
-export const emptyQuote: QuoteFormValues = {
+export const emptyQuote: QuoteFormInput = {
   pickup: "",
   dest: "",
   date: "",
   size: "" as QuoteFormValues["size"],
-  name: "",
+  firstName: "",
+  lastName: "",
   phone: "",
   email: "",
 };
@@ -67,7 +76,7 @@ export const emptyQuote: QuoteFormValues = {
 export const STEP_FIELDS: Record<number, (keyof QuoteFormInput)[]> = {
   0: ["pickup", "dest"],
   1: ["date", "size"],
-  2: ["name", "phone", "email"],
+  2: ["firstName", "lastName", "email", "phone"],
 };
 
 export interface QuoteResult {

@@ -1,13 +1,11 @@
-import { Button } from "@/components/ui/Button";
+import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <div className="statepage">
+    <main className="statepage">
       <h1>Page not found</h1>
-      <p>The page you&apos;re looking for doesn&apos;t exist or may have moved.</p>
-      <div className="statepage__actions">
-        <Button href="/">Back to home</Button>
-      </div>
-    </div>
+      <p>The page you’re looking for may have moved.</p>
+      <Link className="btn btn--primary" href="/">Back to home</Link>
+    </main>
   );
 }

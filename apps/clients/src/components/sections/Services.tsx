@@ -1,60 +1,52 @@
-import { services, servicesIntro } from "@/content/services";
-import { resolveSiteImage, type SiteImageKey } from "@/content/images";
-import { Eyebrow } from "@/components/ui/Eyebrow";
-import { Icon } from "@/components/ui/Icon";
-import { ImageFill } from "@/components/ui/ImageFill";
+import Image from "next/image";
+import { CallLink } from "@/components/ui/CallLink";
 
-const SERVICE_IMAGE_KEYS = {
-  longdist: "longDistanceMoves",
-  storage: "packingStorage",
-  office: "officeMoves",
-  military: "militaryMoves",
-} as const;
-
-function serviceImage(
-  service: (typeof services)[number],
-  overrides?: Partial<Record<SiteImageKey, string>>,
-): string {
-  const key = SERVICE_IMAGE_KEYS[service.scene as keyof typeof SERVICE_IMAGE_KEYS];
-  return resolveSiteImage((key && overrides?.[key]) ?? service.image ?? "");
-}
-
-export interface ServicesProps {
-  showIcons?: boolean;
-  /** Override service card photos by registry key or public path. */
-  images?: Partial<Record<SiteImageKey, string>>;
-}
-
-export function Services({ images, showIcons = true }: ServicesProps = {}) {
+export function Services({ phone }: { phone?: string }) {
   return (
-    <section className="section services" id="services" aria-labelledby="services-title">
+    <section id="services" className="services" aria-labelledby="services-title">
       <div className="wrap">
-        <div className="section__head reveal">
-          <Eyebrow center>{servicesIntro.eyebrow}</Eyebrow>
-          <h2 id="services-title">{servicesIntro.title}</h2>
-          <p>{servicesIntro.body}</p>
-        </div>
+        <header className="section-head">
+          <p className="section-head__label">Explore Services Offered</p>
+          <h2 id="services-title">Whatever the Move, <span className="nowrap">We’ve Got You Covered.</span></h2>
+          <p className="section-head__lede">Flexible relocation solutions for every stage of life.</p>
+        </header>
         <div className="services__grid">
-          {services.map((s, i) => (
-            <article className="svc reveal" data-d={(i % 3) + 1} key={s.title}>
-              <ImageFill
-                scene={s.scene}
-                src={serviceImage(s, images)}
-                alt={s.title}
-                sizes="(max-width: 600px) 100vw, (max-width: 980px) 50vw, 25vw"
-                className="svc__img"
-              />
-              <div className="svc__body">
-                {showIcons && (
-                  <span className="svc__ico">
-                    <Icon name={s.icon} />
-                  </span>
-                )}
-                <h3>{s.title}</h3>
-                <p>{s.body}</p>
+          <article className="service-lead">
+            <figure className="service-lead__photo">
+              <Image unoptimized src="/landing/service-long-distance-highway.jpg" width={1024} height={683} loading="lazy" alt="A yellow moving truck travels along a wide interstate highway under a blue sky." />
+            </figure>
+            <div className="service-lead__body">
+              <h3>Long-Distance Moving</h3>
+              <p>With our nationwide footprint we have the moving experts and coordinators ready to help you with your long distance moving journey.</p>
+              <div className="service-lead__actions">
+                <a className="btn btn--primary" href="#quote">Get a Free Quote</a>
+                <CallLink phone={phone} location="services" className="btn btn--outline" />
               </div>
-            </article>
-          ))}
+            </div>
+          </article>
+          <ul className="service-list">
+            <li className="service">
+              <Image unoptimized src="/landing/service-packing.png" width={309} height={215} loading="lazy" alt="Two movers tape a cardboard box shut." />
+              <div className="service__body">
+                <h3>Packing &amp; Storage</h3>
+                <p>Get the full Vantage experience with professional packing and storage services. Your moving team ensures your belongings stay safe during and after moving.</p>
+              </div>
+            </li>
+            <li className="service">
+              <Image unoptimized src="/landing/service-office.png" width={308} height={215} loading="lazy" alt="Two people pack up desks and computer equipment in an office." />
+              <div className="service__body">
+                <h3>Office Moves</h3>
+                <p>From large to small we’ll help coordinate and provide the professional movers you need for a smooth office relocation.</p>
+              </div>
+            </li>
+            <li className="service">
+              <Image unoptimized src="/landing/service-military.png" width={308} height={215} loading="lazy" alt="A service member in uniform stands with his family outside their home beside an American flag." />
+              <div className="service__body">
+                <h3>Military Moves</h3>
+                <p>Vantage Movers is trusted by thousands of military families. Contact us today to see how we can help you with our military family moving services.</p>
+              </div>
+            </li>
+          </ul>
         </div>
       </div>
     </section>

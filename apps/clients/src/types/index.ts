@@ -63,8 +63,8 @@ export interface SiteConfig {
 export interface NavLink {
   label: string;
   href: string;
-  /** Open in a new tab via a plain anchor (e.g. PDF documents). */
-  newTab?: boolean;
+  /** One address for every partner (e.g. PDF documents), so no partner prefix. */
+  shared?: boolean;
 }
 
 export interface Service {
@@ -125,7 +125,6 @@ export interface PromoConfig {
   amount: number;
   inactivitySec: number;
   exitIntent: boolean;
-  urgencyText: string;
 }
 
 export interface LegalSection {
@@ -140,13 +139,21 @@ export type LegalBlock =
   | { type: "p"; html: string }
   | { type: "ul"; items: string[] }
   | { type: "callout"; html: string }
-  | { type: "h3"; text: string };
+  | { type: "h3"; text: string }
+  | { type: "links"; items: { label: string; href: string; detail: string }[] };
 
 export interface LegalContactAction {
   label: string;
   href: string;
   variant: "gold" | "ghost";
   icon?: IconName;
+}
+
+/** The landing page a policy was opened from. */
+export interface PolicyContext {
+  /** Path prefix, "" on the canonical site or "/top10" for a partner. */
+  base: string;
+  phone: string;
 }
 
 export interface LegalDoc {

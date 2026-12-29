@@ -28,7 +28,7 @@ export function Testimonials({ items = [] }: { items?: Testimonial[] }) {
     if (!card.text || seen.has(card.text)) continue;
     seen.add(card.text);
     cards.push(card);
-    if (cards.length === 6) break;
+    if (cards.length === 8) break;
   }
 
   return <TestimonialRow cards={cards} />;

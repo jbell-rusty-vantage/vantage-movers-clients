@@ -203,15 +203,36 @@ export async function getMovingCarriers(options: { pageSize?: number } = {}): Pr
   }
 }
 
-/** Create a form lead in vantage-main-server. */
+/** Waits before sending a lead again when the main server did not answer or answered 5xx. */
+const LEAD_RETRY_DELAYS_MS = [1_000, 3_000];
+
+/**
+ * Create a form lead in vantage-main-server. Every attempt carries the same request id, which the
+ * server uses as its idempotency key, so a retry after a lost answer cannot create a second lead.
+ */
 export async function createFormLead(
   input: CreateFormLeadInput,
+  route?: "api/v1/form-leads",
+): Promise<CreateFormLeadResult> {
+  const requestId = crypto.randomUUID();
+  for (let attempt = 0; ; attempt++) {
+    const result = await sendFormLead(input, requestId, route);
+    const delay = LEAD_RETRY_DELAYS_MS[attempt];
+    if (result.ok || (result.status > 0 && result.status < 500) || delay === undefined) return result;
+    console.warn(`[vantage] form lead attempt ${attempt + 1} failed (${result.status}); sending again`);
+    await new Promise((resolve) => setTimeout(resolve, delay));
+  }
+}
+
+async function sendFormLead(
+  input: CreateFormLeadInput,
+  requestId: string,
   route?: "api/v1/form-leads",
 ): Promise<CreateFormLeadResult> {
   try {
     const res = await fetch(`${API_BASE_URL}/${route ?? FORM_LEAD_ROUTE}`, {
       method: "POST",
-      headers: authHeaders(),
+      headers: { ...authHeaders(), "x-request-id": requestId },
       body: JSON.stringify(input),
       cache: "no-store",
     });

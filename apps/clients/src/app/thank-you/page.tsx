@@ -4,5 +4,5 @@ import { MAIN_SITE } from "@/content/partners";
 export const metadata = confirmationMetadata;
 
 export default function ThankYouPage() {
-  return <QuoteConfirmation phone={MAIN_SITE.phone} />;
+  return <QuoteConfirmation source={MAIN_SITE} />;
 }

@@ -1,10 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState, type Ref } from "react";
-import { Icon } from "@/components/ui/Icon";
-import { Input } from "@/components/ui/Input";
-import { Label } from "@/components/ui/Label";
-import { trackZipNotRecognized } from "@/lib/analytics";
 
 interface ZipSuggestion {
   zip: string;
@@ -17,6 +13,7 @@ interface ZipCompletionFieldProps {
   fieldName: "pickup" | "dest";
   value: string;
   onChange: (value: string) => void;
+  onUnrecognized: () => void;
   onBlur: () => void;
   inputRef: Ref<HTMLInputElement>;
   error?: string;
@@ -25,7 +22,7 @@ interface ZipCompletionFieldProps {
 const prefixCache = new Map<string, ZipSuggestion[]>();
 
 export function ZipCompletionField({
-  id, label, fieldName, value, onChange, onBlur, inputRef, error,
+  id, label, fieldName, value, onChange, onUnrecognized, onBlur, inputRef, error,
 }: ZipCompletionFieldProps) {
   const prefix = value.slice(0, 3);
   const [result, setResult] = useState<{ prefix: string; rows: ZipSuggestion[] | null }>();
@@ -68,9 +65,15 @@ export function ZipCompletionField({
   useEffect(() => {
     if (unknown && lastUnrecognized.current !== value) {
       lastUnrecognized.current = value;
-      trackZipNotRecognized({ field_name: fieldName, zip: value, suggestion_count: 0 });
+      onUnrecognized();
     }
-  }, [fieldName, unknown, value]);
+  }, [onUnrecognized, unknown, value]);
+
+  useEffect(() => {
+    if (showList && activeIndex >= 0) {
+      document.getElementById(id + "-option-" + activeIndex)?.scrollIntoView({ block: "nearest" });
+    }
+  }, [activeIndex, id, showList]);
 
   function select(zip: string) {
     onChange(zip);
@@ -79,12 +82,13 @@ export function ZipCompletionField({
   }
 
   return (
-    <div className={error ? "qf__field has-error" : "qf__field"}>
-      <Label htmlFor={id}>{label}</Label>
-      <div className="qf__zip">
-        <div className="qf__input-ico">
-          <Icon name="pin" />
-          <Input
+    <div className="field">
+      <label htmlFor={id}>{label}</label>
+      <div className="zip">
+        <div className="zip-input">
+          <input
+            name={fieldName}
+            required
             id={id}
             ref={inputRef}
             role="combobox"
@@ -94,7 +98,7 @@ export function ZipCompletionField({
             aria-activedescendant={showList && activeIndex >= 0 ? `${id}-option-${activeIndex}` : undefined}
             aria-invalid={!!error}
             aria-describedby={`${id}-status`}
-            placeholder="5-digit ZIP code"
+            placeholder={fieldName === "pickup" ? "90210" : "75201"}
             autoComplete="off"
             inputMode="numeric"
             maxLength={5}
@@ -131,7 +135,7 @@ export function ZipCompletionField({
             }}
           />
           {showList && (
-            <ul className="qf__zip-options" id={`${id}-options`} role="listbox" aria-label={label}>
+            <ul className="zip-options" id={`${id}-options`} role="listbox" aria-label={label}>
               {matches.map(({ zip, region }, index) => (
                 <li
                   key={zip}
@@ -147,7 +151,7 @@ export function ZipCompletionField({
             </ul>
           )}
         </div>
-        <span id={`${id}-status`} role="status" className={error ? "qf__err" : "qf__zip-status"}>
+        <span id={`${id}-status`} role="status" className={error ? "field__error" : "zip-status"} hidden={!error && !complete}>
           {error || region || (unverified ? "We couldn’t verify this ZIP. You can still continue." : "")}
         </span>
       </div>

@@ -26,7 +26,7 @@ GitHub Actions owns deployments; native Vercel Git deploys are disabled. Two pro
 
 | App | Vercel project | Root | Production |
 |---|---|---|---|
-| Partner sites | `vantage-movers-clients` | `apps/clients` | `vantagequotes.com` |
+| Partner sites | `vantage-movers-clients` | `apps/clients` | `vantagemoves.com` |
 | Main Site | `vantage-movers-clients-main-site` | `apps/main-site` | `vantagehomemovers.com` |
 
 Shared-package and lockfile changes can deploy both apps. Workflows run from the monorepo root and set each project root. Preserve workspace source inclusion. A docs-only commit does not normally trigger deployment because of workflow path filters. Non-main pushes and PRs can both schedule previews; concurrency cancels redundant runs, so use the completed run and its SHA as evidence.
@@ -36,7 +36,7 @@ Shared-package and lockfile changes can deploy both apps. Workflows run from the
 | `VANTAGE_API_BASE_URL` | `https://vantage-movers-main-server.vercel.app` | `https://vantage-sites-preview-api.vercel.app` |
 | `VANTAGE_API_SECRET` | Existing production secret | Unique preview secret; matches preview API |
 | `VANTAGE_API_PROTECTION_BYPASS` | Unset | Preview API's automation bypass; server-only |
-| `FORM_LEAD_ROUTE` | Preserve the existing setting; default is `api/v1/form-leads` | Explicitly `api/v1/form-leads` |
+| `FORM_LEAD_ROUTE` (Main Site only) | Preserve the existing setting; default is `api/v1/form-leads` | Explicitly `api/v1/form-leads` |
 | `GOOGLE_SERVICE_ACCOUNT_JSON` | Existing Places credential | Places-enabled credential; prefer separately restricted preview credential |
 | `VERCEL_ENV` | Platform `production` | Platform `preview`; set explicitly for cloud/local preview builds |
 
@@ -65,7 +65,7 @@ No GA4, Clarity, paid analytics, traffic splitting or new backend attribution sc
 - Frozen install, lint, typecheck, focused tests and production build pass from a fresh checkout. Commands below work without ignored Storybook files.
 - Desktop/mobile pages, language routes, quote steps, validation, keyboard use, legal links, Places autocomplete/details and API-backed content work. Preview has effective noindex/protection; production canonical/sitemap behavior remains correct on promotion.
 - Prove the deployed site's own `/api/quote` creates a synthetic Form Lead in `testvantagemovers_sitepreview`, then read it back from the preview API. Record ref/ID and sanitized evidence. Verify attribution for Main Site and partner pages, consent, move size, LID and retry behavior.
-- Both apps surface `leadCaptured`. Clients returns 502 on a reported Top10 capture failure and an estimate with `leadCaptured: false` for other partner failures. An upstream Top10 `202` currently produces a successful website acknowledgement. For persistence proof, read the exact Lead back from the intended API.
+- Both apps surface `leadCaptured`. Clients returns 502 with `leadCaptured: false` on any reported capture failure. An upstream `202` currently produces a successful website acknowledgement. For persistence proof, read the exact Lead back from the intended API.
 - Exercise backend unavailable, bad auth and validation errors. No conversion-success event on failed capture; no secret/PII in telemetry. Analytics failure must not stop intake. Phone clicks measure intent, not a completed Call Lead or Booking.
 - Verify events in the analytics destination, with variation and environment dimensions and no duplicate initialization. Record collection delays or plan limitations explicitly.
 - Confirm the API reports CRM skipped and messaging disabled, and no production side effects occurred. Use synthetic identity/contact data only. Do not call real customers or submit synthetic leads to production.

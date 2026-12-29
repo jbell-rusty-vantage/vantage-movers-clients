@@ -13,7 +13,6 @@ import { usePathname } from "next/navigation";
 import { promo } from "@/content/promo";
 import { isLandingPath, resolvePartner } from "@/content/partners";
 import { usePromoTrigger } from "@/hooks/usePromoTrigger";
-import { PromoModal } from "./PromoModal";
 import { OfferDialog } from "./OfferDialog";
 
 interface PromoContextValue {
@@ -36,8 +35,9 @@ export function PromoProvider({ children }: { children: ReactNode }) {
   const phoneNumber = partner.phone;
   const isLanding = isLandingPath(pathname);
   const isHomepage = pathname === "/";
-  const promoEnabled = promo.enabled && !pathname.endsWith("/thank-you");
-  const idleSeconds = isHomepage || (isLanding && partner.slug === "top10") ? 10 : promo.inactivitySec;
+  // Landing pages only: never on policy, thank-you or error pages.
+  const promoEnabled = promo.enabled && isLanding;
+  const idleSeconds = isHomepage || partner.slug === "top10" ? 10 : promo.inactivitySec;
   const previousPathname = useRef(pathname);
   const promoSuppressedRef = useRef(false);
   const shouldSuppressPromo = useCallback(() => promoSuppressedRef.current, []);
@@ -65,17 +65,8 @@ export function PromoProvider({ children }: { children: ReactNode }) {
   return (
     <PromoContext.Provider value={contextValue}>
       {children}
-      {promoEnabled && isLanding && open && (
+      {promoEnabled && open && (
         <OfferDialog phone={phoneNumber} onClose={close} />
-      )}
-      {promoEnabled && !isLanding && (
-        <PromoModal
-          open={open}
-          onClose={close}
-          amount={promo.amount}
-          urgencyText={promo.urgencyText}
-          phone={phoneNumber}
-        />
       )}
     </PromoContext.Provider>
   );

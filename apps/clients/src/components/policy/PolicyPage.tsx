@@ -1,5 +1,5 @@
-import Link from "next/link";
 import type { LegalBlock, LegalDoc, LegalContactAction } from "@/types";
+import { LandingLink } from "@/components/layout/LandingLink";
 import { Icon } from "@/components/ui/Icon";
 
 function Block({ block }: { block: LegalBlock }) {
@@ -16,6 +16,17 @@ function Block({ block }: { block: LegalBlock }) {
           ))}
         </ul>
       );
+    case "links":
+      return (
+        <ul className="p-links">
+          {block.items.map((item) => (
+            <li key={item.href}>
+              <a href={item.href} target="_blank" rel="noopener noreferrer">{item.label}</a>
+              <span>{item.detail}</span>
+            </li>
+          ))}
+        </ul>
+      );
     case "callout":
       return (
         <div className="p-callout">
@@ -29,7 +40,7 @@ function Block({ block }: { block: LegalBlock }) {
 }
 
 function ContactAction({ action }: { action: LegalContactAction }) {
-  const cls = `p-btn p-btn--${action.variant}`;
+  const cls = action.variant === "gold" ? "btn btn--primary" : "btn btn--outline-light";
   const inner = (
     <>
       {action.label}
@@ -38,9 +49,9 @@ function ContactAction({ action }: { action: LegalContactAction }) {
   );
   if (action.href.startsWith("/") && !action.href.startsWith("//")) {
     return (
-      <Link className={cls} href={action.href}>
+      <a className={cls} href={action.href} target="_blank" rel="noopener">
         {inner}
-      </Link>
+      </a>
     );
   }
   return (
@@ -50,13 +61,13 @@ function ContactAction({ action }: { action: LegalContactAction }) {
   );
 }
 
-export function PolicyPage({ doc }: { doc: LegalDoc }) {
+export function PolicyPage({ doc, homeHref }: { doc: LegalDoc; homeHref: string }) {
   return (
     <main>
       <section className="p-hero">
-        <div className="pwrap">
+        <div className="wrap section-head">
           <span className="p-hero__crumb">
-            <Link href="/">Home</Link>
+            <LandingLink href={homeHref}>Home</LandingLink>
             <Icon name="chevronRight" />
             {doc.title}
           </span>
@@ -71,7 +82,7 @@ export function PolicyPage({ doc }: { doc: LegalDoc }) {
       </section>
 
       <div className="p-main">
-        <div className="pwrap p-layout">
+        <div className="wrap p-layout">
           <nav className="p-toc" aria-label="Sections">
             <div className="p-toc__label">On this page</div>
             <ol>
