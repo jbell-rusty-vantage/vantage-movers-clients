@@ -1,37 +1,54 @@
-# Organic Main Site implementation map
+# Main Site implementation map
 
-Source baseline is local `main` at `f603587`. Run `pnpm dev:main-site` for `@vantage/main-site` on port 3001. The [workspace map](website-implementation-map.md) covers shared API intake, environment selection and deployment. The Owner CMS section below traces the separate optimization branch.
+`apps/main-site`, package `@vantage/main-site`, local port 3001, live at www.vantagehomemovers.com. The [website map](website-implementation-map.md) covers lead intake, environments and deployment.
 
-## Change organic copy, reviews or carrier information
+## Pages and copy
 
-| Visitor entry | Where to trace |
+| What | Where |
 | --- | --- |
-| `/` | The [homepage route](../apps/main-site/src/app/page.tsx) starts the testimonial request and passes its promise to [HomePage](../apps/main-site/src/components/HomePage.tsx). Homepage sections take their defaults from [content.ts](../apps/main-site/src/lib/content.ts) and [images.ts](../apps/main-site/src/lib/images.ts). |
-| Homepage reviews | [`getTestimonials`](../packages/api-client/src/index.ts) reads authenticated `GET /api/v1/testimonials?published=true&limit=100` with five-minute revalidation. The main server's [testimonial service](https://github.com/jbell-rusty-vantage/vantage-movers-server/blob/560d2f90/src/services/testimonials/testimonial.service.ts) owns the stored records. HomePage streams the results through Suspense and shares the first published review with the [contact section](../apps/main-site/src/components/sections/GetInTouchSection.tsx). Empty or failed reads hide the [carousel](../apps/main-site/src/components/sections/TestimonialsSection.tsx) and leave the contact section's bundled review visible. |
-| `/consumer-information` | The [route](../apps/main-site/src/app/consumer-information/page.tsx) uses [`getMovingCarriers`](../packages/api-client/src/index.ts) to page through active records at `GET /api/v1/moving-carriers`. The [main-server routes](https://github.com/jbell-rusty-vantage/vantage-movers-server/blob/560d2f90/src/routes/v1.routes.ts) also own Admin carrier creates, imports and updates. With no results the page gives a phone fallback. [`/carrier-contacts`](../apps/main-site/src/app/carrier-contacts/page.tsx) links to the carrier request form. |
-| Policies and education | See the [App Router tree](../apps/main-site/src/app) for legal pages and moving-estimate and accessibility information. The [legal registry](../apps/main-site/src/content/legal/docs.ts) supplies policy copy. [`/ready-to-move`](../apps/main-site/src/app/ready-to-move/route.ts) and [`/your-rights`](../apps/main-site/src/app/your-rights/route.ts) redirect to bundled PDFs. [Robots](../apps/main-site/src/app/robots.ts) allows indexing in Production and blocks crawlers in other modes. |
+| Phone, email, hours, license, services, FAQ, navigation | [content.ts](../apps/main-site/src/lib/content.ts). The phone is `business.phoneDisplay`, (888) 477-9232 |
+| Photos | [images.ts](../apps/main-site/src/lib/images.ts) |
+| Homepage section order | [HomePage.tsx](../apps/main-site/src/components/HomePage.tsx), with one file per section in [sections](../apps/main-site/src/components/sections) |
+| Section colors, corners and spacing | [lib/playground](../apps/main-site/src/lib/playground). The name comes from a retired Storybook lab; the values are live |
+| Fonts | [fonts.ts](../apps/main-site/src/lib/fonts.ts). Red Hat Display and Manrope in the hero and most sections, Source Sans 3 in reviews, Bricolage Grotesque and Hanken Grotesk as site defaults |
+| Policies | [legal/docs.ts](../apps/main-site/src/content/legal/docs.ts) |
+| Site address, title and sitemap | [site.ts](../apps/main-site/src/lib/site.ts), [sitemap.ts](../apps/main-site/src/app/sitemap.ts). [robots.ts](../apps/main-site/src/app/robots.ts) blocks crawlers outside Production |
+| `/ready-to-move`, `/your-rights` | Redirect to PDFs on fmcsa.dot.gov: [2006 brochure](../apps/main-site/src/app/ready-to-move/route.ts), [2013 rights booklet](../apps/main-site/src/app/your-rights/route.ts) |
+| `/carrier-contacts` | Links to the carrier request Google Form |
 
-## Diagnose an organic quote or its attribution
+**Reviews.** The [homepage](../apps/main-site/src/app/page.tsx) asks the main server for up to 100 published testimonials, refreshed every five minutes, and streams them in. With none, the [carousel](../apps/main-site/src/components/sections/TestimonialsSection.tsx) is hidden and the [contact section](../apps/main-site/src/components/sections/GetInTouchSection.tsx) shows its bundled review.
 
-1. The [hero](../apps/main-site/src/components/sections/HeroSection.tsx) and [contact panel](../apps/main-site/src/components/sections/GetInTouchSection.tsx) each mount a [QuoteWizard](../apps/main-site/src/components/interactive/QuoteWizard.tsx). The first step collects pickup/destination ZIP, date and move size. The second collects name, email, phone and an optional SMS checkbox that starts checked. The wizard debounces five-digit ZIP lookup through [same-origin Places autocomplete](../apps/main-site/src/app/api/places/autocomplete/route.ts), keeps the typed ZIP when no match or request failure occurs, and validates the full form on submit using the [Zod schema](../apps/main-site/src/schemas/quote-form.schema.ts).
-2. The wizard posts to its own [`POST /api/quote`](../apps/main-site/src/app/api/quote/route.ts). It generates an `MS-` reference, appends up to 24 characters from an inbound `ref_no`, and includes a separate `LID` plus 13 lowercase hex digits. The handler validates the body and fixes Source Company and site to `main_site` and `vantagehomemovers.com` from [MAIN_SITE](../apps/main-site/src/content/partners.ts). It maps contact and move fields, passes the reference and LID, gives explicit `sms_consent` precedence over `smsConsent`, and requests Granot posting. The server-only [API client](../packages/api-client/src/index.ts) forwards to the configured intake path, defaulting to `POST /api/v1/form-leads`. The [main-server intake route](https://github.com/jbell-rusty-vantage/vantage-movers-server/blob/560d2f90/src/routes/v1.routes.ts) validates and calls [`runExistingCreateFormLead`](https://github.com/jbell-rusty-vantage/vantage-movers-server/blob/560d2f90/src/services/domainCommands/existingWrites.ts) for persistence and downstream outcomes.
-3. Bad JSON or invalid input returns 400. Reported upstream failure returns `leadCaptured: false` with the upstream error status or 502. A non-2xx response or fetch error leaves the wizard on the contact step with its entered values and submission identifiers, shows the retry/call message, and records failure through [analytics](../apps/main-site/src/lib/analytics.ts). The same identifiers can correlate a retry after a lost response. The main-server route's dedicated recoverable website intake applies to Top10. An upstream success returns HTTP 200 with `leadCaptured: true`, and the wizard displays **Request Received** with the ZIPs, size and callback/phone copy. The response includes placeholder estimate fields. Use the server's intake result for downstream delivery status.
+**Carrier list.** [`/consumer-information`](../apps/main-site/src/app/consumer-information/page.tsx) lists the active moving carriers from the main server, or a phone number when there are none.
 
-## Trace Owner-edited copy and reviews in the optimization preview
+## The quote form
 
-- The [optimization source at `dc61ef0`](https://github.com/jbell-rusty-vantage/vantage-movers-clients/tree/dc61ef0/apps/main-site/src) adds the CMS bindings. Its [English layout](https://github.com/jbell-rusty-vantage/vantage-movers-clients/blob/dc61ef0/apps/main-site/src/app/%28en%29/layout.tsx) and [Spanish layout](https://github.com/jbell-rusty-vantage/vantage-movers-clients/blob/dc61ef0/apps/main-site/src/app/es/layout.tsx) load [`getSiteContent`](https://github.com/jbell-rusty-vantage/vantage-movers-clients/blob/dc61ef0/apps/main-site/src/lib/cms/server.ts). The [branch's server-only client](https://github.com/jbell-rusty-vantage/vantage-movers-clients/blob/dc61ef0/packages/api-client/src/index.ts) uses no-store authenticated `GET /api/v1/site-preview/cms` in explicit Preview mode. Source defaults cover unavailable or empty content overrides. The [English homepage](https://github.com/jbell-rusty-vantage/vantage-movers-clients/blob/dc61ef0/apps/main-site/src/app/%28en%29/page.tsx) reads reviews via `getMainSiteTestimonials` using `GET /api/v1/site-preview/cms/testimonials` in Preview. Uploaded images use the same-origin `/api/site-content/media/:id` proxy.
-- Admin's [Setup → Website editor](https://github.com/jbell-rusty-vantage/vantage-admin/tree/460a608/components/setup/website) sends changes through its dedicated preview proxy. The [preview server CMS](https://github.com/jbell-rusty-vantage/vantage-movers-server/blob/b926311e/docs/knowledge/services/site-preview-cms.md) owns signed Owner writes, revision conflicts and restore, image storage and review filtering. It applies published status, the minimum rating (four by default) and exclusions before pagination in `testvantagemovers_sitepreview`. [Optimization release evidence](https://github.com/jbell-rusty-vantage/vantage-movers-clients/blob/dc61ef0/docs/main-site-preview/cms-2026-11-12/README.md) records the earlier qualified rendering and Owner editing checks.
-- A preview can render saved copy and selected reviews while a quote fails. The optional content read and the lead-creation POST use distinct routes and outcomes, even when both point to the isolated API. The optimization branch still submits via its own [`/api/quote`](https://github.com/jbell-rusty-vantage/vantage-movers-clients/blob/dc61ef0/apps/main-site/src/app/api/quote/route.ts), which adds optional website attribution subject to `Sec-GPC` and `DNT`. Local `main` uses the standard testimonial read and bundled copy described above.
+1. The [hero](../apps/main-site/src/components/sections/HeroSection.tsx) and the contact section each show a [QuoteWizard](../apps/main-site/src/components/interactive/QuoteWizard.tsx). Step one takes both ZIPs, the date and the move size. Step two takes name, email, phone and an SMS checkbox that starts checked.
+2. A five-digit ZIP is looked up through [Places autocomplete](../apps/main-site/src/app/api/places/autocomplete/route.ts), which needs `GOOGLE_SERVICE_ACCOUNT_JSON`. The typed ZIP stays when lookup finds nothing or fails. `/api/places/details` is unused on `main`; the design drafts below call it.
+3. The wizard makes a reference starting `MS-`, adds up to 24 characters of an incoming `ref_no`, and makes a separate `LID` plus 13 hex digits.
+4. It posts to its own [`/api/quote`](../apps/main-site/src/app/api/quote/route.ts). The handler ignores any source the browser sends and always uses `main_site` and `vantagehomemovers.com` from [`MAIN_SITE`](../apps/main-site/src/content/partners.ts). It asks for Granot posting. `sms_consent` wins over `smsConsent`.
+5. The lead goes to `FORM_LEAD_ROUTE`, or `api/v1/form-leads` when that is unset.
+6. Bad input returns 400. An upstream failure returns its status, or 502, with `leadCaptured: false`; the form keeps every answer and both identifiers, and shows a retry or call message. Success shows **Request Received**. The `low` and `high` numbers in the answer are [placeholders](../apps/main-site/src/lib/estimate.ts), not prices.
 
-## Verify locally
+## Design drafts, not live
 
-From the monorepo root:
+[PR 4](https://github.com/jbell-rusty-vantage/vantage-movers-clients/pull/4) (`agent/main-site-optimization`, English and Spanish) and [PR 5](https://github.com/jbell-rusty-vantage/vantage-movers-clients/pull/5) (`agent/main-site-canyon`) add Owner-edited copy, images and reviews.
+
+- The [layouts](https://github.com/jbell-rusty-vantage/vantage-movers-clients/blob/dc61ef0/apps/main-site/src/app/%28en%29/layout.tsx) load saved content through [`getSiteContent`](https://github.com/jbell-rusty-vantage/vantage-movers-clients/blob/dc61ef0/apps/main-site/src/lib/cms/server.ts) from the preview API's `GET /api/v1/site-preview/cms`. Built-in copy covers anything missing.
+- The Owner edits it in Admin's [Setup, Website editor](https://github.com/jbell-rusty-vantage/vantage-admin/tree/460a608/components/setup/website). The [preview server CMS](https://github.com/jbell-rusty-vantage/vantage-movers-server/blob/b926311e/docs/knowledge/services/site-preview-cms.md) owns the rules for edits, images and review selection.
+- Content reads and quote posts are separate, so a preview can show saved copy while its quote form fails.
+- On `main`, `ComplianceBar`, `CheckListItem`, `StatBadge` and `ServiceIcon` are unused. They stay because these branches use or edit them.
+
+## Checks
+
+From the monorepo root. No test sends a real lead.
 
 ```sh
 pnpm --filter @vantage/main-site typecheck
+pnpm --filter @vantage/main-site lint
 pnpm --filter @vantage/main-site exec vitest run --config vitest.unit.config.mts
 node --test packages/api-client/src/environment.test.mjs
 ```
 
-- [Vitest's Node config](../apps/main-site/vitest.unit.config.mts) picks up [quote route tests](../apps/main-site/src/app/api/quote/route.test.ts) with a mocked API client. The cases verify forced organic attribution, supplied LID, SMS/Granot flags and HTTP failure with `leadCaptured: false`. The shared [environment tests](../packages/api-client/src/environment.test.mjs) verify origin selection and refusal of missing or production origins in Preview.
-- For the CMS boundary, the same Vitest config on the optimization branch includes [CMS resolver tests](https://github.com/jbell-rusty-vantage/vantage-movers-clients/blob/dc61ef0/apps/main-site/src/lib/cms/resolve.test.ts) for default/override binding, locale, links and uploads. In the server preview checkout, use `node --import tsx --import ./ops/test-setup.ts --test src/services/sitePreviewCms/contract.test.ts src/services/sitePreviewCms/router.test.ts src/config/sitePreview.test.ts` for isolated API access, Owner signatures, revision conflicts and testimonial rules. These are branch-specific checks. The [Main Site build preflight](../apps/main-site/scripts/verify-build-api.mjs) makes authenticated testimonial/carrier reads against the configured API and requires results. It is separate from offline tests.
+The [quote route tests](../apps/main-site/src/app/api/quote/route.test.ts) check the forced source, the LID, the SMS and Granot flags, and failed capture.
+
+Both deploy workflows first run [verify-build-api.mjs](../apps/main-site/scripts/verify-build-api.mjs). It needs `VANTAGE_API_SECRET` and stops the build unless the API returns at least one published testimonial and one active carrier.

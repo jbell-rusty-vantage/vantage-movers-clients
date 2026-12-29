@@ -12,8 +12,8 @@ apps/
   main-site/   Vantage organic Main Site → vantagehomemovers.com
 packages/
   api-client/  Server-only vantage-main-server API client
-  styles/      Brand tokens, base CSS, Tailwind preset
-  utils/       Shared helpers (cn)
+  ui/          Move date picker (Main Site)
+  utils/       Class name helper (Main Site)
 ```
 
 `vantage-main-server` and `vantage-admin` remain in separate repositories.
@@ -63,9 +63,4 @@ Import from apps using workspace protocol:
 
 ```ts
 import { getTestimonials } from "@vantage/api-client";
-import { cn } from "@vantage/utils";
-```
-
-```css
-@import "@vantage/styles/base.css";
 ```

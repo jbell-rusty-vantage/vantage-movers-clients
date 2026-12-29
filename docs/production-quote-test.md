@@ -1,4 +1,6 @@
-# Top 10 production quote form · one end-to-end test
+# Test the live Top10 form with one real quote
+
+> **Ask jbell or the Owner first.** This creates a real lead, posts it to Granot and texts the phone you enter. For everyday checks use the [intercepted browser tests](partner-sites-implementation-map.md#offline-checks).
 
 Run one quote through the public form at [vantagemoves.com/top10](https://vantagemoves.com/top10). The test passes when the visitor sees confirmation, Vantage captures exactly one matching Form Lead, Granot acknowledges one post for that lead, and the operator deletes the test lead from Vantage. The owner can ignore the matching Granot entry.
 
@@ -26,7 +28,6 @@ Match the exact reference and lead ID to the run before deleting. Use the author
 
 Record the run in one line. Include the reference, submission time, Vantage lead ID, browser result, Granot acknowledgment or unresolved status, and cleanup result. Omit the phone number and email from the handoff receipt.
 
-## Production receipts, December 3, 2026
+## Last run
 
-- `QA-TOP10-20261203-204156` · 20:45:18 UTC · Vantage `6b11d4def06f1b726201f1ca` · one quote POST, HTTP 200, `leadCaptured: true`, visitor confirmation for 10001 → 33101 and 2 Bedrooms · one exact nonduplicate Top10 Form Lead · Granot HTTP 200, `81589347,0,OK,1,1` · deleted from Vantage at 20:58:23 UTC with cascading disabled (HTTP 204). Lookup by ID returned 404 and the reference search including duplicates returned zero exact matches.
-- `QA-TOP10-20261203-204650` · 20:46:58 UTC · Vantage `6b11d54148d62dae07649802` · requested second run with SMS consent selected · one quote POST, HTTP 200, `leadCaptured: true`, visitor confirmation for 10001 → 33101 and 2 Bedrooms · one exact nonduplicate Top10 Form Lead · Granot HTTP 200, `81589357,0,OK,1,1` · recipient confirmed SMS delivery · deleted from Vantage at 20:58:26 UTC with cascading disabled (HTTP 204). Lookup by ID returned 404 and the reference search including duplicates returned zero exact matches.
+December 3, 2026, twice (`QA-TOP10-20261203-204156` and `-204650`). Each made one lead with one Granot acknowledgment. The second run's text message arrived. Both leads were deleted from Vantage.

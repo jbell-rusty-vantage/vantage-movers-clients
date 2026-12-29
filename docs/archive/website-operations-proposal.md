@@ -1,5 +1,7 @@
 # Proposal: Modernize Vantage’s Website Operations
 
+> **Archived.** Proposed in October 2026 and not started. It is not permission to build any of this.
+
 **Date:** October 23, 2026  
 **Status:** Proposed direction; implementation and account setup have not started.  
 **Scope:** Main Site variations and measurement, Content + Resources, organic digital marketing, and organic AI discovery.
