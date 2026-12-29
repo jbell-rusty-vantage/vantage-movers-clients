@@ -98,7 +98,9 @@ export function partnerPath(partner: PartnerConfig, path: string) {
 
 export function isLandingPath(pathname: string) {
   const slug = pathname.replace(/^\/+|\/+$/g, "");
-  return slug === "" || PARTNER_SLUGS.includes(slug);
+  // Vercel renders "/" as "/index" when it refreshes the cached page. Treating that as
+  // another page made the server HTML differ from the browser's and broke hydration.
+  return slug === "" || slug === "index" || PARTNER_SLUGS.includes(slug);
 }
 
 /**

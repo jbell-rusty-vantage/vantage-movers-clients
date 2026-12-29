@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { isLandingPath } from "@/content/partners";
 import { normalizeTop10Reference, resolvePartnerReference } from "./partner-reference";
 
 describe("Top 10 reference attribution", () => {
@@ -65,4 +66,8 @@ describe("Top 10 reference attribution", () => {
       expect(normalizeTop10Reference(invalid)).toBeUndefined();
     }
   });
+});
+
+it("treats Vercel's internal /index name for the root as the landing page", () => {
+  expect(["/", "/index", "/top10", "/privacy", "/top10/privacy"].map(isLandingPath)).toEqual([true, true, true, false, false]);
 });

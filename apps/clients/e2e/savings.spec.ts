@@ -11,10 +11,13 @@ test("each savings tag enlarges and wobbles once on hover, respecting reduced mo
   const tags = page.locator(".tag");
   await expect(tags).toHaveCount(3);
   for (const tag of await tags.all()) {
-    await tag.hover();
-    await expect(tag).toHaveCSS("animation-name", "tag-wobble");
-    await expect(tag).toHaveCSS("animation-iteration-count", "1");
-    await expect(tag).toHaveCSS("scale", "1.035");
+    // A page still settling can slide the tag out from under a still pointer, so hover again.
+    await expect(async () => {
+      await tag.hover();
+      await expect(tag).toHaveCSS("animation-name", "tag-wobble", { timeout: 1000 });
+      await expect(tag).toHaveCSS("animation-iteration-count", "1", { timeout: 1000 });
+      await expect(tag).toHaveCSS("scale", "1.035", { timeout: 1000 });
+    }).toPass({ timeout: 15000 });
   }
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(tags.last()).toHaveCSS("animation-name", "none");
@@ -28,9 +31,15 @@ test.describe("touch", () => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/tbm#moving-savings", { waitUntil: "networkidle" });
     const tag = page.locator(".tag").nth(1);
+    // The tap lasts 480 ms, too short to poll. Read the style as the animation ends.
+    const atEnd = tag.evaluate(element => new Promise(resolve => {
+      element.addEventListener("animationend", event => {
+        const { animationName, scale } = getComputedStyle(element);
+        resolve({ ended: (event as AnimationEvent).animationName, animationName, scale });
+      }, { once: true });
+    }));
     await tag.tap();
-    await expect(tag).toHaveCSS("animation-name", "tag-wobble");
-    await expect(tag).toHaveCSS("scale", "1.035");
+    expect(await atEnd).toEqual({ ended: "tag-wobble", animationName: "tag-wobble", scale: "1.035" });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
     await expect(tag).toHaveCSS("animation-name", "none");
   });

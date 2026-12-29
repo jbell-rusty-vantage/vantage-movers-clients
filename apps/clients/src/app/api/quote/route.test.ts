@@ -92,6 +92,42 @@ describe("partner source attribution", () => {
   });
 });
 
+describe("hand-off to the main server", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  });
+
+  it.each([
+    { name: "a dropped connection, then a 503", answers: [0, 503, 201], ok: true, status: 201 },
+    { name: "an outage", answers: [503, 503, 503], ok: false, status: 503 },
+    { name: "a refusal, which another try cannot change", answers: [400], ok: false, status: 400 },
+  ])("sends one lead under one request id through $name", async ({ answers, ok, status }) => {
+    vi.useFakeTimers();
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    vi.stubEnv("VANTAGE_API_SECRET", "synthetic");
+    vi.resetModules();
+    const requestIds: (string | null)[] = [];
+    vi.stubGlobal("fetch", vi.fn(async (_url: string, init: RequestInit) => {
+      const answer = answers[requestIds.length];
+      requestIds.push(new Headers(init.headers).get("x-request-id"));
+      if (!answer) throw new Error("socket hang up");
+      return Response.json({}, { status: answer });
+    }));
+    const client = await vi.importActual<typeof import("@vantage/api-client")>("@vantage/api-client");
+    const pending = client.createFormLead({
+      source_company: "tbm_leads", phone_number: "2025550100", pickup_zip: "10001",
+      destination_zip: "94105", move_size: "Studio",
+    }, "api/v1/form-leads");
+    await vi.runAllTimersAsync();
+    expect(await pending).toMatchObject({ ok, status });
+    expect(requestIds).toHaveLength(answers.length);
+    expect(new Set(requestIds).size).toBe(1);
+    expect(requestIds[0]).toBeTruthy();
+  });
+});
+
 describe("move date", () => {
   beforeEach(() => createFormLead.mockReset().mockResolvedValue({ ok: true, status: 201 }));
   afterEach(() => vi.useRealTimers());
