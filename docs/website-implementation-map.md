@@ -20,9 +20,10 @@ Shared code: [`packages/api-client`](../packages/api-client/src/index.ts) (both 
 | Where the quote is posted | `src/app/api/quote/route.ts` | `src/app/api/quote/route.ts` |
 | `ref_no` | Session cookie per partner, `src/lib/partner-reference.ts` | Added to the `MS-` reference in `QuoteWizard.tsx`, no cookie |
 | ZIP lookup | `src/app/api/zip-suggestions/route.ts`, bundled directory | `src/app/api/places/autocomplete/route.ts`, Google |
-| Offer amount and timing | `src/content/promo.ts`; per-page seconds in `src/components/promo/PromoProvider.tsx` | None |
+| Offer amount and timing | `src/content/promo.ts`; per-page seconds in `src/components/promo/PromoProvider.tsx`. The thank-you page has its own "$500 off" text in `src/components/quote-form/QuoteConfirmation.tsx` | None |
 | Invoca call tracking | `src/components/analytics/Invoca.tsx`; tag IDs in `partners.ts` | None |
 | Policies | `src/content/legal/` | `src/content/legal/docs.ts` |
+| Federal PDFs, `/your-rights` and `/ready-to-move` | `src/app/<name>/route.ts`, 2022 editions on fmcsa.dot.gov | `src/app/<name>/route.ts`, 2013 and 2006 editions on fmcsa.dot.gov |
 | Styles | `src/styles/landing.css` for landing sections and color tokens | Tailwind; tokens in `src/app/globals.css`, section colors in `src/lib/playground/` |
 | Fonts | `src/lib/fonts.ts`: Archivo | `src/lib/fonts.ts`: Red Hat Display in the hero |
 | Lead retries | `LEAD_RETRY_DELAYS_MS` in `packages/api-client/src/index.ts` | Same |
