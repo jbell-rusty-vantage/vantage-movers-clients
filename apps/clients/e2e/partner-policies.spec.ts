@@ -11,7 +11,7 @@ const cancellationLine = "tel:+19548396936";
 for (const [path, phone, logo] of [
   ["/top10", "(888) 724-0625", "/Top10-New-Logo.svg"],
   ["/tbm", "(888) 316-4387", "/partnerlogos/tbm_leads.svg"],
-  ["/tbm-primes", "(888) 308-3612", "/partnerlogos/tbm_leads.svg"],
+  ["/tbm-primes", "(888) 308-3612", "/partnerlogos/prime_moving_experts.svg"],
 ] as const) {
   test(path + " policies keep the partner header, number and links", async ({ page }) => {
     const dial = phone.replace(/\D/g, "");
