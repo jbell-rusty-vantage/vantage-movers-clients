@@ -463,11 +463,3 @@ export const cancellationPolicy: LegalDoc = {
     ],
   },
 };
-
-export const legalDocs = {
-  privacyPolicy,
-  termsConditions,
-  smsPrivacyPolicy,
-  smsTerms,
-  cancellationPolicy,
-};
