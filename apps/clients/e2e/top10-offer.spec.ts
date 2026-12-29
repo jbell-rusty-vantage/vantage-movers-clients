@@ -173,7 +173,7 @@ for (const [path, phone] of [
     await page.route("**/api/quote", async route => {
       expect(route.request().postDataJSON().sms_consent).toBe(true);
       await pending;
-      await route.fulfill({ json: { miles: 100, leadCaptured: true } });
+      await route.fulfill({ json: { leadCaptured: true } });
     });
     await visit(page, path || "/");
     await page.locator("#pickup-zip").fill("33426");

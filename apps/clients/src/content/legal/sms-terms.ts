@@ -1,5 +1,6 @@
 import type { LegalDoc, PolicyContext } from "@/types";
-import { site, telHref } from "@/content/site";
+import { site } from "@/content/site";
+import { telHref } from "@/lib/format";
 
 const email = site.email;
 const mailto = `mailto:${email}`;

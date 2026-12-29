@@ -16,7 +16,6 @@
     "@hookform/resolvers": "^5.4.0",
     "@svg-maps/usa": "^2.0.0",
     "@vantage/api-client": "workspace:*",
-    "@vantage/styles": "workspace:*",
     "@vantage/ui": "workspace:*",
     "@vantage/utils": "workspace:*",
     "@vercel/analytics": "^2.0.1",
