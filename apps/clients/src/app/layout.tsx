@@ -7,6 +7,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PromoProvider } from "@/components/promo/PromoProvider";
 import { archivo } from "@/lib/fonts";
+import { RESTORE_HASH_PARAMETERS } from "@/lib/hash-parameters";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -29,6 +30,7 @@ export default function RootLayout({
       className={archivo.variable}
     >
       <body className="antialiased">
+        <script dangerouslySetInnerHTML={{ __html: RESTORE_HASH_PARAMETERS }} />
         <PromoProvider>
           <div id="top" />
           <LicenseBar />

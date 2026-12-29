@@ -7,6 +7,12 @@ const nextConfig: NextConfig = {
   transpilePackages: ["@vantage/api-client", "@vantage/ui", "@vantage/utils"],
   outputFileTracingRoot: monorepoRoot,
   reactCompiler: true,
+  // Some redirect tools encode the "#" of "/tbm#quote", which asks for a page named
+  // "tbm%23quote". Send those visitors to the page, keeping their query string.
+  redirects: async () => [
+    { source: "/:page(tbm-primes|tbm|top10){/}?(%23.*)", destination: "/:page", permanent: false },
+    { source: "/(%23.*)", destination: "/", permanent: false },
+  ],
   turbopack: {
     root: monorepoRoot,
   },
