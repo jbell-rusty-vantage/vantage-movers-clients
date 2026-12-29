@@ -41,6 +41,13 @@ The sections use the owner’s layout and photos. The responsive rules are in [l
 
 Before promotion confirm the $500 offer, $1,899 qualifying price, tariff note, review verification, award badge and photo rights with the owner. The map routes are illustrative. Test number substitution and call attribution on the actual campaigns separately.
 
+## Search, AI and link previews
+
+- [llms.ts](../apps/clients/src/content/llms.ts) writes `/llms.txt` and one file per partner, such as `/top10/llms.txt`. Partner files give only the main number, so an AI assistant cannot credit a partner with calls it did not send. Keep unconfirmed offers and prices out of these files.
+- [robots.ts](../apps/clients/src/app/robots.ts) blocks preview deployments and allows production. [sitemap.ts](../apps/clients/src/app/sitemap.ts) lists the root and the canonical policies, not the partner copies.
+- The partner landing pages are still indexable. Hiding them from search (`noindex`) is an open Owner decision, because organic visits to them are credited to the partner.
+- [opengraph-image.jpg](../apps/clients/src/app/opengraph-image.jpg) is the preview for every shared page. It carries no phone number for the same reason.
+
 ## Vercel measurements
 
 [SiteAnalytics](../apps/clients/src/components/analytics/SiteAnalytics.tsx) uses Vercel Web Analytics and Speed Insights. [Measurement filtering](../apps/clients/src/lib/analytics.ts) strips the query and fragment from measurement URLs. It leaves the browser URL intact for Invoca and lead intake. Vercel supplies visitor counts, pageviews, device type and bounce metrics. Filter to the four entry paths above when reporting acquisition.
@@ -88,5 +95,6 @@ node node_modules/playwright/cli.js test e2e --workers=1 --reporter=line --outpu
 - [Landing and ZIP fixture](../apps/clients/e2e/landing-quote.spec.ts) exercises the local ZIP lookup, manual continuation, disclosure, and the retry control and retained fields after a mocked failed capture. It also compares the displayed phone and dial target across example routes.
 - [Offer and successful capture fixture](../apps/clients/e2e/top10-offer.spec.ts) holds a mocked successful POST pending, checks `sms_consent: true` and promo suppression, then verifies the Top10 thank-you page and its call link.
 - [Campaign fixture](../apps/clients/e2e/invoca.spec.ts) serves local HTML and assets under intercepted campaign URLs. It checks the script request and tag without loading the provider.
+- [Discovery fixture](../apps/clients/e2e/discovery.spec.ts) checks the llms.txt files, sitemap, robots.txt and link previews.
 - [Savings fixture](../apps/clients/e2e/savings.spec.ts) checks the discount tags' hover and tap animation. It hovers again if the page moves, and reads the tap's style when the animation ends, because polling a 480 ms animation is a race.
 - [Reviews fixture](../apps/clients/e2e/testimonials.spec.ts) exercises the carousel at four widths. See [Top10 release notes](top10-production-release.md) for historical deployment and provider observations.

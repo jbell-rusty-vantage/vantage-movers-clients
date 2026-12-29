@@ -1,5 +1,10 @@
 import type { SiteConfig } from "@/types";
 
+/** Public address of these landing pages. */
+export const SITE_URL = "https://vantagemoves.com";
+/** The separate organic site, @vantage/main-site. */
+export const MAIN_SITE_URL = "https://www.vantagehomemovers.com";
+
 const street = "1880 N Congress Ave";
 
 /**
