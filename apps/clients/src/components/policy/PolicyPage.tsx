@@ -49,9 +49,9 @@ function ContactAction({ action }: { action: LegalContactAction }) {
   );
   if (action.href.startsWith("/") && !action.href.startsWith("//")) {
     return (
-      <LandingLink className={cls} href={action.href}>
+      <a className={cls} href={action.href} target="_blank" rel="noopener">
         {inner}
-      </LandingLink>
+      </a>
     );
   }
   return (

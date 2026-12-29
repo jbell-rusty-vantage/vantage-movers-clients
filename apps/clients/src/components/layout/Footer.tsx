@@ -1,6 +1,5 @@
 "use client";
 
-import { LandingLink } from "./LandingLink";
 import { usePathname } from "next/navigation";
 import { site } from "@/content/site";
 import { quickLinks } from "@/content/navigation";
@@ -8,26 +7,9 @@ import { isLandingPath, partnerPath, resolvePartner } from "@/content/partners";
 import { CallLink } from "@/components/ui/CallLink";
 import Image from "next/image";
 
-function FooterLink({ href, label, newTab }: { href: string; label: string; newTab?: boolean }) {
-  if (newTab) {
-    return (
-      <a href={href} target="_blank" rel="noopener noreferrer">
-        {label}
-      </a>
-    );
-  }
-  if (href.startsWith("/")) {
-    return (
-      <LandingLink href={href}>
-        {label}
-      </LandingLink>
-    );
-  }
-  return (
-    <a href={href}>
-      {label}
-    </a>
-  );
+/** Always a new tab, so a visitor never loses the page or the quote they started. */
+function FooterLink({ href, label }: { href: string; label: string }) {
+  return <a href={href} target="_blank" rel="noopener">{label}</a>;
 }
 
 export function Footer() {
@@ -59,7 +41,7 @@ export function Footer() {
             <ul className="site-footer__links">
               {quickLinks.map(link => (
                 <li key={link.href}>
-                  <FooterLink {...link} href={link.newTab ? link.href : partnerPath(partner, link.href)} />
+                  <FooterLink label={link.label} href={link.shared ? link.href : partnerPath(partner, link.href)} />
                 </li>
               ))}
               {!isLandingPath(pathname) && <li><FooterLink href={quoteHref} label="Get a Quote" /></li>}

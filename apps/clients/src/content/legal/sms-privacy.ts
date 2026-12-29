@@ -19,7 +19,7 @@ export const smsPrivacyPolicy = ({ base, phone }: PolicyContext): LegalDoc => ({
       blocks: [
         {
           type: "p",
-          html: `This SMS Privacy Policy applies to the ${site.name} SMS Program. It supplements our general <a href="${base}/privacy">Privacy Policy</a> and is intended to describe the privacy practices that apply to text messaging consent and communications.`,
+          html: `This SMS Privacy Policy applies to the ${site.name} SMS Program. It supplements our general <a href="${base}/privacy" target="_blank" rel="noopener">Privacy Policy</a> and is intended to describe the privacy practices that apply to text messaging consent and communications.`,
         },
       ],
     },

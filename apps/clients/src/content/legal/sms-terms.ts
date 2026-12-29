@@ -83,7 +83,7 @@ export const smsTerms = ({ base, phone }: PolicyContext): LegalDoc => ({
       id: "privacy",
       index: "08",
       title: "Privacy",
-      blocks: [{ type: "p", html: `See our <a href="${base}/sms-privacy">SMS Privacy Policy</a>.` }],
+      blocks: [{ type: "p", html: `See our <a href="${base}/sms-privacy" target="_blank" rel="noopener">SMS Privacy Policy</a>.` }],
     },
     {
       id: "carrier",

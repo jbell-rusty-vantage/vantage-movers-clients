@@ -3,13 +3,12 @@
 import { useEffect, useRef } from "react";
 import { promo } from "@/content/promo";
 import { CallLink } from "@/components/ui/CallLink";
-import { LandingLink } from "@/components/layout/LandingLink";
 import { Icon } from "@/components/ui/Icon";
 import { useLockBodyScroll } from "@/hooks/useLockBodyScroll";
 
-type OfferProps = { onClose: () => void; phone?: string; isLanding: boolean; quoteHref: string };
+type OfferProps = { onClose: () => void; phone?: string };
 
-export function OfferDialog({ onClose, phone, isLanding, quoteHref }: OfferProps) {
+export function OfferDialog({ onClose, phone }: OfferProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   useLockBodyScroll(true);
   useEffect(() => {
@@ -49,11 +48,7 @@ export function OfferDialog({ onClose, phone, isLanding, quoteHref }: OfferProps
           <h3>Claim your savings by phone</h3>
           <p>Mention this offer when you call for your free estimate. Available to new customers only.</p>
           <CallLink location="promo_modal" phone={phone} className="btn btn--primary" />
-          {isLanding ? (
-            <button className="btn btn--quiet" type="button" onClick={resumeQuote}>Continue with my online quote</button>
-          ) : (
-            <LandingLink className="btn btn--quiet" href={quoteHref} onClick={onClose}>Get a free online quote</LandingLink>
-          )}
+          <button className="btn btn--quiet" type="button" onClick={resumeQuote}>Continue with my online quote</button>
         </div>
       </div>
     </dialog>

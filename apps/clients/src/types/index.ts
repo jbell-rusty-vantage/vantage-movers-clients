@@ -63,8 +63,8 @@ export interface SiteConfig {
 export interface NavLink {
   label: string;
   href: string;
-  /** Open in a new tab via a plain anchor (e.g. PDF documents). */
-  newTab?: boolean;
+  /** One address for every partner (e.g. PDF documents), so no partner prefix. */
+  shared?: boolean;
 }
 
 export interface Service {

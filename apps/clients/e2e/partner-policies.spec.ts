@@ -15,9 +15,13 @@ for (const [path, phone, logo] of [
 ] as const) {
   test(path + " policies keep the partner header, number and links", async ({ page }) => {
     const dial = phone.replace(/\D/g, "");
-    await page.goto(path);
+    const landing = page;
+    await landing.goto(path);
     for (const name of policies) {
-      await page.getByRole("contentinfo").getByRole("link", { name, exact: true }).click();
+      const opened = landing.waitForEvent("popup");
+      await landing.getByRole("contentinfo").getByRole("link", { name, exact: true }).click();
+      const page = await opened;
+      await expect(landing).toHaveURL(path);
       await expect(page).toHaveURL(new RegExp(path + "/[a-z-]+$"));
       await expect(page.locator(".partner-slot")).toHaveAttribute("src", logo);
       await expect(page.locator(".site-header__call")).toHaveAttribute("href", "tel:" + dial);
@@ -30,11 +34,37 @@ for (const [path, phone, logo] of [
       const internal = await page.locator('main a[href^="/"], footer a[href^="/"]')
         .evaluateAll(links => links.map(link => link.getAttribute("href")!));
       expect(internal.filter(href => !href.startsWith(path) && !["/your-rights", "/ready-to-move"].includes(href))).toEqual([]);
+      if (name === policies.at(-1)) {
+        await page.locator(".p-hero__crumb a").click();
+        await expect(page).toHaveURL(path);
+      }
+      await page.close();
     }
-    await page.locator(".p-hero__crumb a").click();
-    await expect(page).toHaveURL(path);
   });
 }
+
+test("every footer link and policy cross-link opens a new tab", async ({ page }) => {
+  for (const root of ["", "/top10", "/tbm", "/tbm-primes"]) {
+    for (const slug of ["", "/privacy", "/terms", "/sms-privacy", "/sms-terms", "/cancellation", "/consumer-information"]) {
+      await page.goto(root + slug || "/");
+      await expect(page.locator(".site-footer__links a")).toHaveCount(slug ? 10 : 9);
+      // The breadcrumb, section list, phone and email links stay in place.
+      const sameTab = await page.locator('.site-footer__links a, .p-content a:not([href^="tel:"], [href^="mailto:"])')
+        .evaluateAll(links => links.filter(link => link.getAttribute("target") !== "_blank").map(link => link.outerHTML));
+      expect(sameTab, root + slug).toEqual([]);
+    }
+  }
+});
+
+test("Get a Quote on a policy page opens that partner's form in a new tab", async ({ page }) => {
+  await page.goto("/top10/privacy");
+  const opened = page.waitForEvent("popup");
+  await page.getByRole("contentinfo").getByRole("link", { name: "Get a Quote" }).click();
+  const quote = await opened;
+  await expect(quote).toHaveURL("/top10#quote");
+  await expect(quote.locator("#quote")).toBeInViewport();
+  await expect(page).toHaveURL("/top10/privacy");
+});
 
 test("the canonical policies stay unbranded and unknown policy paths are not found", async ({ page, request }) => {
   await page.goto("/privacy");

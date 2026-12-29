@@ -82,7 +82,7 @@ export const cancellationPolicy = ({ base }: PolicyContext): LegalDoc => ({
       blocks: [
         {
           type: "p",
-          html: 'Your interstate mover must give you three days after you sign the bill of lading to cancel it without penalty. See <a href="https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-375/subpart-E/section-375.505#p-375.505(h)">49 CFR § 375.505(h)</a>.',
+          html: 'Your interstate mover must give you three days after you sign the bill of lading to cancel it without penalty. See <a href="https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-375/subpart-E/section-375.505#p-375.505(h)" target="_blank" rel="noopener">49 CFR § 375.505(h)</a>.',
         },
       ],
     },

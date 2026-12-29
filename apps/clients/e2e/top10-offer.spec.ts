@@ -145,15 +145,21 @@ test("desktop exit respects focused fields and returning to the quote retains th
   await expect(pickup).toHaveValue("33426");
 });
 
-test("policy pages keep their configured idle timer", async ({ page }) => {
-  await visit(page, "/cancellation");
-  await page.clock.fastForward(10_000);
-  await expect(page.getByRole("dialog")).toHaveCount(0);
-  await page.clock.fastForward(25_000);
-  const dialog = page.getByRole("dialog");
-  await expect(dialog).toBeVisible();
-  await expect(dialog.getByRole("link", { name: "Get a free online quote" })).toHaveAttribute("href", "/#quote");
-});
+for (const root of ["", "/top10", "/tbm", "/tbm-primes"]) {
+  test(`${root || "/"} policy pages never show the offer`, async ({ page }) => {
+    for (const slug of ["privacy", "terms", "sms-privacy", "sms-terms", "cancellation", "consumer-information"]) {
+      await visit(page, `${root}/${slug}`);
+      await page.clock.fastForward(3_000);
+      await leaveTop(page);
+      await page.clock.fastForward(60_000);
+      await expect(page.getByRole("dialog")).toHaveCount(0);
+    }
+    // The landing page in the same tab still offers it.
+    await visit(page, root || "/");
+    await page.clock.fastForward(36_000);
+    await expect(page.getByRole("dialog", { name: "$500 off" })).toBeVisible();
+  });
+}
 
 for (const [path, phone] of [
   ["", "8884779232"],

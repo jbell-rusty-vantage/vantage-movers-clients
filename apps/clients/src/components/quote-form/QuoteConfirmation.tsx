@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { Icon } from "@/components/ui/Icon";
 import { CallLink } from "@/components/ui/CallLink";
-import { LandingLink } from "@/components/layout/LandingLink";
 import { partnerPath, type PartnerConfig } from "@/content/partners";
 import "./confirmation.css";
 
@@ -50,7 +49,7 @@ export function QuoteConfirmation({ source }: { source: PartnerConfig }) {
         </div>
       </section>
       <div className="wrap confirmation-trust">
-        <LandingLink href={partnerPath(source, "/privacy")}>How we protect your information</LandingLink>
+        <a href={partnerPath(source, "/privacy")} target="_blank" rel="noopener">How we protect your information</a>
       </div>
     </main>
   );

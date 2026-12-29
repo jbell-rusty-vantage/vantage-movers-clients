@@ -52,7 +52,7 @@ export const termsConditions = ({ base, phone }: PolicyContext): LegalDoc => ({
       blocks: [
         {
           type: "p",
-          html: `By submitting a quote request, you ask ${site.name} to contact you about your request by phone, email, or other contact details you provide. Submitting the quote form includes consent to receive text messages about your move. These messages are governed by our <a href="${base}/sms-terms">SMS Terms & Conditions</a>.`,
+          html: `By submitting a quote request, you ask ${site.name} to contact you about your request by phone, email, or other contact details you provide. Submitting the quote form includes consent to receive text messages about your move. These messages are governed by our <a href="${base}/sms-terms" target="_blank" rel="noopener">SMS Terms & Conditions</a>.`,
         },
       ],
     },
