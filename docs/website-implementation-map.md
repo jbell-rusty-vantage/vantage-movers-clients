@@ -17,6 +17,7 @@ Shared code: [`packages/api-client`](../packages/api-client/src/index.ts) (both 
 | Lead source and site label | `src/content/partners.ts`, `sourceCompany` and `sourceCompanySite` | `src/content/partners.ts`, `MAIN_SITE`; forced in `src/app/api/quote/route.ts` |
 | Page copy and FAQ | In each `src/components/sections/*.tsx` | `src/lib/content.ts` |
 | Quote form and its rules | `src/components/quote-form/QuoteForm.tsx`, `src/schemas/quote-form.schema.ts` | `src/components/interactive/QuoteWizard.tsx`, `src/schemas/quote-form.schema.ts` |
+| Adding a field or a move size | [Main server first](../.cursor/rules/project-organization.mdc), or quotes are refused | Same |
 | Where the quote is posted | `src/app/api/quote/route.ts` | `src/app/api/quote/route.ts` |
 | `ref_no` | Session cookie per partner, `src/lib/partner-reference.ts`; [full path to Granot](partner-sites-implementation-map.md#ref_no-from-the-ad-to-granot) | Added to the `MS-` reference in `QuoteWizard.tsx`, no cookie |
 | ZIP lookup | `src/app/api/zip-suggestions/route.ts`, bundled directory | `src/app/api/places/autocomplete/route.ts`, Google |
