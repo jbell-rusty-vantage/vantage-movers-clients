@@ -14,6 +14,8 @@ test("the root llms.txt describes the broker and links only to working pages", a
   expect(text).toContain("USDOT 4078939, MC 1551322");
   expect(text).toContain("(888) 477-9232");
   expect(text).toContain("Vantage is not the carrier");
+  expect(text).toContain("nationwide network of independent motor carriers");
+  expect(text).toContain("not Vantage prices");
   const paths = [...text.matchAll(/\]\(https:\/\/vantagemoves\.com([^)#]*)/g)].map(match => match[1]);
   expect(paths.length).toBeGreaterThan(4);
   for (const path of paths) expect((await request.get(path)).status(), path).toBe(200);

@@ -78,7 +78,7 @@ Before promotion confirm the $500 offer, $1,899 qualifying price, tariff note, r
 
 ## Search, AI and link previews
 
-- [llms.ts](../apps/clients/src/content/llms.ts) writes `/llms.txt` and one file per partner, such as `/top10/llms.txt`. Partner files give only the main number, so an AI assistant cannot credit a partner with calls it did not send. Keep unconfirmed offers and prices out of these files.
+- [llms.ts](../apps/clients/src/content/llms.ts) writes `/llms.txt` and one file per partner, such as `/top10/llms.txt`. Partner files give only the main number, so an AI assistant cannot credit a partner with calls it did not send. Keep unconfirmed offers and Vantage prices out of these files. Market prices, competitor facts and federal rules in the root file were checked on December 29, 2026; recheck their sources before changing that date.
 - [robots.ts](../apps/clients/src/app/robots.ts) blocks preview deployments and allows production. [sitemap.ts](../apps/clients/src/app/sitemap.ts) lists the root and the canonical policies, not the partner copies.
 - The partner landing pages are still indexable. Hiding them from search (`noindex`) is an open Owner decision, because organic visits to them are credited to the partner.
 - [opengraph-image.jpg](../apps/clients/src/app/opengraph-image.jpg) is the preview for every shared page. It carries no phone number for the same reason.
