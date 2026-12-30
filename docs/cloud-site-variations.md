@@ -55,4 +55,4 @@ Build one app at a time: `pnpm turbo build --concurrency=1`. Parallel builds hav
 
 ## Design inputs
 
-The Owner's two reference designs are in [site_variations_preview_HTMLS](../site_variations_preview_HTMLS). They are pictures of an idea, not working pages. The live drafts are PRs 4 and 5; see the [Main Site map](main-site-implementation-map.md#design-drafts-not-live).
+The Owner's two reference designs are only on jbell's computer, in the untracked folder `site_variations_preview_HTMLS`. They are pictures of an idea, not working pages. The live drafts are PRs 4 and 5; see the [Main Site map](main-site-implementation-map.md#design-drafts-not-live).

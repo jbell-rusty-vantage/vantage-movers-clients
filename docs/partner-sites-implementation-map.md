@@ -4,14 +4,14 @@ The partner app is `@vantage/clients` in [apps/clients](../apps/clients/AGENTS.m
 
 ## Current state (December 29, 2026)
 
-Checked on the live site and against the deployed main server (`c30376ac`).
+Checked on the live site and against the deployed main server.
 
 - **Pages:** `/`, `/top10`, `/tbm` and `/tbm-primes`, each with its own phone and its own copy of the policies. `/getmovers` is gone (404).
 - **References:** each partner page keeps its own [`ref_no`](#ref_no-from-the-ad-to-granot).
 - **Offer:** the $500 pop-up shows only on the four landing pages.
 - **Links:** footer links, links inside policies and the thank-you page's privacy link open a new tab. The logo and breadcrumb stay in the same tab.
 - **Search and AI:** an llms.txt for each landing page, robots.txt, a sitemap and one share image.
-- **Waiting on the Owner:** hiding the partner pages from search, mentioning text messages beside the quote button, and confirming the $500 offer and $1,899 price.
+- **Waiting on the Owner:** hiding the partner pages from search, and confirming the $500 offer and $1,899 price.
 
 ## Landing pages, phone and attribution
 
@@ -63,7 +63,7 @@ A missing reference is not always a fault: the visitor may have arrived without 
 
 ## ZIP entry, submission and confirmation
 
-1. [QuoteForm](../apps/clients/src/components/quote-form/QuoteForm.tsx) advances through Location (pickup and destination ZIPs), Info (native date and move size), and Estimate (first name, last name, email and phone). React Hook Form keeps values across steps and validates each step against the [shared schema](../apps/clients/src/schemas/quote-form.schema.ts). The phone must be a dialable 10-digit U.S. number, with an optional leading 1. The client joins the two trimmed names for the existing intake name field. Every step links to Privacy and explains contact for moving updates, offers and related information. The current form sends `sms_consent: true` on submission. The wording beside the button does not mention text messages; only the linked policies do. Whether to add that is an open Owner decision.
+1. [QuoteForm](../apps/clients/src/components/quote-form/QuoteForm.tsx) advances through Location (pickup and destination ZIPs), Info (native date and move size), and Estimate (first name, last name, email and phone). React Hook Form keeps values across steps and validates each step against the [shared schema](../apps/clients/src/schemas/quote-form.schema.ts). The phone must be a dialable 10-digit U.S. number, with an optional leading 1. The client joins the two trimmed names for the existing intake name field. Every step links to Privacy and explains contact for moving updates, offers and related information. The current form sends `sms_consent: true` on submission. The wording beside the button does not mention text messages; only the linked policies do. The Owner chose to keep it that way on December 29, 2026.
 2. [ZipCompletionField](../apps/clients/src/components/quote-form/ZipCompletionField.tsx) debounces a three-digit prefix by 250 ms. Both fields reuse cached results from [GET /api/zip-suggestions](../apps/clients/src/app/api/zip-suggestions/route.ts), which uses the bundled U.S. ZIP directory. The field filters to five suggestions and supports keyboard or pointer selection. A manually entered five-digit ZIP can pass even when lookup cannot verify it. This app makes no Google Places calls.
 3. The browser posts the validated fields, attribution and consent to the partner app's [POST /api/quote](../apps/clients/src/app/api/quote/route.ts). It revalidates, maps the fields to the Lead contract and falls back to `main_site` for an unknown source. Every partner sets `post_to_granot: true` and explicitly selects `api/v1/form-leads` on the [server-only client](../packages/api-client/src/index.ts), so the `FORM_LEAD_ROUTE` override does not apply to this app. Top10 also forces `vantagemoves.com/top10`. Every page's reference is cleaned or omitted. The handler runs in UTC, so its move date check accepts any date that is still today at UTC-12. The route accepts older `smsConsent` callers when `sms_consent` is absent.
 4. The main server owns Lead creation and downstream work. The website client treats any successful upstream HTTP status as capture, including a `202` from the [website-intake recovery path](website-implementation-map.md#where-a-quote-becomes-a-form-lead). Clients returns `leadCaptured: true` in that case and discards the upstream receipt and capture status. The page can advance while durable Lead creation is pending. The answer to the browser is only `leadCaptured`; there is no price estimate. Confirmation promises a coordinator callback. Verify Lead persistence, Granot delivery and SMS separately in the owning system.

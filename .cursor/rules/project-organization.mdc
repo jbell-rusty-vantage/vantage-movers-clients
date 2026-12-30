@@ -19,4 +19,4 @@ Find files with the [website map](../../docs/website-implementation-map.md); it 
 
 **Add a partner page:** an entry in `PARTNERS` in `src/content/partners.ts`, a route in `src/app/<slug>/page.tsx`, a logo in `public/partnerlogos/`, the source in the list in `src/app/api/quote/route.ts`, and the site pair in the main server's `websiteGranotRecovery.ts`.
 
-**Add a lead field:** the app's `quote-form.schema.ts`, its `api/quote/route.ts`, then `CreateFormLeadInput` in `packages/api-client`.
+**Add, rename or remove a lead field, or add a move size: change the main server first and let it deploy.** Its form schema (`src/validation/v1/leads.validation.ts` in `vantage-movers-server`) refuses any field it does not know, so the visitor would get an error and the lead would be lost. Then change the app: the form component, `quote-form.schema.ts`, `api/quote/route.ts`, and `CreateFormLeadInput` in `packages/api-client`.
