@@ -12,7 +12,7 @@ import { site } from "@/content/site";
  * union (see vantage-main-server/api/config/domain/sources.ts).
  */
 
-export type SourceCompany =
+type SourceCompany =
   | "tbm_leads"
   | "tbm_prime_leads"
   | "top10_leads"

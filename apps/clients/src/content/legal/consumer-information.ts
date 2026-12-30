@@ -1,6 +1,7 @@
 import type { MovingCarrier } from "@vantage/api-client";
 import type { LegalDoc, PolicyContext } from "@/types";
-import { site, telHref } from "@/content/site";
+import { site } from "@/content/site";
+import { telHref } from "@/lib/format";
 
 const fmcsaSnapshot = (dot: string) =>
   "https://safer.fmcsa.dot.gov/query.asp?searchtype=ANY&query_type=queryCarrierSnapshot&query_param=USDOT&query_string=" +

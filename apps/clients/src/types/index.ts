@@ -3,40 +3,7 @@
    ============================================================ */
 
 /** Semantic icon names mapped to lucide-react in components/ui/Icon.tsx */
-export type IconName =
-  | "phone"
-  | "star"
-  | "arrowUp"
-  | "arrowRight"
-  | "arrowLeft"
-  | "check"
-  | "truck"
-  | "box"
-  | "office"
-  | "shield"
-  | "pin"
-  | "headset"
-  | "car"
-  | "users"
-  | "clock"
-  | "mail"
-  | "quote"
-  | "info"
-  | "chevronRight"
-  | "close";
-
-/** Illustration scene presets used by <ImageFill /> */
-export type SceneName =
-  | "hero"
-  | "longdist"
-  | "storage"
-  | "office"
-  | "military"
-  | "promo"
-  | "expertise"
-  | "auto"
-  | "support"
-  | "finalcta";
+export type IconName = "arrowRight" | "check" | "chevronRight" | "clock" | "close" | "info";
 
 export interface SiteConfig {
   name: string;
@@ -67,57 +34,12 @@ export interface NavLink {
   shared?: boolean;
 }
 
-export interface Service {
-  scene: SceneName;
-  icon: IconName;
-  title: string;
-  body: string;
-  /** Optional real photo path under /public. */
-  image?: string;
-}
-
 export interface Review {
   name: string;
   detail: string;
   text: string;
   rating: number;
   bbbReview?: boolean;
-}
-
-export interface CtaLink {
-  label: string;
-  href: string;
-}
-
-export interface BannerContent {
-  scene: SceneName;
-  eyebrow: string;
-  /** Lines are rendered with <br/> between them. */
-  title: string[];
-  body?: string;
-  tall?: boolean;
-  /** Stronger dark overlay opacity (0-1). */
-  overlay?: number;
-  /** Optional real photo path under /public. */
-  image?: string;
-}
-
-export interface TwoColContent {
-  id: string;
-  reverse?: boolean;
-  scene: SceneName;
-  eyebrow: string;
-  title: string[];
-  body: string;
-  cta: CtaLink;
-  /** Optional real photo path under /public. */
-  image?: string;
-}
-
-export interface CommitmentContent {
-  eyebrow: string;
-  title: string;
-  body: string;
 }
 
 export interface PromoConfig {
@@ -127,7 +49,7 @@ export interface PromoConfig {
   exitIntent: boolean;
 }
 
-export interface LegalSection {
+interface LegalSection {
   id: string;
   index: string;
   title: string;

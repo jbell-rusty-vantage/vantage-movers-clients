@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { quoteFormSchema } from "@/schemas/quote-form.schema";
-import { estimate } from "@/lib/estimate";
 import { createFormLead, type CreateFormLeadInput } from "@vantage/api-client";
 import { PARTNERS } from "@/content/partners";
 import { normalizeReference } from "@/lib/partner-reference";
@@ -89,6 +88,5 @@ export async function POST(req: Request) {
     return NextResponse.json({ leadCaptured: false }, { status: 502 });
   }
 
-  const result = estimate(quote);
-  return NextResponse.json({ ...result, leadCaptured: true });
+  return NextResponse.json({ leadCaptured: true });
 }
