@@ -17,3 +17,4 @@ pnpm and Turborepo monorepo: `apps/clients` (partner pages, vantagemoves.com, po
 - Merging to `main` deploys production. `packages/**` and the lockfile deploy both sites.
 - A quote on a live site, or on localhost without `VERCEL_ENV=preview`, can create a real lead and post it to Granot. Intercept submissions in tests.
 - Previews use an isolated API. Never give one production credentials, and never promote a preview build. See [preview and promotion](docs/cloud-site-variations.md).
+- `ref_no` ties a partner's click to the lead and to Granot. Partner pages remember it per partner; the Main Site does not. Read [its full path](docs/partner-sites-implementation-map.md#ref_no-from-the-ad-to-granot) before changing links, redirects or a quote form.
