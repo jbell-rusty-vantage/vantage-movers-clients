@@ -10,7 +10,7 @@
 | Photos | [images.ts](../apps/main-site/src/lib/images.ts) |
 | Homepage section order | [HomePage.tsx](../apps/main-site/src/components/HomePage.tsx), with one file per section in [sections](../apps/main-site/src/components/sections) |
 | Section colors, corners and spacing | [lib/playground](../apps/main-site/src/lib/playground). The name comes from a retired Storybook lab; the values are live |
-| Fonts | [fonts.ts](../apps/main-site/src/lib/fonts.ts). Red Hat Display and Manrope in the hero and most sections, Source Sans 3 in reviews, Bricolage Grotesque and Hanken Grotesk as site defaults |
+| Fonts | [fonts.ts](../apps/main-site/src/lib/fonts.ts). Red Hat Display and Manrope in the hero and most sections, Source Sans 3 in reviews, Bricolage Grotesque and Hanken Grotesk as site defaults. The files are in [src/fonts](../apps/main-site/src/fonts), so builds never call Google Fonts |
 | Policies | [legal/docs.ts](../apps/main-site/src/content/legal/docs.ts) |
 | Site address, title and sitemap | [site.ts](../apps/main-site/src/lib/site.ts), [sitemap.ts](../apps/main-site/src/app/sitemap.ts). [robots.ts](../apps/main-site/src/app/robots.ts) blocks crawlers outside Production |
 | `/ready-to-move`, `/your-rights` | Redirect to PDFs on fmcsa.dot.gov: [2006 brochure](../apps/main-site/src/app/ready-to-move/route.ts), [2013 rights booklet](../apps/main-site/src/app/your-rights/route.ts) |
