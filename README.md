@@ -11,12 +11,12 @@ apps/
   clients/     Partner landing pages (Top10, TBM, etc.) → vantagemoves.com
   main-site/   Vantage organic Main Site → vantagehomemovers.com
 packages/
-  api-client/  Server-only vantage-main-server API client
+  api-client/  Server-only client for the main server (vantage-movers-server)
   ui/          Move date picker (Main Site)
   utils/       Class name helper (Main Site)
 ```
 
-`vantage-main-server` and `vantage-admin` remain in separate repositories.
+The main server (`vantage-movers-server`) and `vantage-admin` are separate repositories.
 
 ## Setup
 
