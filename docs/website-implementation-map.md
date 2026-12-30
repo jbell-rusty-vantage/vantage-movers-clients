@@ -1,27 +1,58 @@
 # Website implementation map
 
-| Start with | Source and focused proof |
-| --- | --- |
-| Organic site, its quote, testimonials or preview CMS | [Main Site implementation map](main-site-implementation-map.md). Package `@vantage/main-site`, local port 3001. |
-| Top10, TBM, TBM Prime, or the shared landing quote | [Partner sites implementation map](partner-sites-implementation-map.md). Package `@vantage/clients`, local port 3000. |
-| Form Lead capture, API origin or deployment isolation | Follow the shared boundary below. Use [cloud variation guidance](cloud-site-variations.md) for promotion and [preview status](site-preview-status.md) for dated evidence. |
+Two Next.js apps, each its own Vercel project. Code wins over this page when they disagree.
+
+| App | Package and local port | Live at | Details |
+| --- | --- | --- | --- |
+| Main Site | `@vantage/main-site`, 3001 | www.vantagehomemovers.com | [Main Site map](main-site-implementation-map.md) |
+| Partner pages: `/`, `/top10`, `/tbm`, `/tbm-primes` | `@vantage/clients`, 3000 | vantagemoves.com | [Partner sites map](partner-sites-implementation-map.md) |
+
+Shared code: [`packages/api-client`](../packages/api-client/src/index.ts) (both apps), [`packages/ui`](../packages/ui/src/MoveDatePicker.tsx) and [`packages/utils`](../packages/utils/src/index.ts) (Main Site only).
+
+## Find it fast
+
+| Looking for | Partner pages, `apps/clients/` | Main Site, `apps/main-site/` |
+| --- | --- | --- |
+| Sales phone | `src/content/partners.ts`, one `phone` per partner; root phone in `src/content/site.ts` | `src/lib/content.ts`, `business.phoneDisplay` and `phoneHref` |
+| Lead source and site label | `src/content/partners.ts`, `sourceCompany` and `sourceCompanySite` | `src/content/partners.ts`, `MAIN_SITE`; forced in `src/app/api/quote/route.ts` |
+| Page copy and FAQ | In each `src/components/sections/*.tsx` | `src/lib/content.ts` |
+| Quote form and its rules | `src/components/quote-form/QuoteForm.tsx`, `src/schemas/quote-form.schema.ts` | `src/components/interactive/QuoteWizard.tsx`, `src/schemas/quote-form.schema.ts` |
+| Where the quote is posted | `src/app/api/quote/route.ts` | `src/app/api/quote/route.ts` |
+| `ref_no` | Session cookie per partner, `src/lib/partner-reference.ts` | Added to the `MS-` reference in `QuoteWizard.tsx`, no cookie |
+| ZIP lookup | `src/app/api/zip-suggestions/route.ts`, bundled directory | `src/app/api/places/autocomplete/route.ts`, Google |
+| Offer amount and timing | `src/content/promo.ts`; per-page seconds in `src/components/promo/PromoProvider.tsx`. The thank-you page has its own "$500 off" text in `src/components/quote-form/QuoteConfirmation.tsx` | None |
+| Invoca call tracking | `src/components/analytics/Invoca.tsx`; tag IDs in `partners.ts` | None |
+| Policies | `src/content/legal/` | `src/content/legal/docs.ts` |
+| Federal PDFs, `/your-rights` and `/ready-to-move` | `src/app/<name>/route.ts`, 2022 editions on fmcsa.dot.gov | `src/app/<name>/route.ts`, 2013 and 2006 editions on fmcsa.dot.gov |
+| Styles | `src/styles/landing.css` for landing sections and color tokens | Tailwind; tokens in `src/app/globals.css`, section colors in `src/lib/playground/` |
+| Fonts | `src/lib/fonts.ts`: Archivo | `src/lib/fonts.ts`: Red Hat Display in the hero |
+| Lead retries | `LEAD_RETRY_DELAYS_MS` in `packages/api-client/src/index.ts` | Same |
+| Production deploy | `.github/workflows/vercel-movers-clients-production.yml` | `.github/workflows/vercel-movers-main-site-production.yml` |
+| Browser tests | `e2e/`; see [offline checks](partner-sites-implementation-map.md#offline-checks) | None |
 
 ## Where a quote becomes a Form Lead
 
-1. The browser calls its own app's `POST /api/quote`. The [Main Site handler](../apps/main-site/src/app/api/quote/route.ts) fixes organic attribution and validates a LID. The [Clients handler](../apps/clients/src/app/api/quote/route.ts) validates and normalizes partner attribution and pins every partner to `api/v1/form-leads`. Read the app maps for the form state and confirmation behavior.
-2. The [server-only API client](../packages/api-client/src/index.ts) sends JSON with `x-api-secret` and the optional Vercel protection bypass. `createFormLead` uses the explicit route, the configured `FORM_LEAD_ROUTE`, or the default `api/v1/form-leads`, in that order. It uses `cache: "no-store"` and returns the upstream status and parsed body. Network and configuration failures become a failed result with status `0`.
-3. At main-server local `main` revision `560d2f90`, [`v1.routes.ts`](https://github.com/jbell-rusty-vantage/vantage-movers-server/blob/560d2f90/src/routes/v1.routes.ts) applies API authentication, validates `createFormLeadSchema` and calls [`runExistingCreateFormLead`](https://github.com/jbell-rusty-vantage/vantage-movers-server/blob/560d2f90/src/services/domainCommands/existingWrites.ts), directly or through website recovery. The canonical command persists the Form Lead and its change evidence, then [the Form Lead service](https://github.com/jbell-rusty-vantage/vantage-movers-server/blob/560d2f90/src/services/leads/formLead.service.ts) completes ingestion and reports CRM, Sheets and messaging outcomes. The server responds with `201` for a recorded lead. Form Lead creation and downstream delivery have separate status evidence.
-4. Submissions from every website form (all four partner pages and Main Site; Top10 only before December 28, 2026) can reach [`createWebsiteFormWithRecovery`](https://github.com/jbell-rusty-vantage/vantage-movers-server/blob/560d2f90/src/services/leads/formIntakeRecovery.ts). A `202` carries a `receipt_id` and `capture_status` of `queued` or `granot_only`. Recovery can retain the intake in Mongo or the production recovery queue, or record Granot-only delivery if the storage paths stay down. The shared client maps any 2xx to `ok: true`, so the current Clients quote handler maps a `202` to `leadCaptured: true` and discards the receipt. A website confirmation therefore cannot establish that Mongo holds the Lead or verify downstream delivery.
+1. The browser calls its own app's `POST /api/quote`. The [Main Site handler](../apps/main-site/src/app/api/quote/route.ts) fixes the source and validates a LID. The [partner handler](../apps/clients/src/app/api/quote/route.ts) checks the source against its own list and pins every partner to `api/v1/form-leads`.
+2. The [server-only API client](../packages/api-client/src/index.ts) sends JSON with `x-api-secret` and the optional Vercel protection bypass. Its route is the caller's explicit one, then `FORM_LEAD_ROUTE`, then `api/v1/form-leads`. It sends a lead up to three times, 1 and 3 seconds apart, when the main server does not answer or answers 5xx. All attempts share one `x-request-id`, the server's idempotency key, so a lost answer cannot create a second lead. A network failure comes back as status `0`.
+3. The main server checks the API secret, validates the lead, then saves it and handles Granot, Sheets and messaging. At its revision `560d2f90` that is [`v1.routes.ts`](https://github.com/jbell-rusty-vantage/vantage-movers-server/blob/560d2f90/src/routes/v1.routes.ts), [`runExistingCreateFormLead`](https://github.com/jbell-rusty-vantage/vantage-movers-server/blob/560d2f90/src/services/domainCommands/existingWrites.ts) and [the Form Lead service](https://github.com/jbell-rusty-vantage/vantage-movers-server/blob/560d2f90/src/services/leads/formLead.service.ts). It answers `201` for a saved lead.
+4. If saving fails, [website recovery](https://github.com/jbell-rusty-vantage/vantage-movers-server/blob/560d2f90/src/services/leads/formIntakeRecovery.ts) can answer `202` with a `receipt_id` and `capture_status` of `queued` or `granot_only`. This covers every website form since December 28, 2026. Both websites treat any 2xx as captured and drop the receipt, so a visitor's confirmation does not prove that Mongo holds the lead or that Granot received it.
 
-The shared client also reads published testimonials and active moving carriers through the selected API origin. Both reads revalidate every 300 seconds. Testimonial failures yield an empty array, and a carrier pagination failure can return the pages collected so far. App code owns display fallbacks. The API owns the records and the preview CMS branch owns its saved content and review policy.
+The client also reads published testimonials and active moving carriers, refreshed every 300 seconds. Failed testimonial reads give an empty list. A carrier read that fails partway keeps the pages it already has.
 
 ## Local, Preview and Production
 
 | Environment | Code and configuration |
 | --- | --- |
-| Local | Run `pnpm dev:main-site` or `pnpm dev:clients` from the root. Set the relevant app's server environment to a verified local API or use fixture responses. [`resolveApiBaseUrl`](../packages/api-client/src/environment.ts) falls back to the production hostname when the value is missing or invalid outside `VERCEL_ENV=preview`. A localhost website can still target the live API. |
-| Website preview | Set `VERCEL_ENV=preview` and the isolated API origin, with its own server secret and protection bypass. The resolver rejects absent and malformed origins and both known production hostnames. It does not enforce an allowlist of all permitted preview hosts. The [Main Site preview workflow](../.github/workflows/vercel-movers-main-site-preview.yml) explicitly injects preview values for build verification and build. The [Clients preview workflow](../.github/workflows/vercel-movers-clients-preview.yml) uses its branch-specific Vercel Preview pull. Check runtime scope as well as build inputs. |
-| Isolated preview API | The [separate server entry point](https://github.com/jbell-rusty-vantage/vantage-movers-server/blob/b926311e/src/sitePreviewApp.ts) checks the [database, side-effect flags and method/path allowlist](https://github.com/jbell-rusty-vantage/vantage-movers-server/blob/b926311e/src/config/sitePreview.ts) before serving traffic. It uses `testvantagemovers_sitepreview`, with CRM and messaging disabled and no production queue consumer. This branch also hosts the Owner-managed preview CMS. |
-| Production | [Main Site](../.github/workflows/vercel-movers-main-site-production.yml) and [Clients](../.github/workflows/vercel-movers-clients-production.yml) deploy to separate Vercel projects. Both production workflows pull Production settings and rebuild from `main` for matching paths. Main Site pins the production origin in its build environment. Clients uses the project's settings. The [Main Site](../apps/main-site/vercel.json) and [Clients](../apps/clients/vercel.json) project configs disable native Git deployment. |
+| Local | `pnpm dev:main-site` or `pnpm dev:clients`. **A missing or invalid `VANTAGE_API_BASE_URL` falls back to the production API**, so a localhost quote can create a real lead. Set `VERCEL_ENV=preview` to make [`resolveApiBaseUrl`](../packages/api-client/src/environment.ts) refuse that. |
+| Preview | Every branch push and pull request that touches an app deploys it: [Main Site](../.github/workflows/vercel-movers-main-site-preview.yml), [partner pages](../.github/workflows/vercel-movers-clients-preview.yml). Previews use the isolated API; see [preview and promotion](cloud-site-variations.md). |
+| Production | Merging to `main` deploys. Each production workflow runs when its own app, `packages/**`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `turbo.json` or the workflow itself changes, so **shared changes deploy both sites**. Native Vercel Git deploys are off in each app's `vercel.json`. Both workflows pin the production API address for the build. |
 
-[Turbo](../turbo.json) declares the server environment inputs for workspace tasks. [Root scripts](../package.json) provide filtered dev and build commands and workspace typechecking. Use `node --test packages/api-client/src/environment.test.mjs` to check the selector without API traffic. Use each app's Vitest suite for its mocked quote handler and the Clients Playwright fixtures for browser flow. A live quote can create a Form Lead and trigger downstream work.
+Server settings: `VANTAGE_API_SECRET` (required), `VANTAGE_API_BASE_URL`, `VANTAGE_API_PROTECTION_BYPASS` (Preview), `FORM_LEAD_ROUTE` and `GOOGLE_SERVICE_ACCOUNT_JSON` (Main Site). List a new one in [turbo.json](../turbo.json).
+
+Check the address rules without traffic: `node --test packages/api-client/src/environment.test.mjs`.
+
+## Other pages
+
+- [Preview and promotion](cloud-site-variations.md): the isolated API and how a variation reaches production.
+- [One real production quote](production-quote-test.md): needs permission first.
+- [Archive](archive/README.md): finished work and dated evidence.

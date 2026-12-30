@@ -8,8 +8,12 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-Start with the [website implementation map](docs/website-implementation-map.md) for both quote flows, upstream intake and environment selection. For a single app use the [Main Site map](docs/main-site-implementation-map.md) or [partner sites map](docs/partner-sites-implementation-map.md).
+# Vantage websites
 
-This is a pnpm + Turborepo monorepo. Run `pnpm dev:main-site` on port 3001 and `pnpm dev:clients` on port 3000. Bundled Next.js docs resolve under each app's `node_modules/next/dist/docs/`. Project guidance lives in [`.cursor/rules`](.cursor/rules/).
+pnpm and Turborepo monorepo: `apps/clients` (partner pages, vantagemoves.com, port 3000) and `apps/main-site` (www.vantagehomemovers.com, port 3001).
 
-For website variations and cloud work, read [cloud variations](docs/cloud-site-variations.md), then [preview status](docs/site-preview-status.md). The isolated website preview API uses `testvantagemovers_sitepreview`. Never reuse production API credentials or promote a preview build artifact directly to production.
+**To find anything, open the [website map](docs/website-implementation-map.md) first.** Its "Find it fast" table names the file for phones, lead sources, copy, forms, call tracking, styles and deploys in both apps. Then, for one app, the [partner sites map](docs/partner-sites-implementation-map.md) or the [Main Site map](docs/main-site-implementation-map.md). Shared rules: [project rules](.cursor/rules/project-organization.mdc).
+
+- Merging to `main` deploys production. `packages/**` and the lockfile deploy both sites.
+- A quote on a live site, or on localhost without `VERCEL_ENV=preview`, can create a real lead and post it to Granot. Intercept submissions in tests.
+- Previews use an isolated API. Never give one production credentials, and never promote a preview build. See [preview and promotion](docs/cloud-site-variations.md).
