@@ -6,7 +6,7 @@ Run one quote through the public form at [vantagemoves.com/top10](https://vantag
 
 ## Before submitting
 
-Choose a unique reference such as `QA-TOP10-YYYYMMDD-HHMMSS`, replacing the date and time with the current UTC values. Give the owner that reference and the test name **Vantage QA Ignore** so they can recognize the entry. **This run texts the test phone.** The form has no consent checkbox and always sends `sms_consent: true`. Use a team-controlled test phone and inbox. Check that neither has been used on an earlier Top 10 lead, since a match on either can mark the new lead as a duplicate and skip Granot delivery.
+Choose a unique reference such as `QA-TOP10-YYYYMMDD-HHMMSS`, replacing the date and time with the current UTC values. Give the owner that reference and the test name **Vantage QA Ignore** so they can recognize the entry. **This run texts the test phone.** The form has no consent checkbox and always sends `sms_consent: true`. Use a team-controlled test phone and inbox. **Never make up a phone number**, because the text could reach a stranger. Between midnight and 7 AM New York time the text is scheduled for 8 AM. If the phone or email was used on an earlier Top 10 lead, the new lead can be marked as a duplicate: Granot still gets it, but no text is sent.
 
 ## One browser submission
 
