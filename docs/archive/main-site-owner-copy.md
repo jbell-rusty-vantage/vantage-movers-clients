@@ -1,3 +1,7 @@
+# Main Site copy from the Owner, July 2026
+
+> **Archived.** The Owner's original request, unedited below. Live copy: `apps/main-site/src/lib/content.ts`.
+
 Header
 
 Remove top blue bar

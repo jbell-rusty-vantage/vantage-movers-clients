@@ -1052,7 +1052,6 @@ fieldset { border: 0; min-width: 0; }
   font-size: 1.125rem;
   color: var(--ink-soft);
 }
-.discounts__approved:not([hidden]) { margin-bottom: 16px; font-weight: 800; }
 
 /* The call button sits centred under the heading. */
 .discounts__action { display: flex; justify-content: center; }

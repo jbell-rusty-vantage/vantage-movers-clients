@@ -1,10 +1,9 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { quoteFormSchema } from "@/schemas/quote-form.schema";
-import { estimate } from "@/lib/estimate";
 import { createFormLead, type CreateFormLeadInput } from "@vantage/api-client";
 import { PARTNERS } from "@/content/partners";
-import { normalizeTop10Reference } from "@/lib/partner-reference";
+import { normalizeReference } from "@/lib/partner-reference";
 
 /** Source companies the API recognizes; anything else falls back to main_site. */
 const SOURCE_COMPANIES = [
@@ -61,7 +60,7 @@ export async function POST(req: Request) {
     parsed.data;
   const sourceCompany = normalizeSourceCompany(source_company);
   const fromTop10Landing = sourceCompany === PARTNERS.top10.sourceCompany;
-  const reference = fromTop10Landing ? normalizeTop10Reference(ref_no) : ref_no?.trim();
+  const reference = normalizeReference(ref_no);
 
   const leadPayload: CreateFormLeadInput = {
     source_company: sourceCompany,
@@ -89,6 +88,5 @@ export async function POST(req: Request) {
     return NextResponse.json({ leadCaptured: false }, { status: 502 });
   }
 
-  const result = estimate(quote);
-  return NextResponse.json({ ...result, leadCaptured: true });
+  return NextResponse.json({ leadCaptured: true });
 }

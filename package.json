@@ -10,11 +10,7 @@
     "build:clients": "turbo build --filter=@vantage/clients",
     "build:main-site": "turbo build --filter=@vantage/main-site",
     "lint": "turbo lint",
-    "typecheck": "turbo typecheck",
-    "storybook": "turbo storybook",
-    "storybook:main-site": "turbo storybook --filter=@vantage/main-site",
-    "storybook:clients": "turbo storybook --filter=@vantage/clients",
-    "build-storybook": "turbo build-storybook"
+    "typecheck": "turbo typecheck"
   },
   "devDependencies": {
     "turbo": "^2.5.4"

@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { isLandingPath } from "@/content/partners";
-import { normalizeTop10Reference, resolvePartnerReference } from "./partner-reference";
+import { normalizeReference, resolvePartnerReference } from "./partner-reference";
 
-describe("Top 10 reference attribution", () => {
+describe("partner reference attribution", () => {
   let storedCookie: string;
   let lastWrite: string;
   beforeEach(() => {
@@ -35,12 +35,21 @@ describe("Top 10 reference attribution", () => {
     expect(lastWrite).toBe("vantage_top10_ref=LOCAL; Path=/; SameSite=Lax");
   });
 
-  it("never reads or writes Top 10 attribution for another source", () => {
-    storedCookie = "vantage_top10_ref=000A";
-    expect(resolvePartnerReference("tbm_leads", null)).toBeUndefined();
-    expect(resolvePartnerReference("tbm_leads", "  000B  ")).toBe("000B");
+  it.each([
+    ["top10_leads", "vantage_top10_ref"],
+    ["tbm_leads", "vantage_tbm_ref"],
+    ["tbm_prime_leads", "vantage_tbm_primes_ref"],
+  ])("%s saves to and reads from only its own cookie", (source, cookie) => {
+    resolvePartnerReference(source, " 000B ");
+    expect(lastWrite).toBe(cookie + "=000B; Path=/; SameSite=Lax; Secure");
+    for (const other of ["top10_leads", "tbm_leads", "tbm_prime_leads", "main_site"]) {
+      expect(resolvePartnerReference(other, null)).toBe(other === source ? "000B" : undefined);
+    }
+  });
+
+  it("passes the main site's current reference through without saving it", () => {
+    expect(resolvePartnerReference("main_site", " 000C ")).toBe("000C");
     expect(lastWrite).toBe("");
-    expect(resolvePartnerReference("top10_leads", null)).toBe("000A");
   });
 
   it("ignores absent, unrelated and malformed cookies", () => {
@@ -61,9 +70,9 @@ describe("Top 10 reference attribution", () => {
   });
 
   it("counts UTF-8 bytes, accepting up to 256 and excluding controls", () => {
-    expect(normalizeTop10Reference("😀".repeat(64))).toBe("😀".repeat(64));
+    expect(normalizeReference("😀".repeat(64))).toBe("😀".repeat(64));
     for (const invalid of ["😀".repeat(64) + "x", "", " ", "A\nB", "A\u0000B", "A\u007f", "A\u009f", "\ud800"]) {
-      expect(normalizeTop10Reference(invalid)).toBeUndefined();
+      expect(normalizeReference(invalid)).toBeUndefined();
     }
   });
 });

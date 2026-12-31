@@ -5,7 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { resolvePartnerReference } from "@/lib/partner-reference";
-import { PARTNERS, partnerPath, type PartnerConfig } from "@/content/partners";
+import { partnerPath, type PartnerConfig } from "@/content/partners";
 import { trackQuote } from "@/lib/analytics";
 import {
   MOVE_SIZES,
@@ -28,11 +28,11 @@ const contactFields = [
   { id: "phone", label: "Phone", type: "tel", autoComplete: "tel-national", placeholder: "Mobile Number" },
 ] as const;
 
-function RememberTop10Reference() {
+function RememberReference({ sourceCompany }: { sourceCompany: string }) {
   const params = useSearchParams();
   useEffect(() => {
-    resolvePartnerReference(PARTNERS.top10.sourceCompany, params.get("ref_no"));
-  }, [params]);
+    resolvePartnerReference(sourceCompany, params.get("ref_no"));
+  }, [sourceCompany, params]);
   return null;
 }
 
@@ -165,9 +165,7 @@ export function QuoteForm({ source }: { source: PartnerConfig }) {
 
   return (
     <div className="quote" id="quote-form">
-      {sourceCompany === PARTNERS.top10.sourceCompany && (
-        <Suspense fallback={null}><RememberTop10Reference /></Suspense>
-      )}
+      <Suspense fallback={null}><RememberReference sourceCompany={sourceCompany} /></Suspense>
       <div className="quote__head">
         <h2 className="quote__title" id="quote-title">Start Your Move</h2>
         <ol className="steps" aria-label="Form steps">
